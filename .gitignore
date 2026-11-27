@@ -5,3 +5,7 @@ __pycache__/
 .venv/
 venv/
 .env
+
+/ML_T/
+/train_model.py
+
