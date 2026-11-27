@@ -1,9 +1,11 @@
 import math
+from datetime import datetime
 from typing import Optional
 
 import pandas as pd
 
 from app.ml.model_loader import ModelLoader
+from app.ml.category_mapper import CategoryMapper
 from app.schemas.insights import (
     InsightsRequest,
     MentorMatchRequest,
@@ -11,6 +13,10 @@ from app.schemas.insights import (
     ReadinessRequest,
 )
 from app.services.prediction_service import PredictionService
+from app.services.financial_converter import FinancialConverter
+from app.services.data_quality_engine import DataQualityEngine
+from app.services.decision_metrics import DecisionMetrics
+from app.core.config import settings
 
 
 class InsightsService:
@@ -26,42 +32,26 @@ class InsightsService:
 
         if profile is None:
             missing = [
-                "product_description",
-                "target_audience",
-                "problem_solved",
-                "prototype_status",
-                "customer_validation_status",
-                "marketing_preparation_status",
-                "manufacturing_readiness_status",
-                "estimated_production_cost",
-                "estimated_production_cost_currency",
-                "shipping_fulfillment_status",
-                "existing_audience_status",
+                "field_id", "product_name", "product_description", "unique_value",
+                "target_audience", "problem_solved", "prototype_status",
+                "customer_validation_status", "selling_price", "unit_cost",
+                "demand_level", "competitor_prices", "data_confidence",
             ]
             return recommendations, gaps, missing, [], "Needs More Information"
 
-        if not profile.product_description:
-            missing.append("product_description")
-        if not profile.target_audience:
-            missing.append("target_audience")
-        if not profile.problem_solved:
-            missing.append("problem_solved")
-        if profile.prototype_status is None:
-            missing.append("prototype_status")
-        if profile.customer_validation_status is None:
-            missing.append("customer_validation_status")
-        if profile.marketing_preparation_status is None:
-            missing.append("marketing_preparation_status")
-        if profile.manufacturing_readiness_status is None:
-            missing.append("manufacturing_readiness_status")
-        if profile.estimated_production_cost is None:
-            missing.append("estimated_production_cost")
-        if profile.estimated_production_cost is not None and profile.estimated_production_cost_currency is None:
-            missing.append("estimated_production_cost_currency")
-        if profile.shipping_fulfillment_status is None:
-            missing.append("shipping_fulfillment_status")
-        if profile.existing_audience_status is None:
-            missing.append("existing_audience_status")
+        if profile.field_id is None: missing.append("field_id")
+        if profile.product_name is None: missing.append("product_name")
+        if not profile.product_description: missing.append("product_description")
+        if not profile.unique_value: missing.append("unique_value")
+        if not profile.target_audience: missing.append("target_audience")
+        if not profile.problem_solved: missing.append("problem_solved")
+        if profile.prototype_status is None: missing.append("prototype_status")
+        if profile.customer_validation_status is None: missing.append("customer_validation_status")
+        if profile.selling_price is None: missing.append("selling_price")
+        if profile.unit_cost is None: missing.append("unit_cost")
+        if profile.demand_level is None: missing.append("demand_level")
+        if not profile.competitor_prices: missing.append("competitor_prices")
+        if profile.data_confidence is None: missing.append("data_confidence")
 
         if profile.prototype_status in ("not_started", "in_development", "testable"):
             prototype_evidence = {
@@ -311,12 +301,14 @@ class InsightsService:
 
     def _decision_path(self, request: InsightsRequest) -> list[dict]:
         model = self.model_loader.load()
+        converter = FinancialConverter(settings.EGP_PER_USD)
+        goal_used, _ = converter.derive_goal_usd(request.goal_amount, request.goal_currency, request.usd_goal, request.unit_cost, request.estimated_quantity, request.goal_currency)
         row = pd.DataFrame([{
-            "main_category": request.main_category,
+            "main_category": CategoryMapper.map(request.main_category or "new_idea") if request.product_profile is None else CategoryMapper.map(request.product_profile.field_id or request.main_category or "new_idea"),
             "country": request.country.upper(),
-            "launch_month": request.launch_month,
-            "log_goal_usd": math.log1p(request.usd_goal),
-            "duration_days": request.duration_days,
+            "launch_month": request.launch_month or datetime.now().month,
+            "log_goal_usd": math.log1p(goal_used or 0.000001),
+            "duration_days": request.duration_days or 30,
         }])
         prep = model.named_steps["prep"]
         classifier = model.named_steps["clf"]
@@ -348,12 +340,14 @@ class InsightsService:
 
     def _final_leaf_prediction(self, request: InsightsRequest) -> dict[str, float]:
         model = self.model_loader.load()
+        converter = FinancialConverter(settings.EGP_PER_USD)
+        goal_used, _ = converter.derive_goal_usd(request.goal_amount, request.goal_currency, request.usd_goal, request.unit_cost, request.estimated_quantity, request.goal_currency)
         row = pd.DataFrame([{
-            "main_category": request.main_category,
+            "main_category": CategoryMapper.map(request.product_profile.field_id if request.product_profile and request.product_profile.field_id else request.main_category or "new_idea"),
             "country": request.country.upper(),
-            "launch_month": request.launch_month,
-            "log_goal_usd": math.log1p(request.usd_goal),
-            "duration_days": request.duration_days,
+            "launch_month": request.launch_month or datetime.now().month,
+            "log_goal_usd": math.log1p(goal_used or 0.000001),
+            "duration_days": request.duration_days or 30,
         }])
         prep = model.named_steps["prep"]
         classifier = model.named_steps["clf"]
@@ -374,6 +368,13 @@ class InsightsService:
         recommendations = self._normalize_recommendations(recommendations)
         identified_gaps = self._normalize_gaps(gaps)
         action_plan = self._build_action_plan(recommendations)
+        data_quality = DataQualityEngine().calculate(request.product_profile)
+        decision_metrics = DecisionMetrics(settings.EGP_PER_USD, settings.FX_DATE, settings.PRICE_BAND_THRESHOLD).calculate(
+            request.product_profile,
+            goal_amount=request.goal_amount,
+            goal_currency=request.goal_currency,
+            usd_goal=request.usd_goal,
+        )
         return {
             "overall_assessment": assessment,
             "identified_gaps": identified_gaps,
@@ -386,15 +387,18 @@ class InsightsService:
                 "No recommendation guarantees campaign success.",
                 "Missing information is reported rather than inferred.",
             ],
+            "data_quality": data_quality,
+            "decision_metrics": decision_metrics,
         }
 
     def build_insights(self, request: InsightsRequest) -> dict:
         prediction = self.prediction_service.predict(request)
-        profile_result = self.recommendations_for_profile(request.product_profile, request.usd_goal)
+        prediction_data = prediction["data"]
+        profile_result = self.recommendations_for_profile(request.product_profile, prediction_data.get("goal_used_usd"))
         recommendations, gaps, missing, mentor_needs, profile_assessment = profile_result
 
-        model_score = prediction["data"]["model_score"]
-        label = prediction["data"]["prediction"]
+        model_score = prediction_data["model_score"]
+        label = prediction_data["prediction"]
         if profile_assessment == "Needs More Information":
             overall = "Needs More Information"
         elif profile_assessment == "Needs Improvement" or label == "Unlikely to Succeed":
@@ -406,6 +410,54 @@ class InsightsService:
         identified_gaps = self._normalize_gaps(gaps)
         action_plan = self._build_action_plan(recommendations)
 
+        derived_findings = []
+        profile = request.product_profile
+        converter = FinancialConverter(settings.EGP_PER_USD)
+        if profile is not None:
+            currency = profile.price_currency
+            if profile.selling_price is not None and profile.unit_cost is not None:
+                selling = converter.to_usd(profile.selling_price, currency)
+                unit = converter.to_usd(profile.unit_cost, currency)
+                if selling > 0:
+                    gross_margin = round((selling - unit) / selling * 100, 2)
+                    derived_findings.append({"id": "gross_margin", "gross_margin_percent": gross_margin, "evidence": "Calculated from the supplied selling_price and unit_cost."})
+                    if profile.selling_price <= profile.unit_cost:
+                        recommendations.append({"id": "critical-price-cost", "source": "user_input", "triggered_by": ["selling_price", "unit_cost"], "evidence_value": f"selling_price={profile.selling_price}, unit_cost={profile.unit_cost}", "issue_title": "Selling price does not cover unit cost", "category": "Pricing", "why_it_matters": "A selling price at or below unit cost leaves no direct gross margin.", "evidence_or_reason": "The supplied selling price is less than or equal to the supplied unit cost.", "suggested_solution": "Recalculate pricing, costs and expected volume before launch.", "actionable_steps": ["Confirm the unit-cost basis", "Set a selling price above unit cost", "Document the revised margin assumption"], "priority": "critical", "estimated_effort": "Low", "expected_outcome": "A positive gross-margin assumption", "related_resources": []})
+            if profile.competitor_prices:
+                competitors = [converter.to_usd(price, currency) for price in profile.competitor_prices]
+                average = sum(competitors) / len(competitors)
+                position = "unknown"
+                if profile.selling_price is not None:
+                    selling_usd = converter.to_usd(profile.selling_price, currency)
+                    position = "below" if selling_usd < average else ("above" if selling_usd > average else "within")
+                derived_findings.append({"id": "competitor_price_position", "position": position, "average_competitor_price_usd": round(average, 6), "evidence": "Calculated from competitor_prices and price_currency."})
+            if profile.competitor_prices is not None and len(profile.competitor_prices) < 3:
+                derived_findings.append({"id": "competitor_sample_note", "note": "Fewer than 3 competitor prices were supplied; the comparison is limited."})
+
+        recommendations = self._normalize_recommendations(recommendations)
+        action_plan = self._build_action_plan(recommendations)
+        data_quality = DataQualityEngine().calculate(profile)
+        decision_metrics = DecisionMetrics(settings.EGP_PER_USD, settings.FX_DATE, settings.PRICE_BAND_THRESHOLD).calculate(
+            profile,
+            goal_amount=request.goal_amount,
+            goal_currency=request.goal_currency,
+            usd_goal=request.usd_goal,
+            estimated_quantity=request.estimated_quantity,
+        )
+
+        model_finding = None
+        if prediction_data["model_skipped_reason"] is None:
+            model_finding = {
+                "source": "saved_ml_model",
+                "prediction": label,
+                "model_score": model_score,
+                "score_type": "uncalibrated_score",
+                "feature_importance": self._aggregate_feature_importance(),
+                "decision_path": self._decision_path(request),
+                "final_leaf_prediction": self._final_leaf_prediction(request),
+                "interpretation": "This label and score are produced by the existing saved pipeline; they describe historical pattern ranking, not causal feature effects or guaranteed outcomes.",
+            }
+
         data = {
             "overall_assessment": overall,
             "identified_gaps": identified_gaps,
@@ -414,21 +466,24 @@ class InsightsService:
             "mentor_needs": mentor_needs,
             "missing_information": missing,
             "limitations": [
-                "The saved model predicts campaign-outcome patterns; it does not diagnose a product owner's management, marketing or fulfillment quality.",
+                "The saved model predicts campaign-outcome patterns; it does not diagnose product quality or management quality.",
                 "The model score is uncalibrated and is not a guaranteed probability.",
-                "Business recommendations come only from supplied profile answers and clearly identified general guidance.",
-                "No recommendation promises or guarantees campaign success.",
+                "Business findings come only from supplied profile answers and clearly identified general guidance.",
             ],
-            "model_finding": {
-                "source": "saved_ml_model",
-                "prediction": label,
-                "model_score": model_score,
-                "score_type": "uncalibrated_score",
-                "feature_importance": self._aggregate_feature_importance(),
-                "decision_path": self._decision_path(request),
-                "final_leaf_prediction": self._final_leaf_prediction(request),
-                "interpretation": "This label and score are produced by the existing Decision Tree pipeline; they describe historical pattern ranking, not causal feature effects or guaranteed outcomes.",
-            },
+            "model_finding": model_finding,
+            "model_skipped_reason": prediction_data["model_skipped_reason"],
+            "data_quality": data_quality,
+            "derived_findings": derived_findings,
+            "warnings": prediction_data["warnings"],
+            "defaults_applied": prediction_data["defaults_applied"],
+            "goal_used_usd": prediction_data["goal_used_usd"],
+            "fx_rate": prediction_data["fx_rate"],
+            "fx_date": prediction_data["fx_date"],
+            "goal_source": prediction_data["goal_source"],
+            "model_version": prediction_data["model_version"],
+            "disclaimer": prediction_data["disclaimer"],
+            "lang": prediction_data["lang"],
+            "decision_metrics": decision_metrics,
         }
         return {"success": True, "data": data}
 

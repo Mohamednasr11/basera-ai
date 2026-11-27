@@ -1,8 +1,10 @@
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, field_validator, model_validator
 
 from app.schemas.prediction import PredictionRequest
+from app.core.field_catalog import normalize_field_id
+from app.core.audience_constants import derive_audience_status
 
 
 PrototypeStatus = Literal["not_started", "in_development", "testable", "prototype_ready", "tested_with_users"]
@@ -14,36 +16,68 @@ AudienceStatus = Literal["none", "small", "growing", "established"]
 
 
 class ProductProfile(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", strict=True)
 
+    field_id: Optional[Literal["supplements_nutrition", "sportswear", "gym_equipment", "fitness_accessories", "fitness_store", "new_idea"]] = None
+    product_name: Optional[str] = Field(default=None, max_length=200)
     product_description: Optional[str] = Field(default=None, max_length=2000)
     target_audience: Optional[str] = Field(default=None, max_length=1000)
     problem_solved: Optional[str] = Field(default=None, max_length=1000)
+    unique_value: Optional[str] = Field(default=None, max_length=500)
+    demand_level: Optional[Literal["weak", "medium", "strong", "unknown"]] = None
+    selling_price: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
+    unit_cost: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
+    marketing_budget_monthly: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
+    price_currency: Literal["EGP", "USD"] = "EGP"
+    competitor_prices: Optional[list[StrictInt | StrictFloat]] = None
+    online_sales: Optional[StrictBool] = None
+    followers_count: Optional[StrictInt] = Field(default=None, ge=0)
+    data_confidence: Optional[Literal["high", "medium", "low"]] = None
+    customer_confidence_score: Optional[StrictFloat] = Field(default=None, ge=0, le=100, deprecated="Use data_confidence; legacy numeric alias means a 0-100 self-reported confidence score.")
     prototype_status: Optional[PrototypeStatus] = None
     customer_validation_status: Optional[CustomerValidationStatus] = None
+    existing_audience_status: Optional[AudienceStatus] = None
+    estimated_quantity: Optional[StrictInt] = Field(default=None, ge=0)
+
+    # Legacy fields are accepted if supplied, but are neither expected nor scored.
     marketing_preparation_status: Optional[MarketingStatus] = None
     manufacturing_readiness_status: Optional[ManufacturingStatus] = None
-    estimated_production_cost: Optional[StrictInt | StrictFloat] = Field(
-        default=None,
-        ge=0,
-        description="Estimated total production cost for the proposed campaign, not unit cost. Currently used only for a documented USD feasibility check.",
-    )
-    estimated_production_cost_currency: Optional[Literal["USD"]] = Field(
-        default=None,
-        description="Currency of the estimated total production cost. USD is currently the only supported currency.",
-    )
     shipping_fulfillment_status: Optional[FulfillmentStatus] = None
-    existing_audience_status: Optional[AudienceStatus] = None
-
-    # Optional fields reserved for a future complete financial assessment.
-    # They are not used in current calculations and must not be inferred.
-    estimated_quantity: Optional[StrictInt] = Field(default=None, ge=0)
+    estimated_production_cost: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
+    estimated_production_cost_currency: Optional[Literal["USD", "EGP"]] = None
     estimated_unit_cost: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
     estimated_packaging_cost: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
     estimated_shipping_cost: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
     estimated_platform_fees: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
     estimated_taxes: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
     estimated_contingency: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
+    interviews_count: Optional[StrictInt] = Field(default=None, ge=0)
+    surveys_count: Optional[StrictInt] = Field(default=None, ge=0)
+    preorders_count: Optional[StrictInt] = Field(default=None, ge=0)
+    market_research_status: Optional[Literal["none", "planned", "basic", "completed"]] = None
+
+    @field_validator("field_id", mode="before")
+    @classmethod
+    def normalize_field_id(cls, value):
+        normalized = normalize_field_id(value)
+        if normalized not in ("supplements_nutrition", "sportswear", "gym_equipment", "fitness_accessories", "fitness_store", "new_idea"):
+            raise ValueError("unsupported field_id or Arabic field label")
+        return normalized
+
+    @field_validator("competitor_prices")
+    @classmethod
+    def validate_competitors(cls, value):
+        if value is not None:
+            for price in value:
+                if not price > 0:
+                    raise ValueError("competitor_prices must contain positive numbers")
+        return value
+
+    @model_validator(mode="after")
+    def derive_audience(self):
+        if self.existing_audience_status is None:
+            self.existing_audience_status = derive_audience_status(self.followers_count)
+        return self
 
 
 class InsightsRequest(PredictionRequest):
@@ -51,9 +85,20 @@ class InsightsRequest(PredictionRequest):
 
 
 class ReadinessRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", strict=True)
 
     product_profile: Optional[ProductProfile] = None
+    goal_amount: Optional[StrictInt | StrictFloat] = Field(default=None, gt=0)
+    goal_currency: Optional[Literal["EGP", "USD"]] = None
+    usd_goal: Optional[StrictInt | StrictFloat] = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def validate_goals(self):
+        if self.goal_amount is not None and self.usd_goal is not None:
+            raise ValueError("Send only one of goal_amount or usd_goal")
+        if self.goal_amount is not None and self.goal_currency is None:
+            self.goal_currency = "EGP"
+        return self
 
 
 InsightSource = Literal["user_input", "model_behavior", "general_business_guidance"]
@@ -117,6 +162,21 @@ class ActionItem(BaseModel):
     source: InsightSource
 
 
+class DataQualitySection(BaseModel):
+    score: int
+    answered_fields: list[str]
+    missing_fields: list[str]
+    improvement_tip: str
+
+
+class DataQualityScore(BaseModel):
+    data_quality_score: int
+    product_data_quality: int
+    pricing_cost_quality: int
+    market_research_quality: int
+    customer_validation_quality: int
+
+
 class InsightsData(BaseModel):
     overall_assessment: Literal["Needs Improvement", "Needs More Information", "Preparing for Launch"]
     identified_gaps: list[InsightGap]
@@ -125,7 +185,20 @@ class InsightsData(BaseModel):
     mentor_needs: list[str]
     missing_information: list[str]
     limitations: list[str]
-    model_finding: Optional[ModelFinding] = None
+    model_finding: Optional[dict] = None
+    model_skipped_reason: Optional[Literal["goal_not_provided"]] = None
+    data_quality: dict
+    derived_findings: list[dict] = []
+    warnings: list[str] = []
+    defaults_applied: list[str] = []
+    goal_used_usd: Optional[float] = None
+    fx_rate: Optional[float] = None
+    fx_date: Optional[str] = None
+    goal_source: Optional[Literal["entered", "derived_from_unit_cost"]] = None
+    model_version: str
+    disclaimer: dict[str, str]
+    lang: Literal["ar", "en"]
+    decision_metrics: dict
 
 
 class InsightsResponse(BaseModel):
@@ -141,6 +214,8 @@ class ReadinessData(BaseModel):
     mentor_needs: list[str]
     missing_information: list[str]
     limitations: list[str]
+    data_quality: dict
+    decision_metrics: dict
 
 
 class ReadinessResponse(BaseModel):

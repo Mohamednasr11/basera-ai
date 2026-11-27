@@ -7,6 +7,8 @@ from app.api.routes.health import health_router
 from app.api.routes.insights import insights_router
 from app.api.routes.mentors import mentors_router
 from app.api.routes.prediction import prediction_router
+from app.api.routes.data_quality import router as data_quality_router
+from app.api.routes.meta import router as meta_router
 from app.core.config import settings
 from app.ml.model_loader import ModelLoader
 from app.services.prediction_service import PredictionService
@@ -74,3 +76,5 @@ app.include_router(health_router(model_loader))
 app.include_router(prediction_router(prediction_service))
 app.include_router(insights_router(insights_service))
 app.include_router(mentors_router(insights_service))
+app.include_router(meta_router)
+app.include_router(data_quality_router)

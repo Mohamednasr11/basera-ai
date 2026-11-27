@@ -52,7 +52,7 @@ def test_fixed_api_prediction_regression_scores():
         assert response.status_code == 200
         data = response.json()["data"]
         assert data["prediction"] == expected_label
-        assert data["model_score"] == round(expected_score, 3)
+        assert data["model_score"] == round(expected_score, 6)
 
 
 def test_saved_model_artifact_hash_is_unchanged():

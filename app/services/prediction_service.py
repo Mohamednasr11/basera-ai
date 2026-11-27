@@ -1,9 +1,13 @@
 import math
+from datetime import datetime
 
 import pandas as pd
 
+from app.core.config import settings
+from app.ml.category_mapper import CategoryMapper
 from app.ml.model_loader import ModelLoader
 from app.schemas.prediction import PredictionRequest
+from app.services.financial_converter import FinancialConverter
 
 
 class PredictionError(RuntimeError):
@@ -14,39 +18,103 @@ class PredictionService:
     def __init__(self, model_loader: ModelLoader):
         self.model_loader = model_loader
 
+    def _base_response(self, request: PredictionRequest, warnings: list[str], defaults: list[str], goal_used: float | None, goal_source: str | None, converter: FinancialConverter) -> dict:
+        return {
+            "success": True,
+            "data": {
+                "prediction": None,
+                "model_score": None,
+                "score_type": None,
+                "insights": [],
+                "message": "The ML model was skipped because no campaign goal was provided.",
+                "warnings": warnings,
+                "defaults_applied": defaults,
+                "goal_used_usd": goal_used,
+                "fx_rate": converter.egp_per_usd,
+                "fx_date": settings.FX_DATE,
+                "goal_source": goal_source,
+                "model_version": settings.APP_VERSION,
+                "disclaimer": {
+                    "ar": "درجة النموذج غير معايرة وليست نسبة نجاح مؤكدة.",
+                    "en": "The model score is uncalibrated and is not a guaranteed success percentage.",
+                },
+                "lang": request.lang,
+                "model_finding": None,
+                "model_skipped_reason": "goal_not_provided",
+            },
+        }
+
     def predict(self, request: PredictionRequest) -> dict:
-        try:
-            model = self.model_loader.load()
-        except Exception:
-            raise
+        converter = FinancialConverter(settings.EGP_PER_USD)
+        defaults = []
+        if request.launch_month is None:
+            defaults.append("launch_month")
+        if request.duration_days is None:
+            defaults.append("duration_days")
+        launch_month = request.launch_month or datetime.now().month
+        duration_days = request.duration_days or 30
 
+        goal_used, goal_source = converter.derive_goal_usd(
+            request.goal_amount,
+            request.goal_currency,
+            request.usd_goal,
+            request.unit_cost,
+            request.estimated_quantity,
+            request.goal_currency,
+        )
+        if goal_used is None:
+            warnings = ["country_not_in_training_data"] if request.country == "EG" else []
+            return self._base_response(request, warnings, defaults, None, None, converter)
+
+        model = self.model_loader.load()
+        trained_countries = self.model_loader.trained_country_values()
+        warnings = [] if not trained_countries or request.country in trained_countries else ["country_not_in_training_data"]
+        profile = getattr(request, "product_profile", None)
+        category_source = (profile.field_id if profile is not None and profile.field_id is not None else request.main_category or "new_idea")
+        category = CategoryMapper.map(category_source)
         row = pd.DataFrame([{
-            "main_category": request.main_category,
-            "country": request.country.upper(),
-            "launch_month": request.launch_month,
-            "log_goal_usd": math.log1p(request.usd_goal),
-            "duration_days": request.duration_days,
+            "main_category": category,
+            "country": request.country,
+            "launch_month": launch_month,
+            "log_goal_usd": math.log1p(max(goal_used, 0.000001)),
+            "duration_days": duration_days,
         }])
-
         try:
             score = float(model.predict_proba(row)[0, 1])
-            label = "Likely to Succeed" if score >= 0.5 else "Unlikely to Succeed"
+            prediction = "Likely to Succeed" if score >= 0.5 else "Unlikely to Succeed"
         except Exception as exc:
             raise PredictionError("The model could not produce a prediction") from exc
 
-        message = (
-            "The model predicts that this campaign may reach its funding goal."
-            if score >= 0.5
-            else "The model predicts that this campaign may not reach its funding goal."
-        )
+        if request.lang == "ar":
+            message = "النموذج أعطى مؤشراً غير معاير؛ لا يضمن النجاح ولا الفشل."
+        else:
+            message = "The model returned an uncalibrated score; it does not guarantee success or failure."
 
         return {
             "success": True,
             "data": {
-                "prediction": label,
-                "model_score": round(score, 3),
+                "prediction": prediction,
+                "model_score": round(score, 6),
                 "score_type": "uncalibrated_score",
                 "insights": [],
                 "message": message,
+                "warnings": warnings,
+                "defaults_applied": defaults,
+                "goal_used_usd": round(goal_used, 6),
+                "fx_rate": converter.egp_per_usd,
+                "fx_date": settings.FX_DATE,
+                "goal_source": goal_source,
+                "model_version": settings.APP_VERSION,
+                "disclaimer": {
+                    "ar": "درجة النموذج غير معايرة وليست نسبة نجاح مؤكدة.",
+                    "en": "The model score is uncalibrated and is not a guaranteed success percentage.",
+                },
+                "lang": request.lang,
+                "model_finding": {
+                    "prediction": prediction,
+                    "model_score": round(score, 6),
+                    "score_type": "uncalibrated_score",
+                },
+                "model_skipped_reason": None,
             },
         }

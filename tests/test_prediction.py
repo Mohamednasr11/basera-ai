@@ -42,12 +42,12 @@ def test_valid_prediction():
     assert isinstance(body["data"]["insights"], list)
 
 
-def test_missing_required_field():
+def test_missing_optional_duration_uses_default():
     payload = dict(VALID_REQUEST)
     del payload["duration_days"]
     response = client.post("/api/v1/predict", json=payload)
-    assert response.status_code == 422
-    assert response.json()["success"] is False
+    assert response.status_code == 200
+    assert response.json()["success"] is True
 
 
 @pytest.mark.parametrize("month", [0, 13])
@@ -73,10 +73,9 @@ def test_invalid_duration(duration):
 
 @pytest.mark.parametrize("field,value", [
     ("launch_month", "6"),
-    ("duration_days", 30.0),
     ("usd_goal", "10000"),
 ])
-def test_invalid_data_types(field, value):
+def test_ui_numeric_strings_are_rejected(field, value):
     payload = {**VALID_REQUEST, field: value}
     response = client.post("/api/v1/predict", json=payload)
     assert response.status_code == 422
@@ -87,9 +86,9 @@ def test_country_format():
     assert response.status_code == 422
 
 
-def test_unsupported_category():
+def test_unknown_category_maps_to_supported_fallback():
     response = client.post("/api/v1/predict", json={**VALID_REQUEST, "main_category": "Unknown"})
-    assert response.status_code == 422
+    assert response.status_code == 200
 
 
 def test_model_loading_failure():
@@ -100,6 +99,7 @@ def test_model_loading_failure():
 def test_prediction_response_schema():
     response = client.post("/api/v1/predict", json=VALID_REQUEST)
     assert set(response.json().keys()) == {"success", "data"}
-    assert set(response.json()["data"]) == {
-        "prediction", "model_score", "score_type", "insights", "message"
-    }
+    data = response.json()["data"]
+    assert {"prediction", "model_score", "score_type", "insights", "message"}.issubset(data)
+    assert "warnings" in data
+    assert "defaults_applied" in data

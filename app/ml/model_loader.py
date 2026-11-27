@@ -29,6 +29,23 @@ class ModelLoader:
                 raise ModelLoadError("The trained model could not be loaded") from exc
         return self._model
 
+    def trained_country_values(self) -> set[str]:
+        try:
+            model = self.load()
+            preprocessor = model.named_steps.get("prep")
+            if preprocessor is None:
+                return set()
+            encoder = preprocessor.named_transformers_.get("cat")
+            if encoder is None:
+                return set()
+            categories = getattr(encoder, "categories_", [])
+            for feature_name, values in zip(("main_category", "country", "launch_month"), categories):
+                if feature_name == "country":
+                    return {str(value) for value in values}
+        except Exception:
+            return set()
+        return set()
+
     def is_ready(self) -> bool:
         try:
             model = self.load()
