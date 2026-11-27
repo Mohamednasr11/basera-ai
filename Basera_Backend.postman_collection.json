@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "Basera Backend API",
+    "description": "Collection for the FastAPI campaign prediction and product insights backend. Uses the temporary Cloudflare Tunnel base URL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://bonds-invitation-meant-indices.trycloudflare.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Predict Campaign",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"main_category\": \"Technology\",\n  \"country\": \"US\",\n  \"launch_month\": 6,\n  \"usd_goal\": 10000,\n  \"duration_days\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/predict"
+      }
+    },
+    {
+      "name": "Predict - Invalid Month",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"main_category\": \"Technology\",\n  \"country\": \"US\",\n  \"launch_month\": 13,\n  \"usd_goal\": 10000,\n  \"duration_days\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/predict"
+      }
+    },
+    {
+      "name": "Readiness Assessment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_profile\": {\n    \"product_description\": \"Reusable water-monitoring sensor\",\n    \"target_audience\": \"Small urban households\",\n    \"problem_solved\": \"Detect unusual water usage\",\n    \"prototype_status\": \"tested_with_users\",\n    \"customer_validation_status\": \"preorders\",\n    \"marketing_preparation_status\": \"in_progress\",\n    \"manufacturing_readiness_status\": \"planned\",\n    \"estimated_production_cost\": 6000,\n    \"estimated_production_cost_currency\": \"USD\",\n    \"shipping_fulfillment_status\": \"planned\",\n    \"existing_audience_status\": \"small\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/readiness"
+      }
+    },
+    {
+      "name": "Readiness - Invalid Enum",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_profile\": {\n    \"prototype_status\": \"perfect\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/readiness"
+      }
+    },
+    {
+      "name": "Complete Insights",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"main_category\": \"Technology\",\n  \"country\": \"US\",\n  \"launch_month\": 6,\n  \"usd_goal\": 10000,\n  \"duration_days\": 30,\n  \"product_profile\": {\n    \"product_description\": \"Reusable water-monitoring sensor\",\n    \"target_audience\": \"Small urban households\",\n    \"problem_solved\": \"Detect unusual water usage\",\n    \"prototype_status\": \"tested_with_users\",\n    \"customer_validation_status\": \"preorders\",\n    \"marketing_preparation_status\": \"in_progress\",\n    \"manufacturing_readiness_status\": \"planned\",\n    \"estimated_production_cost\": 6000,\n    \"estimated_production_cost_currency\": \"USD\",\n    \"shipping_fulfillment_status\": \"planned\",\n    \"existing_audience_status\": \"small\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/insights"
+      }
+    },
+    {
+      "name": "Insights - Missing Profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"main_category\": \"Technology\",\n  \"country\": \"US\",\n  \"launch_month\": 6,\n  \"usd_goal\": 10000,\n  \"duration_days\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/insights"
+      }
+    },
+    {
+      "name": "Mentor Directory",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/mentors"
+      }
+    },
+    {
+      "name": "Mentor Match",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identified_needs\": [\"marketing\", \"crowdfunding\"],\n  \"country\": \"US\",\n  \"languages\": [\"English\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/mentors/match"
+      }
+    },
+    {
+      "name": "Mentor Match - Invalid Need",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identified_needs\": [\"random-expert\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/mentors/match"
+      }
+    }
+  ]
+}

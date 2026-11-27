@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: basera-backend
+    runtime: docker
+    repo: https://github.com/Mohamednasr11/basera-backend
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: Product Success Prediction API
+      - key: APP_VERSION
+        value: 1.0.0
+      - key: ENVIRONMENT
+        value: production
+      - key: MODEL_PATH
+        value: ./model/model.joblib
+      - key: CORS_ORIGINS
+        value: https://example.com
