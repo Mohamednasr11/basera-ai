@@ -1,4 +1,4 @@
-# Product Success Prediction FastAPI Backend
+# Bassera — AI-Powered Product Launch Decision Assistant API
 
 ## Overview
 
@@ -26,6 +26,9 @@ This backend serves the existing Kickstarter product-success model to a Flutter 
 - `app/core/config.py`: environment configuration
 - `model/model.joblib`: copied trained artifact
 - `tests/test_prediction.py`: pytest integration tests
+- `app/ml/category_mapper.py`: maps Arabic/English UI categories to saved-model categories
+- `app/services/financial_converter.py`: converts EGP to USD and derives an initial funding goal
+- `app/services/data_quality_engine.py`: computes overall and subcategory data-quality scores
 
 ## Install and run
 
@@ -47,6 +50,7 @@ Copy `.env.example` and set:
 - `ENVIRONMENT`
 - `MODEL_PATH`, normally `./model/model.joblib`
 - `CORS_ORIGINS`, comma-separated, for example `https://app.example.com,http://localhost`
+- `EGP_PER_USD`, default `49.0`, used to convert UI amounts from EGP to USD
 
 Do not use `*` for production if credentials or a restricted Flutter/web origin policy are needed.
 
@@ -55,7 +59,7 @@ Do not use `*` for production if credentials or a restricted Flutter/web origin 
 ### GET /
 
 ```json
-{"success":true,"name":"Product Success Prediction API","version":"1.0.0","status":"running","docs":"/docs"}
+{"success":true,"name":"Bassera — AI-Powered Product Launch Decision Assistant","version":"1.0.0","status":"running","docs":"/docs"}
 ```
 
 ### GET /health
@@ -91,6 +95,14 @@ Validation error (HTTP 422):
 ```
 
 A missing model returns HTTP 503; an internal model prediction failure returns HTTP 422.
+
+## UI-aligned contract and data quality
+
+The API accepts the UI field catalog through `product_profile.field_id`; Arabic labels are normalized and mapped to the existing model categories through `app/core/field_catalog.py`. Mappings are approximate and are documented in `docs/ui-api-mapping.md`.
+
+Funding can be sent as `goal_amount` plus `goal_currency` (EGP or USD). `usd_goal` is deprecated and means USD only. EGP conversion uses `EGP_PER_USD` and `FX_DATE` from environment/configuration. A request with no goal skips the model and returns `model_skipped_reason="goal_not_provided"`.
+
+`POST /api/v1/data-quality` computes deterministic section and overall scores. `/insights` and `/readiness` also return `decision_metrics` in EGP using `EGP_PER_USD` and `FX_DATE`. These include unit margin, margin percentage, competitor price position, units needed for the goal, required conversion, monthly marketing units, and ±10% sensitivity. `PRICE_BAND_THRESHOLD` controls the below/within/above heuristic (default 10%). The verdict and blocker list are deterministic and never presented as ML facts. `GET /api/v1/meta` exports field labels, enums, limits, currencies, model metadata and limitations. `docs/openapi.json` is the committed OpenAPI export and `Basera_API.postman_collection.json` is the single Postman collection.
 
 ## Flutter Dio example
 
@@ -155,6 +167,7 @@ The insights system is deterministic and evidence-based. It does not call a gene
 
 `POST /api/v1/readiness` accepts an optional `product_profile` containing:
 
+- `product_name`
 - `product_description`
 - `target_audience`
 - `problem_solved`
@@ -184,6 +197,7 @@ Allowed readiness values are validated by Pydantic. Missing answers are returned
   "usd_goal": 10000,
   "duration_days": 30,
   "product_profile": {
+    "product_name": "Water Monitor",
     "product_description": "A reusable water-monitoring sensor",
     "target_audience": "Small urban households",
     "problem_solved": "Helps detect unusual water use",

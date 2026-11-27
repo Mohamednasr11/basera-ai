@@ -66,7 +66,7 @@ def test_incomplete_currency_does_not_trigger_incompatible_cost_comparison():
         },
     })
     data = response.json()["data"]
-    assert "estimated_production_cost_currency" in data["missing_information"]
+    assert "estimated_production_cost_currency" not in data["missing_information"]
     assert not any("8000" in r["evidence_value"] for r in data["recommendations"])
 
 

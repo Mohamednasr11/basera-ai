@@ -8,7 +8,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: APP_NAME
-        value: Product Success Prediction API
+        value: Bassera — AI-Powered Product Launch Decision Assistant
       - key: APP_VERSION
         value: 1.0.0
       - key: ENVIRONMENT
@@ -17,3 +17,5 @@ services:
         value: ./model/model.joblib
       - key: CORS_ORIGINS
         value: https://example.com
+      - key: EGP_PER_USD
+        value: "49.0"
