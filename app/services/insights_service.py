@@ -15,6 +15,7 @@ from app.schemas.insights import (
 from app.services.prediction_service import PredictionService
 from app.services.financial_converter import FinancialConverter
 from app.services.data_quality_engine import DataQualityEngine
+from app.services.decision_metrics import DecisionMetrics
 from app.core.config import settings
 
 
@@ -367,6 +368,13 @@ class InsightsService:
         recommendations = self._normalize_recommendations(recommendations)
         identified_gaps = self._normalize_gaps(gaps)
         action_plan = self._build_action_plan(recommendations)
+        data_quality = DataQualityEngine().calculate(request.product_profile)
+        decision_metrics = DecisionMetrics(settings.EGP_PER_USD, settings.FX_DATE, settings.PRICE_BAND_THRESHOLD).calculate(
+            request.product_profile,
+            goal_amount=request.goal_amount,
+            goal_currency=request.goal_currency,
+            usd_goal=request.usd_goal,
+        )
         return {
             "overall_assessment": assessment,
             "identified_gaps": identified_gaps,
@@ -379,6 +387,8 @@ class InsightsService:
                 "No recommendation guarantees campaign success.",
                 "Missing information is reported rather than inferred.",
             ],
+            "data_quality": data_quality,
+            "decision_metrics": decision_metrics,
         }
 
     def build_insights(self, request: InsightsRequest) -> dict:
@@ -427,6 +437,13 @@ class InsightsService:
         recommendations = self._normalize_recommendations(recommendations)
         action_plan = self._build_action_plan(recommendations)
         data_quality = DataQualityEngine().calculate(profile)
+        decision_metrics = DecisionMetrics(settings.EGP_PER_USD, settings.FX_DATE, settings.PRICE_BAND_THRESHOLD).calculate(
+            profile,
+            goal_amount=request.goal_amount,
+            goal_currency=request.goal_currency,
+            usd_goal=request.usd_goal,
+            estimated_quantity=request.estimated_quantity,
+        )
 
         model_finding = None
         if prediction_data["model_skipped_reason"] is None:
@@ -466,6 +483,7 @@ class InsightsService:
             "model_version": prediction_data["model_version"],
             "disclaimer": prediction_data["disclaimer"],
             "lang": prediction_data["lang"],
+            "decision_metrics": decision_metrics,
         }
         return {"success": True, "data": data}
 

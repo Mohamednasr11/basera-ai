@@ -102,7 +102,7 @@ The API accepts the UI field catalog through `product_profile.field_id`; Arabic 
 
 Funding can be sent as `goal_amount` plus `goal_currency` (EGP or USD). `usd_goal` is deprecated and means USD only. EGP conversion uses `EGP_PER_USD` and `FX_DATE` from environment/configuration. A request with no goal skips the model and returns `model_skipped_reason="goal_not_provided"`.
 
-`POST /api/v1/data-quality` computes deterministic section and overall scores. `GET /api/v1/meta` exports field labels, enums, limits, currencies, model metadata and limitations. `docs/openapi.json` is the committed OpenAPI export and `Basera_API.postman_collection.json` is the single Postman collection.
+`POST /api/v1/data-quality` computes deterministic section and overall scores. `/insights` and `/readiness` also return `decision_metrics` in EGP using `EGP_PER_USD` and `FX_DATE`. These include unit margin, margin percentage, competitor price position, units needed for the goal, required conversion, monthly marketing units, and ±10% sensitivity. `PRICE_BAND_THRESHOLD` controls the below/within/above heuristic (default 10%). The verdict and blocker list are deterministic and never presented as ML facts. `GET /api/v1/meta` exports field labels, enums, limits, currencies, model metadata and limitations. `docs/openapi.json` is the committed OpenAPI export and `Basera_API.postman_collection.json` is the single Postman collection.
 
 ## Flutter Dio example
 

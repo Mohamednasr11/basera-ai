@@ -599,6 +599,11 @@
               "en"
             ],
             "title": "Lang"
+          },
+          "decision_metrics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Decision Metrics"
           }
         },
         "type": "object",
@@ -613,7 +618,8 @@
           "data_quality",
           "model_version",
           "disclaimer",
-          "lang"
+          "lang",
+          "decision_metrics"
         ],
         "title": "InsightsData"
       },
@@ -1992,6 +1998,16 @@
             },
             "type": "array",
             "title": "Limitations"
+          },
+          "data_quality": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data Quality"
+          },
+          "decision_metrics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Decision Metrics"
           }
         },
         "type": "object",
@@ -2002,7 +2018,9 @@
           "action_plan",
           "mentor_needs",
           "missing_information",
-          "limitations"
+          "limitations",
+          "data_quality",
+          "decision_metrics"
         ],
         "title": "ReadinessData"
       },
@@ -2017,6 +2035,59 @@
                 "type": "null"
               }
             ]
+          },
+          "goal_amount": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Amount"
+          },
+          "goal_currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EGP",
+                  "USD"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Currency"
+          },
+          "usd_goal": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usd Goal"
           }
         },
         "additionalProperties": false,

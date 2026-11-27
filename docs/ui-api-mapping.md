@@ -52,3 +52,7 @@
 - Sending both `goal_amount` and `usd_goal` returns 422.
 - Missing launch month defaults to the current month; missing duration defaults to 30.
 - Missing goal skips the model.
+
+## Decision metrics
+
+`/insights` and `/readiness` return `decision_metrics` as deterministic calculations only. Money is normalized to EGP using `EGP_PER_USD`; the date is returned as `FX_DATE`. Competitor ±10% thresholds are heuristic values controlled by `PRICE_BAND_THRESHOLD=0.10`, and are not ML guarantees.

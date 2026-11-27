@@ -85,9 +85,20 @@ class InsightsRequest(PredictionRequest):
 
 
 class ReadinessRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", strict=True)
 
     product_profile: Optional[ProductProfile] = None
+    goal_amount: Optional[StrictInt | StrictFloat] = Field(default=None, gt=0)
+    goal_currency: Optional[Literal["EGP", "USD"]] = None
+    usd_goal: Optional[StrictInt | StrictFloat] = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def validate_goals(self):
+        if self.goal_amount is not None and self.usd_goal is not None:
+            raise ValueError("Send only one of goal_amount or usd_goal")
+        if self.goal_amount is not None and self.goal_currency is None:
+            self.goal_currency = "EGP"
+        return self
 
 
 InsightSource = Literal["user_input", "model_behavior", "general_business_guidance"]
@@ -187,6 +198,7 @@ class InsightsData(BaseModel):
     model_version: str
     disclaimer: dict[str, str]
     lang: Literal["ar", "en"]
+    decision_metrics: dict
 
 
 class InsightsResponse(BaseModel):
@@ -202,6 +214,8 @@ class ReadinessData(BaseModel):
     mentor_needs: list[str]
     missing_information: list[str]
     limitations: list[str]
+    data_quality: dict
+    decision_metrics: dict
 
 
 class ReadinessResponse(BaseModel):

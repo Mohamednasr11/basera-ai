@@ -15,6 +15,7 @@ class Settings:
     MODEL_PATH = Path(os.getenv("MODEL_PATH", str(BASE_DIR / "model" / "model.joblib")))
     EGP_PER_USD = float(os.getenv("EGP_PER_USD", "49.0"))
     FX_DATE = os.getenv("FX_DATE", "2026-01-01")
+    PRICE_BAND_THRESHOLD = float(os.getenv("PRICE_BAND_THRESHOLD", "0.10"))
     CORS_ORIGINS = [
         origin.strip()
         for origin in os.getenv("CORS_ORIGINS", "*").split(",")
