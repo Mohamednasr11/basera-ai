@@ -1,0 +1,2189 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bassera — AI-Powered Product Launch Decision Assistant",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "root"
+        ],
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predict": {
+      "post": {
+        "tags": [
+          "prediction"
+        ],
+        "summary": "Predict",
+        "operationId": "predict_api_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/insights": {
+      "post": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Insights",
+        "operationId": "insights_api_v1_insights_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InsightsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/readiness": {
+      "post": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Readiness",
+        "operationId": "readiness_api_v1_readiness_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadinessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mentors": {
+      "get": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "Mentors",
+        "operationId": "mentors_api_v1_mentors_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentorDirectoryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mentors/match": {
+      "post": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "Match Mentors",
+        "operationId": "match_mentors_api_v1_mentors_match_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MentorMatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentorMatchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Meta",
+        "operationId": "meta_api_v1_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-quality": {
+      "post": {
+        "tags": [
+          "data-quality"
+        ],
+        "summary": "Data Quality",
+        "operationId": "data_quality_api_v1_data_quality_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataQualityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "recommendation_id": {
+            "type": "string",
+            "title": "Recommendation Id"
+          },
+          "task": {
+            "type": "string",
+            "title": "Task"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Priority"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order"
+          },
+          "completion_condition": {
+            "type": "string",
+            "title": "Completion Condition"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "user_input",
+              "model_behavior",
+              "general_business_guidance"
+            ],
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "recommendation_id",
+          "task",
+          "reason",
+          "priority",
+          "order",
+          "completion_condition",
+          "source"
+        ],
+        "title": "ActionItem"
+      },
+      "DataQualityRequest": {
+        "properties": {
+          "product_profile": {
+            "$ref": "#/components/schemas/ProductProfile"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "product_profile"
+        ],
+        "title": "DataQualityRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InsightGap": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "user_input",
+              "model_behavior",
+              "general_business_guidance"
+            ],
+            "title": "Source"
+          },
+          "triggered_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Triggered By"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "category",
+          "source",
+          "triggered_by"
+        ],
+        "title": "InsightGap"
+      },
+      "InsightsData": {
+        "properties": {
+          "overall_assessment": {
+            "type": "string",
+            "enum": [
+              "Needs Improvement",
+              "Needs More Information",
+              "Preparing for Launch"
+            ],
+            "title": "Overall Assessment"
+          },
+          "identified_gaps": {
+            "items": {
+              "$ref": "#/components/schemas/InsightGap"
+            },
+            "type": "array",
+            "title": "Identified Gaps"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "action_plan": {
+            "items": {
+              "$ref": "#/components/schemas/ActionItem"
+            },
+            "type": "array",
+            "title": "Action Plan"
+          },
+          "mentor_needs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Mentor Needs"
+          },
+          "missing_information": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Information"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "model_finding": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Finding"
+          },
+          "model_skipped_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "goal_not_provided"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Skipped Reason"
+          },
+          "data_quality": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data Quality"
+          },
+          "derived_findings": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Derived Findings",
+            "default": []
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          },
+          "defaults_applied": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Defaults Applied",
+            "default": []
+          },
+          "goal_used_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Used Usd"
+          },
+          "fx_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fx Rate"
+          },
+          "fx_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fx Date"
+          },
+          "goal_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "entered",
+                  "derived_from_unit_cost"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Source"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "disclaimer": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Disclaimer"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ar",
+              "en"
+            ],
+            "title": "Lang"
+          }
+        },
+        "type": "object",
+        "required": [
+          "overall_assessment",
+          "identified_gaps",
+          "recommendations",
+          "action_plan",
+          "mentor_needs",
+          "missing_information",
+          "limitations",
+          "data_quality",
+          "model_version",
+          "disclaimer",
+          "lang"
+        ],
+        "title": "InsightsData"
+      },
+      "InsightsRequest": {
+        "properties": {
+          "main_category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Main Category"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Country",
+            "default": "EG"
+          },
+          "launch_month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 12.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Launch Month"
+          },
+          "duration_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Days"
+          },
+          "goal_amount": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Amount"
+          },
+          "goal_currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EGP",
+                  "USD"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Currency"
+          },
+          "usd_goal": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usd Goal"
+          },
+          "estimated_quantity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Quantity"
+          },
+          "unit_cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Cost"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ar",
+              "en"
+            ],
+            "title": "Lang",
+            "default": "ar"
+          },
+          "product_profile": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "InsightsRequest"
+      },
+      "InsightsResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/InsightsData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "InsightsResponse"
+      },
+      "MentorDirectoryData": {
+        "properties": {
+          "profiles": {
+            "items": {
+              "$ref": "#/components/schemas/MentorProfile"
+            },
+            "type": "array",
+            "title": "Profiles"
+          },
+          "data_status": {
+            "type": "string",
+            "enum": [
+              "no_data_source_configured",
+              "no_verified_profiles",
+              "verified_profiles_available"
+            ],
+            "title": "Data Status"
+          },
+          "directory_status": {
+            "type": "string",
+            "title": "Directory Status"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "profiles",
+          "data_status",
+          "directory_status",
+          "message"
+        ],
+        "title": "MentorDirectoryData"
+      },
+      "MentorDirectoryResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/MentorDirectoryData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "MentorDirectoryResponse"
+      },
+      "MentorMatchData": {
+        "properties": {
+          "matched_profiles": {
+            "items": {
+              "$ref": "#/components/schemas/MentorProfile"
+            },
+            "type": "array",
+            "title": "Matched Profiles"
+          },
+          "match_status": {
+            "type": "string",
+            "enum": [
+              "no_data_source_configured",
+              "no_matching_mentors",
+              "matching_available"
+            ],
+            "title": "Match Status"
+          },
+          "identified_needs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "marketing",
+                "product_development",
+                "manufacturing",
+                "financial_advisory",
+                "ecommerce",
+                "crowdfunding"
+              ]
+            },
+            "type": "array",
+            "title": "Identified Needs"
+          },
+          "directory_status": {
+            "type": "string",
+            "title": "Directory Status"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "matched_profiles",
+          "match_status",
+          "identified_needs",
+          "directory_status",
+          "message"
+        ],
+        "title": "MentorMatchData"
+      },
+      "MentorMatchRequest": {
+        "properties": {
+          "identified_needs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "marketing",
+                "product_development",
+                "manufacturing",
+                "financial_advisory",
+                "ecommerce",
+                "crowdfunding"
+              ]
+            },
+            "type": "array",
+            "title": "Identified Needs"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MentorMatchRequest"
+      },
+      "MentorMatchResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/MentorMatchData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "MentorMatchResponse"
+      },
+      "MentorProfile": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "professional_title": {
+            "type": "string",
+            "title": "Professional Title"
+          },
+          "area_of_expertise": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "marketing",
+                "product_development",
+                "manufacturing",
+                "financial_advisory",
+                "ecommerce",
+                "crowdfunding"
+              ]
+            },
+            "type": "array",
+            "title": "Area Of Expertise"
+          },
+          "experience_summary": {
+            "type": "string",
+            "title": "Experience Summary"
+          },
+          "relevant_projects_or_credentials": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relevant Projects Or Credentials"
+          },
+          "country_or_service_region": {
+            "type": "string",
+            "title": "Country Or Service Region"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          },
+          "consultation_method": {
+            "type": "string",
+            "title": "Consultation Method"
+          },
+          "availability": {
+            "type": "string",
+            "title": "Availability"
+          },
+          "verified_status": {
+            "type": "boolean",
+            "title": "Verified Status"
+          },
+          "profile_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Url"
+          },
+          "contact_or_booking_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Or Booking Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "full_name",
+          "professional_title",
+          "area_of_expertise",
+          "experience_summary",
+          "relevant_projects_or_credentials",
+          "country_or_service_region",
+          "languages",
+          "consultation_method",
+          "availability",
+          "verified_status"
+        ],
+        "title": "MentorProfile"
+      },
+      "PredictionData": {
+        "properties": {
+          "prediction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction"
+          },
+          "model_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Score"
+          },
+          "score_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Type"
+          },
+          "insights": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Insights"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          },
+          "defaults_applied": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Defaults Applied",
+            "default": []
+          },
+          "goal_used_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Used Usd"
+          },
+          "fx_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fx Rate"
+          },
+          "fx_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fx Date"
+          },
+          "goal_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "entered",
+                  "derived_from_unit_cost"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Source"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "disclaimer": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Disclaimer"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ar",
+              "en"
+            ],
+            "title": "Lang"
+          },
+          "model_finding": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Finding"
+          },
+          "model_skipped_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "goal_not_provided"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Skipped Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction",
+          "model_score",
+          "score_type",
+          "insights",
+          "message",
+          "model_version",
+          "disclaimer",
+          "lang"
+        ],
+        "title": "PredictionData"
+      },
+      "PredictionRequest": {
+        "properties": {
+          "main_category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Main Category"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Country",
+            "default": "EG"
+          },
+          "launch_month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 12.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Launch Month"
+          },
+          "duration_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Days"
+          },
+          "goal_amount": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Amount"
+          },
+          "goal_currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EGP",
+                  "USD"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Currency"
+          },
+          "usd_goal": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "gt": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usd Goal"
+          },
+          "estimated_quantity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Quantity"
+          },
+          "unit_cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Cost"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ar",
+              "en"
+            ],
+            "title": "Lang",
+            "default": "ar"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PredictionRequest"
+      },
+      "PredictionResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/PredictionData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "PredictionResponse"
+      },
+      "ProductProfile": {
+        "properties": {
+          "field_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "supplements_nutrition",
+                  "sportswear",
+                  "gym_equipment",
+                  "fitness_accessories",
+                  "fitness_store",
+                  "new_idea"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Id"
+          },
+          "product_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Name"
+          },
+          "product_description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Description"
+          },
+          "target_audience": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Audience"
+          },
+          "problem_solved": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem Solved"
+          },
+          "unique_value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unique Value"
+          },
+          "demand_level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "weak",
+                  "medium",
+                  "strong",
+                  "unknown"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demand Level"
+          },
+          "selling_price": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selling Price"
+          },
+          "unit_cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Cost"
+          },
+          "marketing_budget_monthly": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marketing Budget Monthly"
+          },
+          "price_currency": {
+            "type": "string",
+            "enum": [
+              "EGP",
+              "USD"
+            ],
+            "title": "Price Currency",
+            "default": "EGP"
+          },
+          "competitor_prices": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Competitor Prices"
+          },
+          "online_sales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Online Sales"
+          },
+          "followers_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Followers Count"
+          },
+          "data_confidence": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Confidence"
+          },
+          "customer_confidence_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Confidence Score",
+            "deprecated": true
+          },
+          "prototype_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "in_development",
+                  "testable",
+                  "prototype_ready",
+                  "tested_with_users"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prototype Status"
+          },
+          "customer_validation_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "planned",
+                  "interviews",
+                  "surveys",
+                  "preorders"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Validation Status"
+          },
+          "existing_audience_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "small",
+                  "growing",
+                  "established"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Existing Audience Status"
+          },
+          "estimated_quantity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Quantity"
+          },
+          "marketing_preparation_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "planned",
+                  "in_progress",
+                  "ready"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marketing Preparation Status"
+          },
+          "manufacturing_readiness_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "no_plan",
+                  "planned",
+                  "in_progress",
+                  "ready"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manufacturing Readiness Status"
+          },
+          "shipping_fulfillment_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "not_started",
+                  "planned",
+                  "in_progress",
+                  "ready"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shipping Fulfillment Status"
+          },
+          "estimated_production_cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Production Cost"
+          },
+          "estimated_production_cost_currency": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EGP",
+                  "USD"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Production Cost Currency"
+          },
+          "estimated_unit_cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Unit Cost"
+          },
+          "estimated_packaging_cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Packaging Cost"
+          },
+          "estimated_shipping_cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Shipping Cost"
+          },
+          "estimated_platform_fees": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Platform Fees"
+          },
+          "estimated_taxes": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Taxes"
+          },
+          "estimated_contingency": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Contingency"
+          },
+          "interviews_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interviews Count"
+          },
+          "surveys_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Surveys Count"
+          },
+          "preorders_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preorders Count"
+          },
+          "market_research_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "planned",
+                  "basic",
+                  "completed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Market Research Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ProductProfile"
+      },
+      "ReadinessData": {
+        "properties": {
+          "overall_assessment": {
+            "type": "string",
+            "enum": [
+              "Needs Improvement",
+              "Needs More Information",
+              "Preparing for Launch"
+            ],
+            "title": "Overall Assessment"
+          },
+          "identified_gaps": {
+            "items": {
+              "$ref": "#/components/schemas/InsightGap"
+            },
+            "type": "array",
+            "title": "Identified Gaps"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "action_plan": {
+            "items": {
+              "$ref": "#/components/schemas/ActionItem"
+            },
+            "type": "array",
+            "title": "Action Plan"
+          },
+          "mentor_needs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Mentor Needs"
+          },
+          "missing_information": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Information"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "overall_assessment",
+          "identified_gaps",
+          "recommendations",
+          "action_plan",
+          "mentor_needs",
+          "missing_information",
+          "limitations"
+        ],
+        "title": "ReadinessData"
+      },
+      "ReadinessRequest": {
+        "properties": {
+          "product_profile": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReadinessRequest"
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/ReadinessData"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ReadinessResponse"
+      },
+      "Recommendation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "user_input",
+              "model_behavior",
+              "general_business_guidance"
+            ],
+            "title": "Source"
+          },
+          "triggered_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Triggered By"
+          },
+          "evidence_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Value"
+          },
+          "issue_title": {
+            "type": "string",
+            "title": "Issue Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "why_it_matters": {
+            "type": "string",
+            "title": "Why It Matters"
+          },
+          "evidence_or_reason": {
+            "type": "string",
+            "title": "Evidence Or Reason"
+          },
+          "suggested_solution": {
+            "type": "string",
+            "title": "Suggested Solution"
+          },
+          "actionable_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Actionable Steps"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Priority"
+          },
+          "estimated_effort": {
+            "type": "string",
+            "title": "Estimated Effort"
+          },
+          "expected_outcome": {
+            "type": "string",
+            "title": "Expected Outcome"
+          },
+          "related_resources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Related Resources",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "triggered_by",
+          "issue_title",
+          "category",
+          "why_it_matters",
+          "evidence_or_reason",
+          "suggested_solution",
+          "actionable_steps",
+          "priority",
+          "estimated_effort",
+          "expected_outcome"
+        ],
+        "title": "Recommendation"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

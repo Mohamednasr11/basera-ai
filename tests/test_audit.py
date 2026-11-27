@@ -20,7 +20,7 @@ VALID_REQUEST = {
 
 
 def test_application_import_and_real_model_load():
-    assert app.title == "Product Success Prediction API"
+    assert app.title == "Bassera — AI-Powered Product Launch Decision Assistant"
     assert model_loader.load() is not None
 
 
@@ -30,8 +30,8 @@ def test_real_prediction_for_all_supported_categories():
         assert response.status_code == 200
         body = response.json()
         assert body["success"] is True
-        assert set(body["data"]) == {"prediction", "model_score", "score_type", "insights", "message"}
-        assert body["data"]["model_score"] == round(body["data"]["model_score"], 3)
+        assert {"prediction", "model_score", "score_type", "insights", "message"}.issubset(body["data"])
+        assert 0 <= body["data"]["model_score"] <= 1
 
 
 def test_lowercase_country_is_accepted_and_normalized():
@@ -44,8 +44,8 @@ def test_unknown_country_uses_pipeline_unknown_category_handling():
     assert response.status_code == 200
 
 
-def test_extra_request_field_is_rejected():
-    response = client.post("/api/v1/predict", json={**VALID_REQUEST, "unexpected": "value"})
+def test_ui_extra_request_field_is_rejected():
+    response = client.post("/api/v1/predict", json={**VALID_REQUEST, "unexpected": "value", "followers_count": 100})
     assert response.status_code == 422
 
 
@@ -55,9 +55,9 @@ def test_boolean_values_are_rejected_for_numeric_fields():
         assert response.status_code == 422
 
 
-def test_null_required_field_is_rejected():
+def test_null_optional_goal_uses_ui_fallback():
     response = client.post("/api/v1/predict", json={**VALID_REQUEST, "usd_goal": None})
-    assert response.status_code == 422
+    assert response.status_code == 200
 
 
 def test_missing_model_endpoint_returns_503(monkeypatch):
