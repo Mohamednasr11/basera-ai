@@ -15,5 +15,26 @@ router = APIRouter(prefix="/api/v1", tags=["data-quality"])
 
 @router.post("/data-quality")
 def data_quality(request: DataQualityRequest):
-    result = DataQualityEngine().calculate_sections(request.product_profile)
+    legacy = DataQualityEngine().calculate_sections(request.product_profile)
+    sections = legacy["sections"]
+    result = {
+        "score": legacy["overall"],
+        "sections": {
+            "product": sections["product"]["score"],
+            "pricing": sections["pricing_costs"]["score"],
+            "market_research": sections["market_research"]["score"],
+            "validation": sections["customer_validation"]["score"],
+        },
+        "suggestions": [
+            {"section": section_name, "action": sections[legacy_name]["improvement_tip"]}
+            for legacy_name, section_name in (
+                ("product", "product"),
+                ("pricing_costs", "pricing"),
+                ("market_research", "market_research"),
+                ("customer_validation", "validation"),
+            )
+            if sections[legacy_name]["score"] < 100
+        ],
+        "legacy": legacy,
+    }
     return {"success": True, "data": result}

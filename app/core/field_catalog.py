@@ -2,6 +2,7 @@ import unicodedata
 import re
 
 FIELD_CATALOG = {
+    "supplements": {"ar": "المكملات والتغذية", "category": "Food", "note": "Approximate mapping: nutrition and supplement products are mapped to Food."},
     "supplements_nutrition": {"ar": "المكملات والتغذية", "category": "Food", "note": "Approximate mapping: nutrition and supplement products are mapped to Food."},
     "sportswear": {"ar": "الملابس الرياضية", "category": "Fashion", "note": "Approximate mapping: apparel is mapped to Fashion."},
     "gym_equipment": {"ar": "معدات الجيم", "category": "Fashion", "note": "Approximate mapping: physical fitness equipment is mapped to Fashion."},

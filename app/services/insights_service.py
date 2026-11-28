@@ -484,6 +484,8 @@ class InsightsService:
             "disclaimer": prediction_data["disclaimer"],
             "lang": prediction_data["lang"],
             "decision_metrics": decision_metrics,
+            "assumptions": prediction_data.get("assumptions"),
+            "prediction_basis": prediction_data.get("prediction_basis"),
         }
         return {"success": True, "data": data}
 

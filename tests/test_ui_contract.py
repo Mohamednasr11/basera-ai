@@ -31,19 +31,20 @@ def test_defaults_and_goal_conflict():
     assert conflict.status_code == 422
 
 
-def test_skipped_model_when_goal_missing():
+def test_missing_goal_now_assumes_placeholder():
     response = client.post("/api/v1/predict", json={})
     assert response.status_code == 200
     data = response.json()["data"]
-    assert data["model_finding"] is None
-    assert data["model_skipped_reason"] == "goal_not_provided"
+    assert data["assumptions"]["goal_assumed"] is True
+    assert data["assumptions"]["goal_usd"] is not None
+    assert data["prediction_basis"]["ar"]
 
 
 def test_data_quality_formula_and_arabic_meta():
     response = client.post("/api/v1/data-quality", json={"product_profile": {"field_id": "sportswear", "selling_price": 100, "unit_cost": 60, "competitor_prices": [90, 110], "online_sales": False}})
     assert response.status_code == 200
     data = response.json()["data"]
-    assert set(data["sections"] ) == {"product", "pricing_costs", "market_research", "customer_validation"}
+    assert set(data["sections"]) == {"product", "pricing", "market_research", "validation"}
 
     meta = client.get("/api/v1/meta")
     assert meta.status_code == 200
