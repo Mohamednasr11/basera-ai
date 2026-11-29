@@ -1,197 +1,354 @@
 {
   "info": {
-    "name": "Basera Backend API",
-    "description": "Collection for the FastAPI campaign prediction, product insights, Arabic UI adapters, currency conversion, and data quality assessment.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "_postman_id": "ced54293-ebbb-426e-845b-0ee126480412",
+    "name": "Bassera API",
+    "description": "Bassera API هي واجهة برمجية REST مخصصة لتقييم مشاريع الشركات الناشئة ومطابقة المرشدين.\n\nتتيح الـ API:\n- فحص حالة الخدمة والبيانات الوصفية\n- تشغيل تحليلات الذكاء الاصطناعي المستقلة (توقع الحملة، تقييم الجاهزية، الرؤى، جودة البيانات)\n- إنشاء وإدارة مشاريع الشركات الناشئة عبر معالج ملف تعريف من 5 خطوات\n- تشغيل التحليل الكامل للمشروع واسترجاع التقارير بصيغة JSON أو PDF\n- استعراض المرشدين ومطابقتهم مع احتياجات المشروع المحددة\n\nعنوان الخادم يُتحكم فيه عبر متغير المجموعة `baseUrl`.\nالطلبات التي تعمل على مشروع محدد تستخدم متغير `projectId`.\nهوية الجلسة تُمرَّر عبر الترويسة `X-Guest-ID` باستخدام متغير `guestId`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "37523834",
+    "_collection_link": "https://go.postman.co/collection/37523834-ced54293-ebbb-426e-845b-0ee126480412?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:8000",
-      "type": "string"
-    }
-  ],
   "item": [
     {
       "name": "Root",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n  pm.response.to.have.status(200);\n});\n\npm.test(\"Response body parses as JSON if Content-Type is JSON\", function () {\n  var ct = pm.response.headers.get(\"Content-Type\");\n  if (pm.response.text() && ct && ct.includes(\"application/json\")) {\n    var jsonData = pm.response.json();\n    pm.expect([\"object\",\"array\"]).to.include(typeof jsonData === \"object\" && Array.isArray(jsonData) ? \"array\" : typeof jsonData);\n  }\n});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ""
+          ]
+        },
+        "description": "يرسل طلب GET إلى المسار الجذر للـ API للتحقق من أن الخادم يعمل ويستجيب."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": true,\n  \"name\": \"Bassera — AI-Powered Product Launch Decision Assistant\",\n  \"version\": \"1.0.0\",\n  \"status\": \"running\",\n  \"docs\": \"/docs\"\n}"
+        }
+      ]
     },
     {
-      "name": "Health Check",
+      "name": "Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n  pm.response.to.have.status(200);\n});\n\npm.test(\"Response body parses as JSON if Content-Type is JSON\", function () {\n  var ct = pm.response.headers.get(\"Content-Type\");\n  if (pm.response.text() && ct && ct.includes(\"application/json\")) {\n    var jsonData = pm.response.json();\n    pm.expect([\"object\",\"array\"]).to.include(typeof jsonData === \"object\" && Array.isArray(jsonData) ? \"array\" : typeof jsonData);\n  }\n});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/health"
-      }
-    },
-    {
-      "name": "Predict - Standard (USD)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"main_category\": \"Technology\",\n  \"country\": \"US\",\n  \"launch_month\": 6,\n  \"usd_goal\": 10000,\n  \"duration_days\": 30\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
         },
-        "url": "{{baseUrl}}/api/v1/predict"
-      }
+        "description": "يرسل طلب GET إلى نقطة نهاية `/health` للتحقق من حالة الخدمة وجاهزيتها."
+      },
+      "response": []
     },
     {
-      "name": "Predict - Arabic UI Category & EGP Currency",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+      "name": "Meta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n  pm.response.to.have.status(200);\n});\n\npm.test(\"Response body parses as JSON if Content-Type is JSON\", function () {\n  var ct = pm.response.headers.get(\"Content-Type\");\n  if (pm.response.text() && ct && ct.includes(\"application/json\")) {\n    var jsonData = pm.response.json();\n    pm.expect([\"object\",\"array\"]).to.include(typeof jsonData === \"object\" && Array.isArray(jsonData) ? \"array\" : typeof jsonData);\n  }\n});"
+            ]
           }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"main_category\": \"معدات الجيم\",\n  \"country\": \"EG\",\n  \"currency\": \"EGP\",\n  \"unit_price\": 1500,\n  \"unit_cost\": 800,\n  \"estimated_quantity\": 100\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": "{{baseUrl}}/api/v1/predict"
-      }
-    },
-    {
-      "name": "Predict - Invalid Month Validation",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"main_category\": \"Technology\",\n  \"country\": \"US\",\n  \"launch_month\": 13,\n  \"usd_goal\": 10000,\n  \"duration_days\": 30\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": "{{baseUrl}}/api/v1/predict"
-      }
-    },
-    {
-      "name": "Readiness - Full Profile & Data Quality",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"product_profile\": {\n    \"product_description\": \"جهاز استشعار وترشيد مياه ذكي للمنازل\",\n    \"target_audience\": \"أصحاب المنازل الشابة والمهتمين بالاستدامة\",\n    \"problem_solved\": \"ارتفاع فواتير المياه وصعوبة كشف التسريبات المبكرة\",\n    \"prototype_status\": \"tested_with_users\",\n    \"customer_validation_status\": \"interviews\",\n    \"marketing_preparation_status\": \"in_progress\",\n    \"manufacturing_readiness_status\": \"planned\",\n    \"estimated_production_cost\": 250000,\n    \"estimated_production_cost_currency\": \"EGP\",\n    \"shipping_fulfillment_status\": \"planned\",\n    \"existing_audience_status\": \"growing\"\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": "{{baseUrl}}/api/v1/readiness"
-      }
-    },
-    {
-      "name": "Readiness - Invalid Enum Validation",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"product_profile\": {\n    \"prototype_status\": \"perfect\"\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": "{{baseUrl}}/api/v1/readiness"
-      }
-    },
-    {
-      "name": "Complete Insights - Arabic UI Payload",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"main_category\": \"المكملات والتغذية\",\n  \"country\": \"EG\",\n  \"currency\": \"EGP\",\n  \"unit_price\": 1200,\n  \"unit_cost\": 600,\n  \"estimated_quantity\": 500,\n  \"product_profile\": {\n    \"product_description\": \"بروتين طبيعي مسجل ومستخلص من مواد طبيعية 100%\",\n    \"target_audience\": \"الرياضيين والمهتمين باللياقة البدنية\",\n    \"problem_solved\": \"ارتفاع أسعار البروتين المستورد وصعوبة الحصول على منتج طبيعي موثوق\",\n    \"prototype_status\": \"tested_with_users\",\n    \"customer_validation_status\": \"preorders\",\n    \"marketing_preparation_status\": \"in_progress\",\n    \"manufacturing_readiness_status\": \"ready\",\n    \"estimated_production_cost\": 300000,\n    \"estimated_production_cost_currency\": \"EGP\",\n    \"shipping_fulfillment_status\": \"in_progress\",\n    \"existing_audience_status\": \"growing\"\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": "{{baseUrl}}/api/v1/insights"
-      }
-    },
-    {
-      "name": "Insights - Minimal UI Payload (Auto Defaults)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"main_category\": \"متجر لياقة بدنية\",\n  \"country\": \"EG\",\n  \"currency\": \"EGP\",\n  \"unit_price\": 800\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": "{{baseUrl}}/api/v1/insights"
-      }
-    },
-    {
-      "name": "Mentor Directory",
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/api/v1/mentors"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/meta",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "meta"
+          ]
+        },
+        "description": "يرسل طلب GET إلى `/api/v1/meta` لاسترجاع البيانات الوصفية للـ API مثل الإصدار والإعدادات المتاحة."
+      },
+      "response": []
+    },
+    {
+      "name": "Predict",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n  pm.response.to.have.status(200);\n});\n\npm.test(\"Response body parses as JSON if Content-Type is JSON\", function () {\n  var ct = pm.response.headers.get(\"Content-Type\");\n  if (pm.response.text() && ct && ct.includes(\"application/json\")) {\n    var jsonData = pm.response.json();\n    pm.expect([\"object\",\"array\"]).to.include(typeof jsonData === \"object\" && Array.isArray(jsonData) ? \"array\" : typeof jsonData);\n  }\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"goal_amount\":490000,\"goal_currency\":\"EGP\",\"country\":\"EG\",\"lang\":\"ar\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/predict",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "predict"
+          ]
+        },
+        "description": "يرسل طلب POST إلى `/api/v1/predict` لتوقع نتائج حملة التمويل.\nيقبل الجسم: `goal_amount` (المبلغ المستهدف)، `goal_currency` (العملة)، `country` (رمز الدولة)، `lang` (لغة الاستجابة)."
+      },
+      "response": []
+    },
+    {
+      "name": "Readiness",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n  pm.response.to.have.status(200);\n});\n\npm.test(\"Response body parses as JSON if Content-Type is JSON\", function () {\n  var ct = pm.response.headers.get(\"Content-Type\");\n  if (pm.response.text() && ct && ct.includes(\"application/json\")) {\n    var jsonData = pm.response.json();\n    pm.expect([\"object\",\"array\"]).to.include(typeof jsonData === \"object\" && Array.isArray(jsonData) ? \"array\" : typeof jsonData);\n  }\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product_profile\":{\"field_id\":\"sportswear\",\"prototype_status\":\"testable\",\"customer_validation_status\":\"interviews\"}}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/readiness",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ]
+        },
+        "description": "يرسل طلب POST إلى `/api/v1/readiness` لتقييم مدى جاهزية المنتج للسوق.\nيقبل الجسم: `product_profile` يحتوي على `field_id` (مجال المنتج)، `prototype_status` (حالة النموذج الأولي)، `customer_validation_status` (حالة التحقق من العملاء)."
+      },
+      "response": []
+    },
+    {
+      "name": "Insights",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n  pm.response.to.have.status(200);\n});\n\npm.test(\"Response body parses as JSON if Content-Type is JSON\", function () {\n  var ct = pm.response.headers.get(\"Content-Type\");\n  if (pm.response.text() && ct && ct.includes(\"application/json\")) {\n    var jsonData = pm.response.json();\n    pm.expect([\"object\",\"array\"]).to.include(typeof jsonData === \"object\" && Array.isArray(jsonData) ? \"array\" : typeof jsonData);\n  }\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"goal_amount\":490000,\"goal_currency\":\"EGP\",\"product_profile\":{\"field_id\":\"sportswear\",\"selling_price\":100,\"unit_cost\":60,\"competitor_prices\":[90,110,120],\"data_confidence\":\"medium\"},\"lang\":\"ar\"}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/insights",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "insights"
+          ]
+        },
+        "description": "يرسل طلب POST إلى `/api/v1/insights` للحصول على رؤى تحليلية مستقلة عن المشروع.\nيقبل الجسم: `goal_amount`، `goal_currency`، `product_profile` (يشمل `field_id`، `selling_price`، `unit_cost`، `competitor_prices`، `data_confidence`)، و`lang`."
+      },
+      "response": []
+    },
+    {
+      "name": "Data Quality",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n  pm.response.to.have.status(200);\n});\n\npm.test(\"Response body parses as JSON if Content-Type is JSON\", function () {\n  var ct = pm.response.headers.get(\"Content-Type\");\n  if (pm.response.text() && ct && ct.includes(\"application/json\")) {\n    var jsonData = pm.response.json();\n    pm.expect([\"object\",\"array\"]).to.include(typeof jsonData === \"object\" && Array.isArray(jsonData) ? \"array\" : typeof jsonData);\n  }\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product_profile\":{\"field_id\":\"sportswear\",\"selling_price\":100,\"unit_cost\":60,\"competitor_prices\":[90,110,120]}}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/data-quality",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "data-quality"
+          ]
+        },
+        "description": "يرسل طلب POST إلى `/api/v1/data-quality` لتقييم جودة بيانات ملف المنتج بشكل مستقل (بدون مشروع محفوظ).\nيقبل الجسم: `product_profile` يحتوي على `field_id`، `selling_price`، `unit_cost`، `competitor_prices`."
+      },
+      "response": []
+    },
+    {
+      "name": "Mentors",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n  pm.response.to.have.status(200);\n});\n\npm.test(\"Response body parses as JSON if Content-Type is JSON\", function () {\n  var ct = pm.response.headers.get(\"Content-Type\");\n  if (pm.response.text() && ct && ct.includes(\"application/json\")) {\n    var jsonData = pm.response.json();\n    pm.expect([\"object\",\"array\"]).to.include(typeof jsonData === \"object\" && Array.isArray(jsonData) ? \"array\" : typeof jsonData);\n  }\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/mentors",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mentors"
+          ]
+        },
+        "description": "يرسل طلب GET إلى `/api/v1/mentors` لاسترجاع قائمة جميع المرشدين المتاحين في النظام."
+      },
+      "response": []
     },
     {
       "name": "Mentor Match",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n  pm.response.to.have.status(200);\n});\n\npm.test(\"Response body parses as JSON if Content-Type is JSON\", function () {\n  var ct = pm.response.headers.get(\"Content-Type\");\n  if (pm.response.text() && ct && ct.includes(\"application/json\")) {\n    var jsonData = pm.response.json();\n    pm.expect([\"object\",\"array\"]).to.include(typeof jsonData === \"object\" && Array.isArray(jsonData) ? \"array\" : typeof jsonData);\n  }\n});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -202,37 +359,751 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"identified_needs\": [\"marketing\", \"financial_advisory\"],\n  \"country\": \"EG\",\n  \"languages\": [\"Arabic\", \"English\"]\n}",
+          "raw": "{\"identified_needs\":[\"marketing\",\"crowdfunding\"]}",
           "options": {
             "raw": {
-              "language": "json"
+              "language": "text"
             }
           }
         },
-        "url": "{{baseUrl}}/api/v1/mentors/match"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/mentors/match",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "mentors",
+            "match"
+          ]
+        },
+        "description": "يرسل طلب POST إلى `/api/v1/mentors/match` لمطابقة المرشدين بناءً على احتياجات المشروع المحددة.\nيقبل الجسم: `identified_needs` (مصفوفة من الاحتياجات مثل \"marketing\" و\"crowdfunding\")."
+      },
+      "response": []
     },
     {
-      "name": "Mentor Match - Invalid Need Validation",
+      "name": "Create Project",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var json = pm.response.json();\nif (json.success && json.data && json.data.id) { pm.collectionVariables.set('projectId', json.data.id); }\npm.test('Create Project returns 201', function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"identified_needs\": [\"random-expert\"]\n}",
+          "raw": "{\"field_id\":\"sportswear\",\"goals\":[\"new_product_evaluation\",\"competitor_analysis\"],\"data_mode\":\"collecting\"}",
           "options": {
             "raw": {
-              "language": "json"
+              "language": "text"
             }
           }
         },
-        "url": "{{baseUrl}}/api/v1/mentors/match"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects"
+          ]
+        },
+        "description": "يرسل طلب POST إلى `/api/v1/projects` لإنشاء مشروع جديد.\nيتطلب الترويسة `X-Guest-ID` لتحديد هوية الجلسة.\nيقبل الجسم: `field_id` (مجال المشروع)، `goals` (مصفوفة الأهداف)، `data_mode` (وضع البيانات).\nعند النجاح يُخزَّن معرف المشروع تلقائياً في متغير `projectId`."
+      },
+      "response": []
+    },
+    {
+      "name": "Patch Step 1 Basics",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Step 1 saved', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":1,\"profile\":{\"project_name\":\"ملابس تدريب\",\"stage\":\"in_development\",\"audience_segments\":[\"beginners\",\"trainers\"],\"audience_description\":\"رواد الجيم المبتدئون\"}}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}"
+          ]
+        },
+        "description": "يرسل طلب PATCH إلى `/api/v1/projects/{{projectId}}` لحفظ بيانات الخطوة الأولى من معالج الملف التعريفي.\nيتطلب الترويسة `X-Guest-ID`. يقبل الجسم: `step: 1` و`profile` يحتوي على `project_name`، `stage`، `audience_segments`، `audience_description`."
+      },
+      "response": []
+    },
+    {
+      "name": "Patch Step 2 Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Step 2 saved (all 7 pain keys accepted)', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":2,\"profile\":{\"name\":\"زي رياضي\",\"description\":\"ملابس تمارين خفيفة\",\"differentiator\":\"تهوية وتصميم متين\",\"pain_points\":[\"high_price\",\"takes_space\",\"hard_to_use\",\"low_quality\",\"no_warranty\",\"not_for_beginners\",\"other\"],\"pain_story\":\"العملاء يعانون من السعر والمساحة وصعوبة الاستخدام وجودة الملابس والضمان\"}}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}"
+          ]
+        },
+        "description": "يرسل طلب PATCH إلى `/api/v1/projects/{{projectId}}` لحفظ بيانات الخطوة الثانية (بيانات المنتج).\nيتطلب الترويسة `X-Guest-ID`. يقبل الجسم: `step: 2` و`profile` يحتوي على `name`، `description`، `differentiator`، `pain_points`، `pain_story`."
+      },
+      "response": []
+    },
+    {
+      "name": "Patch Step 3 Market",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Step 3 saved', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":3,\"profile\":{\"demand_strength\":\"medium\",\"competitors\":[{\"name\":\"منافس أ\",\"price\":90,\"url\":\"https://example.com/a\",\"notes\":\"سعر منخفض\"},{\"name\":\"منافس ب\",\"price\":110,\"url\":\"https://example.com/b\",\"notes\":\"سعر متوسط\"},{\"name\":\"منافس ج\",\"price\":120,\"url\":\"https://example.com/c\",\"notes\":\"سعر مرتفع\"}]}}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}"
+          ]
+        },
+        "description": "يرسل طلب PATCH إلى `/api/v1/projects/{{projectId}}` لحفظ بيانات الخطوة الثالثة (بيانات السوق).\nيتطلب الترويسة `X-Guest-ID`. يقبل الجسم: `step: 3` و`profile` يحتوي على `demand_strength` وقائمة `competitors` (كل منافس يحتوي على `name`، `price`، `url`، `notes`)."
+      },
+      "response": []
+    },
+    {
+      "name": "Patch Step 4 Finance",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Step 4 saved', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":4,\"profile\":{\"selling_price\":100,\"unit_cost\":60,\"marketing_budget\":5000,\"numbers_unknown\":false,\"currency\":\"EGP\"}}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}"
+          ]
+        },
+        "description": "يرسل طلب PATCH إلى `/api/v1/projects/{{projectId}}` لحفظ بيانات الخطوة الرابعة (البيانات المالية).\nيتطلب الترويسة `X-Guest-ID`. يقبل الجسم: `step: 4` و`profile` يحتوي على `selling_price`، `unit_cost`، `marketing_budget`، `numbers_unknown`، `currency`."
+      },
+      "response": []
+    },
+    {
+      "name": "Patch Step 5 Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Step 5 saved', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":5,\"profile\":{\"tested_with_customers\":\"interviews\",\"online_only\":\"yes\",\"warranty_months\":6,\"followers\":1200,\"confidence\":\"close_estimate\"}}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}"
+          ]
+        },
+        "description": "يرسل طلب PATCH إلى `/api/v1/projects/{{projectId}}` لحفظ بيانات الخطوة الخامسة (بيانات التحقق).\nيتطلب الترويسة `X-Guest-ID`. يقبل الجسم: `step: 5` و`profile` يحتوي على `tested_with_customers`، `online_only`، `warranty_months`، `followers`، `confidence`."
+      },
+      "response": []
+    },
+    {
+      "name": "Saved Project Data Quality",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Data quality returns 200', function () { pm.response.to.have.status(200); });\nvar d = pm.response.json().data;\npm.test('Has 4 sections', function () { pm.expect(Object.keys(d.sections)).to.have.members(['product','pricing','market_research','validation']); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}/data-quality",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}",
+            "data-quality"
+          ]
+        },
+        "description": "يرسل طلب POST إلى `/api/v1/projects/{{projectId}}/data-quality` لتقييم جودة بيانات مشروع محفوظ.\nيتطلب الترويسة `X-Guest-ID` ومتغير `projectId` محدد. يعيد تقرير جودة البيانات مقسماً على 4 أقسام: المنتج، التسعير، أبحاث السوق، والتحقق."
+      },
+      "response": []
+    },
+    {
+      "name": "List Projects",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('List returns 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects"
+          ]
+        },
+        "description": "يرسل طلب GET إلى `/api/v1/projects` لاسترجاع قائمة جميع المشاريع المرتبطة بالجلسة الحالية. يتطلب الترويسة `X-Guest-ID`."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Project",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Get returns 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}"
+          ]
+        },
+        "description": "يرسل طلب GET إلى `/api/v1/projects/{{projectId}}` لاسترجاع بيانات مشروع محدد. يتطلب الترويسة `X-Guest-ID` ومتغير `projectId` محدد."
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Project",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Analyze returns 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}",
+            "analyze"
+          ]
+        },
+        "description": "يرسل طلب POST إلى `/api/v1/projects/{{projectId}}/analyze` لتشغيل التحليل الكامل للمشروع وتوليد التقرير. يتطلب الترويسة `X-Guest-ID` ومتغير `projectId` محدد."
+      },
+      "response": []
+    },
+    {
+      "name": "Get JSON Report",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Report returns 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}/report",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}",
+            "report"
+          ]
+        },
+        "description": "يرسل طلب GET إلى `/api/v1/projects/{{projectId}}/report` لاسترجاع تقرير التحليل الكامل للمشروع بصيغة JSON. يتطلب الترويسة `X-Guest-ID` ومتغير `projectId` محدد."
+      },
+      "response": []
+    },
+    {
+      "name": "Download PDF Report",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('PDF returns 200 (503 on machines without Pango)', function () { pm.expect([200, 503]).to.include(pm.response.code); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}/report.pdf?lang=ar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}",
+            "report.pdf"
+          ],
+          "query": [
+            {
+              "key": "lang",
+              "value": "ar"
+            }
+          ]
+        },
+        "description": "يرسل طلب GET إلى `/api/v1/projects/{{projectId}}/report.pdf` لتنزيل تقرير المشروع بصيغة PDF. يقبل معامل `lang` لتحديد لغة التقرير. يتطلب الترويسة `X-Guest-ID` ومتغير `projectId` محدد."
+      },
+      "response": []
+    },
+    {
+      "name": "Patch Step 4 Numbers Unknown",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('null prices accepted when numbers_unknown=true', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":4,\"profile\":{\"selling_price\":null,\"unit_cost\":null,\"marketing_budget\":null,\"numbers_unknown\":true,\"currency\":\"EGP\"}}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}"
+          ]
+        },
+        "description": "يرسل طلب PATCH إلى `/api/v1/projects/{{projectId}}` لحفظ الخطوة الرابعة عندما تكون الأرقام المالية غير معروفة.\nيتطلب الترويسة `X-Guest-ID`. يرسل `numbers_unknown: true` مع قيم `null` لـ `selling_price` و`unit_cost` و`marketing_budget`."
+      },
+      "response": []
+    },
+    {
+      "name": "Data Quality After Numbers Unknown",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns 200', function () { pm.response.to.have.status(200); });\npm.test('Pricing section is low', function () { pm.expect(pm.response.json().data.sections.pricing).to.be.below(50); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}/data-quality",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}",
+            "data-quality"
+          ]
+        },
+        "description": "يرسل طلب POST إلى `/api/v1/projects/{{projectId}}/data-quality` بعد حفظ الخطوة الرابعة بأرقام مجهولة. يتحقق من أن قسم التسعير في تقرير الجودة يعكس نقص البيانات المالية. يتطلب الترويسة `X-Guest-ID`."
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Price (422 example)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Negative price returns 422', function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          },
+          {
+            "key": "X-Lang",
+            "value": "ar"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":4,\"profile\":{\"selling_price\":-1}}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}"
+          ]
+        },
+        "description": "يرسل طلب PATCH إلى `/api/v1/projects/{{projectId}}` بسعر بيع سالب (-1) للتحقق من أن الـ API يرفض القيم غير الصالحة بكود 422.\nيتطلب الترويسة `X-Guest-ID` والترويسة `X-Lang: ar` لاستجابة عربية."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Project",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Delete returns 204 or 200', function () { pm.expect([200, 204]).to.include(pm.response.code); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectId}}"
+          ]
+        },
+        "description": "يرسل طلب DELETE إلى `/api/v1/projects/{{projectId}}` لحذف مشروع محدد نهائياً. يتطلب الترويسة `X-Guest-ID` ومتغير `projectId` محدد."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "projectId",
+      "value": ""
+    },
+    {
+      "key": "guestId",
+      "value": "guest-001"
     }
   ]
 }
