@@ -1,0 +1,407 @@
+{
+  "info": {
+    "name": "Bassera API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "projectId",
+      "value": ""
+    },
+    {
+      "key": "guestId",
+      "value": "guest-001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Meta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/meta"
+      }
+    },
+    {
+      "name": "Predict",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"goal_amount\":490000,\"goal_currency\":\"EGP\",\"country\":\"EG\",\"lang\":\"ar\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/predict"
+      }
+    },
+    {
+      "name": "Readiness",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product_profile\":{\"field_id\":\"sportswear\",\"prototype_status\":\"testable\",\"customer_validation_status\":\"interviews\"}}"
+        },
+        "url": "{{baseUrl}}/api/v1/readiness"
+      }
+    },
+    {
+      "name": "Insights",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"goal_amount\":490000,\"goal_currency\":\"EGP\",\"product_profile\":{\"field_id\":\"sportswear\",\"selling_price\":100,\"unit_cost\":60,\"competitor_prices\":[90,110,120],\"data_confidence\":\"medium\"},\"lang\":\"ar\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/insights"
+      }
+    },
+    {
+      "name": "Data Quality",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product_profile\":{\"field_id\":\"sportswear\",\"selling_price\":100,\"unit_cost\":60,\"competitor_prices\":[90,110,120]}}"
+        },
+        "url": "{{baseUrl}}/api/v1/data-quality"
+      }
+    },
+    {
+      "name": "Mentors",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/mentors"
+      }
+    },
+    {
+      "name": "Mentor Match",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identified_needs\":[\"marketing\",\"crowdfunding\"]}"
+        },
+        "url": "{{baseUrl}}/api/v1/mentors/match"
+      }
+    },
+    {
+      "name": "Create Project",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"field_id\":\"sportswear\",\"goals\":[\"new_product_evaluation\",\"competitor_analysis\"],\"data_mode\":\"collecting\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/projects"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var json = pm.response.json();",
+              "if (json.success && json.data && json.data.id) { pm.collectionVariables.set(\"projectId\", json.data.id); }",
+              "pm.test(\"Create Project returns 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patch Step 1 Basics",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":1,\"profile\":{\"project_name\":\"ملابس تدريب\",\"stage\":\"prototype\",\"audience_segments\":[\"beginners\",\"trainers\"],\"audience_description\":\"رواد الجيم المبتدئون\"}}"
+        },
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Patch Step 2 Product",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\": 2, \"profile\": {\"name\": \"زي رياضي\", \"description\": \"ملابس تمارين خفيفة\", \"differentiator\": \"تهوية وتصميم متين\", \"pain_points\": [\"high_price\", \"takes_space\", \"hard_to_use\", \"low_quality\", \"no_warranty\", \"not_for_beginners\", \"other\"], \"pain_story\": \"العملاء يعانون من السعر والمساحة وصعوبة الاستخدام وجودة الملابس والضمان\"}}"
+        },
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Pain Enum Smoke",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":2,\"profile\":{\"pain_points\":[\"high_price\",\"takes_space\",\"hard_to_use\",\"low_quality\",\"no_warranty\",\"not_for_beginners\",\"other\"]}}"
+        },
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Patch Step 3 Market",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\": 3, \"profile\": {\"demand_strength\": \"medium\", \"competitors\": [{\"name\": \"منافس أ\", \"price\": 90, \"url\": \"https://example.com/a\", \"notes\": \"سعر منخفض\"}, {\"name\": \"منافس ب\", \"price\": 110, \"url\": \"https://example.com/b\", \"notes\": \"سعر متوسط\"}, {\"name\": \"منافس ج\", \"price\": 120, \"url\": \"https://example.com/c\", \"notes\": \"سعر مرتفع\"}]}}"
+        },
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Patch Step 4 Finance",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":4,\"profile\":{\"selling_price\":100,\"unit_cost\":60,\"marketing_budget\":5000,\"numbers_unknown\":false,\"currency\":\"EGP\"}}"
+        },
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Patch Step 4 Numbers Unknown",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":4,\"profile\":{\"selling_price\":null,\"unit_cost\":null,\"marketing_budget\":null,\"numbers_unknown\":true,\"currency\":\"EGP\"}}"
+        },
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Patch Step 5 Validation",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"step\":5,\"profile\":{\"tested_with_customers\":\"interviews\",\"online_only\":\"yes\",\"warranty_months\":6,\"followers\":1200,\"confidence\":\"close_estimate\"}}"
+        },
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Saved Project Data Quality",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/data-quality"
+      }
+    },
+    {
+      "name": "List Projects",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects"
+      }
+    },
+    {
+      "name": "Get Project",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+      }
+    },
+    {
+      "name": "Analyze Project",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/analyze"
+      }
+    },
+    {
+      "name": "Get JSON Report",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/report"
+      }
+    },
+    {
+      "name": "Download PDF Report",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/report.pdf?lang=ar"
+      }
+    },
+    {
+      "name": "Delete Project",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-Guest-ID",
+            "value": "{{guestId}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+      }
+    }
+  ]
+}

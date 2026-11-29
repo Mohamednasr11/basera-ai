@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"bassera-ai","appId":"1:41517714331:android:4f7c310ea34c943fecaf3e","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"bassera-ai","configurations":{"android":"1:41517714331:android:4f7c310ea34c943fecaf3e","ios":"1:41517714331:ios:0f768afd93664e13ecaf3e"}}}}}}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "41517714331",
+    "project_id": "bassera-ai",
+    "storage_bucket": "bassera-ai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:41517714331:android:4f7c310ea34c943fecaf3e",
+        "android_client_info": {
+          "package_name": "com.example.bassera_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-Mt5CdB400qNVTBtMvyd3oVT2FJMpoyc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

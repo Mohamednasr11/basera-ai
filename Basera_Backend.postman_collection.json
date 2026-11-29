@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Basera Backend API",
+    "description": "Collection for the FastAPI campaign prediction, product insights, Arabic UI adapters, currency conversion, and data quality assessment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Predict - Standard (USD)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"main_category\": \"Technology\",\n  \"country\": \"US\",\n  \"launch_month\": 6,\n  \"usd_goal\": 10000,\n  \"duration_days\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/predict"
+      }
+    },
+    {
+      "name": "Predict - Arabic UI Category & EGP Currency",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"main_category\": \"معدات الجيم\",\n  \"country\": \"EG\",\n  \"currency\": \"EGP\",\n  \"unit_price\": 1500,\n  \"unit_cost\": 800,\n  \"estimated_quantity\": 100\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/predict"
+      }
+    },
+    {
+      "name": "Predict - Invalid Month Validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"main_category\": \"Technology\",\n  \"country\": \"US\",\n  \"launch_month\": 13,\n  \"usd_goal\": 10000,\n  \"duration_days\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/predict"
+      }
+    },
+    {
+      "name": "Readiness - Full Profile & Data Quality",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_profile\": {\n    \"product_description\": \"جهاز استشعار وترشيد مياه ذكي للمنازل\",\n    \"target_audience\": \"أصحاب المنازل الشابة والمهتمين بالاستدامة\",\n    \"problem_solved\": \"ارتفاع فواتير المياه وصعوبة كشف التسريبات المبكرة\",\n    \"prototype_status\": \"tested_with_users\",\n    \"customer_validation_status\": \"interviews\",\n    \"marketing_preparation_status\": \"in_progress\",\n    \"manufacturing_readiness_status\": \"planned\",\n    \"estimated_production_cost\": 250000,\n    \"estimated_production_cost_currency\": \"EGP\",\n    \"shipping_fulfillment_status\": \"planned\",\n    \"existing_audience_status\": \"growing\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/readiness"
+      }
+    },
+    {
+      "name": "Readiness - Invalid Enum Validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_profile\": {\n    \"prototype_status\": \"perfect\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/readiness"
+      }
+    },
+    {
+      "name": "Complete Insights - Arabic UI Payload",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"main_category\": \"المكملات والتغذية\",\n  \"country\": \"EG\",\n  \"currency\": \"EGP\",\n  \"unit_price\": 1200,\n  \"unit_cost\": 600,\n  \"estimated_quantity\": 500,\n  \"product_profile\": {\n    \"product_description\": \"بروتين طبيعي مسجل ومستخلص من مواد طبيعية 100%\",\n    \"target_audience\": \"الرياضيين والمهتمين باللياقة البدنية\",\n    \"problem_solved\": \"ارتفاع أسعار البروتين المستورد وصعوبة الحصول على منتج طبيعي موثوق\",\n    \"prototype_status\": \"tested_with_users\",\n    \"customer_validation_status\": \"preorders\",\n    \"marketing_preparation_status\": \"in_progress\",\n    \"manufacturing_readiness_status\": \"ready\",\n    \"estimated_production_cost\": 300000,\n    \"estimated_production_cost_currency\": \"EGP\",\n    \"shipping_fulfillment_status\": \"in_progress\",\n    \"existing_audience_status\": \"growing\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/insights"
+      }
+    },
+    {
+      "name": "Insights - Minimal UI Payload (Auto Defaults)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"main_category\": \"متجر لياقة بدنية\",\n  \"country\": \"EG\",\n  \"currency\": \"EGP\",\n  \"unit_price\": 800\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/insights"
+      }
+    },
+    {
+      "name": "Mentor Directory",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/mentors"
+      }
+    },
+    {
+      "name": "Mentor Match",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identified_needs\": [\"marketing\", \"financial_advisory\"],\n  \"country\": \"EG\",\n  \"languages\": [\"Arabic\", \"English\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/mentors/match"
+      }
+    },
+    {
+      "name": "Mentor Match - Invalid Need Validation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identified_needs\": [\"random-expert\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/mentors/match"
+      }
+    }
+  ]
+}
