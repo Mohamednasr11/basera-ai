@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_text_styles.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
+    final tajawalFontFamily = GoogleFonts.tajawal().fontFamily;
+    final baseTextTheme = GoogleFonts.tajawalTextTheme();
+
     return ThemeData(
       useMaterial3: true,
+      fontFamily: tajawalFontFamily,
       scaffoldBackgroundColor: AppColors.background,
       primaryColor: AppColors.primary,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
         primary: AppColors.primary,
         secondary: AppColors.accentTeal,
-        background: AppColors.background,
         surface: AppColors.cardBackground,
       ),
+      textTheme: baseTextTheme,
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,

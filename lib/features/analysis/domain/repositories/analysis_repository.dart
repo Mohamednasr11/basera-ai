@@ -1,12 +1,8 @@
 import 'package:dartz/dartz.dart';
 import '../../../../core/error/failures.dart';
-import '../entities/campaign.dart';
-import '../entities/product_profile.dart';
-import '../entities/analysis_result.dart';
+import '../entities/analysis_report_entity.dart';
 
 abstract class AnalysisRepository {
-  Future<Either<Failure, AnalysisResult>> analyzeCampaign({
-    required Campaign campaign,
-    required ProductProfileEntity profile,
-  });
+  Future<Either<Failure, AnalysisReportEntity>> analyzeProject(String projectId);
+  Future<Either<Failure, AnalysisReportEntity>> getProjectReport(String projectId, {String lang = 'ar'});
 }
