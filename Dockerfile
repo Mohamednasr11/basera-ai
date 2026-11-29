@@ -2,7 +2,7 @@ FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=8000
+    PORT=7860
 
 WORKDIR /app
 
@@ -13,13 +13,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-cairo fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt ./
+COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app ./app
-COPY model ./model
-COPY .env.example ./.env.example
+COPY backend/app ./app
+COPY backend/model ./model
+COPY backend/.env.example ./.env.example
 
-EXPOSE 8000
+EXPOSE 7860
 
-CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT}
+CMD uvicorn app.main:app --host 0.0.0.0 --port 7860
