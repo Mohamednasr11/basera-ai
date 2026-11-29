@@ -29,6 +29,24 @@ This backend serves the existing Kickstarter product-success model to a Flutter 
 - `app/ml/category_mapper.py`: maps Arabic/English UI categories to saved-model categories
 - `app/services/financial_converter.py`: converts EGP to USD and derives an initial funding goal
 - `app/services/data_quality_engine.py`: computes overall and subcategory data-quality scores
+- `app/db/models.py`: SQLAlchemy project and analysis persistence
+- `app/services/feature_mapper.py`: exact model feature mapping and assumed goal derivation
+- `app/services/pdf_report.py`: HTML/Jinja2 and WeasyPrint PDF export
+
+## Project workflow API
+
+Create a draft with `POST /api/v1/projects`, then save one section at a time with `PATCH /api/v1/projects/{id}` using `step` 0–5. Guest isolation uses `X-Guest-ID`. SQLite is the default; set `DATABASE_URL` for PostgreSQL.
+
+- `POST /api/v1/projects`
+- `PATCH /api/v1/projects/{id}`
+- `GET /api/v1/projects/{id}`
+- `GET /api/v1/projects`
+- `DELETE /api/v1/projects/{id}`
+- `POST /api/v1/projects/{id}/analyze`
+- `GET /api/v1/projects/{id}/report`
+- `GET /api/v1/projects/{id}/report.pdf?lang=ar`
+
+Missing goals are derived from field defaults plus 10× marketing budget and returned with `assumed=true`. See `docs/field_mapping.md` for model features and field usage.
 
 ## Install and run
 
@@ -40,6 +58,12 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 Swagger is at `http://127.0.0.1:8000/docs`; ReDoc is at `/redoc`.
+
+## Flutter integration notes
+
+- Send `null` (not `0`) when a numeric field is empty or unknown.
+- Send `X-Guest-ID` on every API request.
+- Read wizard chips and labels from `data.project_enums` in `GET /api/v1/meta`; `data.enums` contains legacy labels and may remain out of sync.
 
 ## Environment variables
 

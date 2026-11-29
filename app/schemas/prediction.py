@@ -22,6 +22,7 @@ class PredictionRequest(BaseModel):
     estimated_quantity: Optional[StrictInt] = Field(default=None, ge=0)
     unit_cost: Optional[Union[StrictInt, StrictFloat]] = Field(default=None, ge=0)
     lang: Literal["ar", "en"] = "ar"
+    product_profile: Optional[dict] = None
 
     @field_validator("goal_amount", "usd_goal", "unit_cost")
     @classmethod
@@ -66,6 +67,8 @@ class PredictionData(BaseModel):
     lang: Literal["ar", "en"]
     model_finding: Optional[dict] = None
     model_skipped_reason: Optional[Literal["goal_not_provided"]] = None
+    assumptions: dict = {}
+    prediction_basis: dict = {}
 
 
 class PredictionResponse(BaseModel):

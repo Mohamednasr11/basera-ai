@@ -25,9 +25,10 @@ class ProductProfile(BaseModel):
     problem_solved: Optional[str] = Field(default=None, max_length=1000)
     unique_value: Optional[str] = Field(default=None, max_length=500)
     demand_level: Optional[Literal["weak", "medium", "strong", "unknown"]] = None
-    selling_price: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
+    selling_price: Optional[StrictInt | StrictFloat] = Field(default=None, gt=0)
     unit_cost: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
     marketing_budget_monthly: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
+    marketing_budget: Optional[StrictInt | StrictFloat] = Field(default=None, ge=0)
     price_currency: Literal["EGP", "USD"] = "EGP"
     competitor_prices: Optional[list[StrictInt | StrictFloat]] = None
     online_sales: Optional[StrictBool] = None

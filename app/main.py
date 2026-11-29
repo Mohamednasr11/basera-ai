@@ -20,7 +20,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -31,12 +31,24 @@ insights_service = InsightsService(model_loader, prediction_service)
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    lang_ar = request.query_params.get("lang") == "ar" or request.headers.get("accept-language", "").lower().startswith("ar") or request.headers.get("x-lang") == "ar"
+    translations = {
+        "greater_than_equal": "القيمة يجب ألا تكون أقل من الصفر",
+        "greater_than": "القيمة يجب أن تكون أكبر من الصفر",
+        "literal_error": "القيمة غير مسموح بها؛ استخدم أحد الخيارات المتاحة",
+        "missing": "هذا الحقل مطلوب",
+        "string_too_short": "النص قصير جدًا",
+        "string_too_long": "النص طويل جدًا",
+        "int_parsing": "القيمة يجب أن تكون رقمًا صحيحًا",
+        "float_parsing": "القيمة يجب أن تكون رقمًا",
+    }
     detail = []
     for error in exc.errors():
+        message = translations.get(error.get("type"), "قيمة الحقل غير صالحة") if lang_ar else error.get("msg")
         detail.append({
             "type": error.get("type"),
             "location": error.get("loc"),
-            "message": error.get("msg"),
+            "message": message,
             "input": error.get("input"),
         })
     return JSONResponse(
@@ -78,3 +90,12 @@ app.include_router(insights_router(insights_service))
 app.include_router(mentors_router(insights_service))
 app.include_router(meta_router)
 app.include_router(data_quality_router)
+
+from app.db.database import engine
+from app.db.models import Base
+from app.api.routes.projects import router as projects_router
+from app.api.routes.project_analysis import project_analysis_router
+
+Base.metadata.create_all(bind=engine)
+app.include_router(projects_router)
+app.include_router(project_analysis_router(prediction_service, insights_service))

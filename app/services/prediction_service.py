@@ -8,6 +8,7 @@ from app.ml.category_mapper import CategoryMapper
 from app.ml.model_loader import ModelLoader
 from app.schemas.prediction import PredictionRequest
 from app.services.financial_converter import FinancialConverter
+from app.services.assumptions import build_assumptions, PREDICTION_BASIS
 
 
 class PredictionError(RuntimeError):
@@ -41,6 +42,8 @@ class PredictionService:
                 "lang": request.lang,
                 "model_finding": None,
                 "model_skipped_reason": "goal_not_provided",
+                "assumptions": build_assumptions(False, None, request.country, 30, request.launch_month),
+                "prediction_basis": PREDICTION_BASIS,
             },
         }
 
@@ -53,6 +56,14 @@ class PredictionService:
             defaults.append("duration_days")
         launch_month = request.launch_month or datetime.now().month
         duration_days = request.duration_days or 30
+
+        goal_assumed = request.goal_amount is None and request.usd_goal is None
+        if goal_assumed:
+            profile = getattr(request, "product_profile", None) or {}
+            from app.services.assumptions import derive_placeholder_goal
+            assumed_amount, assumed_currency, _ = derive_placeholder_goal(profile, converter.egp_per_usd)
+            request.goal_amount = assumed_amount
+            request.goal_currency = assumed_currency
 
         goal_used, goal_source = converter.derive_goal_usd(
             request.goal_amount,
@@ -70,7 +81,10 @@ class PredictionService:
         trained_countries = self.model_loader.trained_country_values()
         warnings = [] if not trained_countries or request.country in trained_countries else ["country_not_in_training_data"]
         profile = getattr(request, "product_profile", None)
-        category_source = (profile.field_id if profile is not None and profile.field_id is not None else request.main_category or "new_idea")
+        if isinstance(profile, dict):
+            category_source = profile.get("field_id") or request.main_category or "new_idea"
+        else:
+            category_source = (profile.field_id if profile is not None and profile.field_id is not None else request.main_category or "new_idea")
         category = CategoryMapper.map(category_source)
         row = pd.DataFrame([{
             "main_category": category,
@@ -116,5 +130,7 @@ class PredictionService:
                     "score_type": "uncalibrated_score",
                 },
                 "model_skipped_reason": None,
+                "assumptions": build_assumptions(goal_assumed, goal_used, request.country, duration_days, launch_month),
+                "prediction_basis": PREDICTION_BASIS,
             },
         }
