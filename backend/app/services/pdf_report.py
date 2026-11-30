@@ -35,16 +35,22 @@ def ar(text: str) -> str:
 def _build_pdf_reportlab(profile: dict, result: dict, lang: str = "ar") -> bytes:
     regular = FONTS / "Cairo-Regular.ttf"
     bold = FONTS / "Cairo-Bold.ttf"
+    amiri_reg = FONTS / "Amiri-Regular.ttf"
+    amiri_bold = FONTS / "Amiri-Bold.ttf"
 
-    font_reg_name = "Cairo-Reg"
-    font_bold_name = "Cairo-Bold"
+    font_reg_name = "Arabic-Reg"
+    font_bold_name = "Arabic-Bold"
 
-    if regular.is_file():
+    if amiri_reg.is_file():
+        pdfmetrics.registerFont(TTFont(font_reg_name, str(amiri_reg)))
+    elif regular.is_file():
         pdfmetrics.registerFont(TTFont(font_reg_name, str(regular)))
     else:
         font_reg_name = "Helvetica"
 
-    if bold.is_file():
+    if amiri_bold.is_file():
+        pdfmetrics.registerFont(TTFont(font_bold_name, str(amiri_bold)))
+    elif bold.is_file():
         pdfmetrics.registerFont(TTFont(font_bold_name, str(bold)))
     else:
         font_bold_name = font_reg_name
