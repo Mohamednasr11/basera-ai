@@ -32,7 +32,7 @@ class _AnalysisResultsPageState extends State<AnalysisResultsPage> {
     }
   }
 
-  void _triggerPdfDownload(BuildContext context) async {
+  void _triggerPdfDownload() async {
     final authState = context.read<AuthCubit>().state;
     final isLoggedIn = authState is AuthAuthenticatedState || FirebaseAuth.instance.currentUser != null;
     final projectId = context.read<PlanYourProjectCubit>().currentProjectId ?? 'demo';
@@ -43,14 +43,15 @@ class _AnalysisResultsPageState extends State<AnalysisResultsPage> {
         context: context,
       );
       final success = await PdfDownloader.downloadAndOpenPdf(projectId: projectId);
-      if (success && mounted) {
+      if (!mounted) return;
+      if (success) {
         ShowToast.showToastSuccessTop(
           message: 'تم تنزيل ملَف التقرير وفتحه بنجاح! 📄',
           context: context,
         );
-      } else if (!success && mounted) {
+      } else {
         ShowToast.showToastErrorTop(
-          message: 'توليد الـ PDF متاح على خادم Render الحي عند الرفع.',
+          message: 'تعذر تحميل ملف الـ PDF حالياً، يرجى المحاولة لاحقاً.',
           context: context,
         );
       }
@@ -226,7 +227,7 @@ class _AnalysisResultsPageState extends State<AnalysisResultsPage> {
                       children: [
                         Expanded(
                           child: GestureDetector(
-                            onTap: () => _triggerPdfDownload(context),
+                            onTap: _triggerPdfDownload,
                             child: Container(
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(

@@ -5,6 +5,7 @@ import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/toast/toast.dart';
+import '../../../../core/widgets/app_shimmer.dart';
 import '../../../planYourProject/presentation/cubit/plan_your_project_cubit.dart';
 import '../cubit/saved_projects_cubit.dart';
 
@@ -33,12 +34,6 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.search_rounded, color: AppColors.textPrimary),
-              onPressed: () {},
-            ),
-          ],
           title: Column(
             children: [
               Text(
@@ -120,9 +115,9 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
                     ),
                     const SizedBox(height: 20),
 
-                    // Saved Project Item List or Mock Card
+                    // Saved Project Item List or Shimmer Card Loader
                     if (state is SavedProjectsLoadingState)
-                      const Center(child: CircularProgressIndicator(color: AppColors.primary))
+                      const CardSkeletonLoader(count: 3)
                     else if (projects.isEmpty)
                       _buildProjectCard(
                         id: 'demo-1',

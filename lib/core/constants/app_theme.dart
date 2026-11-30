@@ -14,7 +14,6 @@ class AppTheme {
         seedColor: AppColors.primary,
         primary: AppColors.primary,
         secondary: AppColors.accentTeal,
-        background: AppColors.background,
         surface: AppColors.cardBackground,
       ),
       textTheme: baseTextTheme.copyWith(

@@ -7,6 +7,7 @@ class ApiInterceptor extends Interceptor {
     options.headers['Content-Type'] = 'application/json';
     options.headers['Accept'] = 'application/json';
     options.headers['X-Lang'] = 'ar';
+    options.headers['Bypass-Tunnel-Remainder'] = 'true';
 
     final currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser != null) {

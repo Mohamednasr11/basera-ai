@@ -3,5 +3,5 @@ class AppConstants {
   static const String defaultCurrency = 'EGP';
   static const String defaultCountry = 'EG';
   static const int connectTimeoutSeconds = 30;
-  static const int receiveTimeoutSeconds = 60;
+  static const int receiveTimeoutSeconds = 120;
 }
