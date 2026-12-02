@@ -32,4 +32,10 @@ class AppTextStyles {
         fontWeight: FontWeight.bold,
         color: Colors.white,
       );
+
+  static TextStyle get userNameStyle => GoogleFonts.tajawal(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+        color: AppColors.accentOrange,
+      );
 }

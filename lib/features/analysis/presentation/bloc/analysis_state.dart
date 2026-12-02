@@ -1,31 +1,35 @@
 import 'package:equatable/equatable.dart';
-import '../../domain/entities/analysis_result.dart';
+import '../../domain/entities/analysis_report_entity.dart';
 
-abstract class AnalysisState extends Equatable {
-  const AnalysisState();
+enum AnalysisStatus { initial, loading, success, failure }
+
+class AnalysisState extends Equatable {
+  final AnalysisStatus status;
+  final AnalysisReportEntity? report;
+  final String errorMessage;
+  final bool isPdfExporting;
+
+  const AnalysisState({
+    this.status = AnalysisStatus.initial,
+    this.report,
+    this.errorMessage = '',
+    this.isPdfExporting = false,
+  });
+
+  AnalysisState copyWith({
+    AnalysisStatus? status,
+    AnalysisReportEntity? report,
+    String? errorMessage,
+    bool? isPdfExporting,
+  }) {
+    return AnalysisState(
+      status: status ?? this.status,
+      report: report ?? this.report,
+      errorMessage: errorMessage ?? this.errorMessage,
+      isPdfExporting: isPdfExporting ?? this.isPdfExporting,
+    );
+  }
 
   @override
-  List<Object?> get props => [];
-}
-
-class AnalysisInitialState extends AnalysisState {}
-
-class AnalysisLoadingState extends AnalysisState {}
-
-class AnalysisSuccessState extends AnalysisState {
-  final AnalysisResult result;
-
-  const AnalysisSuccessState(this.result);
-
-  @override
-  List<Object?> get props => [result];
-}
-
-class AnalysisFailureState extends AnalysisState {
-  final String message;
-
-  const AnalysisFailureState(this.message);
-
-  @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [status, report, errorMessage, isPdfExporting];
 }

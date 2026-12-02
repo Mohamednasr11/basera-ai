@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../constants/api_constants.dart';
 import '../constants/app_constants.dart';
 import 'api_interceptor.dart';
@@ -15,7 +16,18 @@ class DioClient {
         headers: {'Content-Type': 'application/json'},
       ),
     );
-    _dio.interceptors.add(ApiInterceptor());
+    _dio.interceptors.addAll([
+      ApiInterceptor(),
+      PrettyDioLogger(
+        requestHeader: false,
+        requestBody: true,
+        responseBody: true,
+        responseHeader: false,
+        error: true,
+        compact: true,
+        maxWidth: 90,
+      ),
+    ]);
   }
 
   Future<Response> get(String path, {Map<String, dynamic>? queryParameters}) async {
@@ -24,5 +36,13 @@ class DioClient {
 
   Future<Response> post(String path, {dynamic data}) async {
     return await _dio.post(path, data: data);
+  }
+
+  Future<Response> patch(String path, {dynamic data}) async {
+    return await _dio.patch(path, data: data);
+  }
+
+  Future<Response> delete(String path) async {
+    return await _dio.delete(path);
   }
 }

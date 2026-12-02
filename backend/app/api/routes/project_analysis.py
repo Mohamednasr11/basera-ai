@@ -104,11 +104,11 @@ def project_analysis_router(prediction_service: PredictionService, insights_serv
         analysis = db.query(Analysis).filter(Analysis.project_id == project.id).order_by(Analysis.created_at.desc()).first()
         if not analysis:
             raise HTTPException(409, detail={"success": False, "error": "analysis_stale", "message": stale_msg, "detail": stale_msg})
-        from app.services.pdf_report import build_pdf, PDFUnavailableError
+        from app.services.pdf_report import build_pdf
         try:
             pdf = build_pdf(project.profile, analysis.result, lang)
-        except PDFUnavailableError as exc:
-            raise HTTPException(status_code=503, detail={"error":"pdf_unavailable","message":"WeasyPrint/Pango runtime or bundled Cairo font is unavailable","detail":str(exc)}) from exc
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail={"error": "pdf_unavailable", "message": "PDF generation is unavailable", "detail": str(exc)}) from exc
         return StreamingResponse(iter([pdf]), media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="bassera-{project.id}.pdf"'})
 
     return router

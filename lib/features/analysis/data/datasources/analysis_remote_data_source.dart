@@ -1,19 +1,31 @@
-import '../../../../core/constants/api_constants.dart';
-import '../../../../core/network/dio_client.dart';
-import '../models/analysis_response_model.dart';
+import '../../../../core/network/api_client.dart';
+import '../models/analysis_report_model.dart';
 
 abstract class AnalysisRemoteDataSource {
-  Future<AnalysisResponseModel> analyzeCampaign(Map<String, dynamic> body);
+  Future<AnalysisReportModel> analyzeProject(String projectId);
+  Future<AnalysisReportModel> getProjectReport(String projectId, {String lang = 'ar'});
+  Future<List<int>> downloadReportPdf(String projectId, {String lang = 'ar'});
 }
 
 class AnalysisRemoteDataSourceImpl implements AnalysisRemoteDataSource {
-  final DioClient client;
+  final ApiClient apiClient;
 
-  AnalysisRemoteDataSourceImpl({required this.client});
+  AnalysisRemoteDataSourceImpl({required this.apiClient});
 
   @override
-  Future<AnalysisResponseModel> analyzeCampaign(Map<String, dynamic> body) async {
-    final response = await client.post(ApiConstants.insights, data: body);
-    return AnalysisResponseModel.fromJson(response.data);
+  Future<AnalysisReportModel> analyzeProject(String projectId) async {
+    final res = await apiClient.analyzeProject(projectId);
+    return AnalysisReportModel.fromJson(res);
+  }
+
+  @override
+  Future<AnalysisReportModel> getProjectReport(String projectId, {String lang = 'ar'}) async {
+    final res = await apiClient.getProjectReport(projectId, lang: lang);
+    return AnalysisReportModel.fromJson(res);
+  }
+
+  @override
+  Future<List<int>> downloadReportPdf(String projectId, {String lang = 'ar'}) async {
+    return await apiClient.downloadProjectReportPdf(projectId, lang: lang);
   }
 }

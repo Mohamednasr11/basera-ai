@@ -20,3 +20,19 @@ class CacheFailure extends Failure {
 class NetworkFailure extends Failure {
   const NetworkFailure([super.message = 'يرجى التأكد من الاتصال بالإنترنت']);
 }
+
+class InvalidCredentialsFailure extends Failure {
+  const InvalidCredentialsFailure([super.message = 'اسم المستخدم أو كلمة المرور غير صحيحة']);
+}
+
+class EmailAlreadyInUseFailure extends Failure {
+  const EmailAlreadyInUseFailure([super.message = 'البريد الإلكتروني مستخدم بالفعل']);
+}
+
+class WeakPasswordFailure extends Failure {
+  const WeakPasswordFailure([super.message = 'كلمة المرور ضعيفة للغاية. يرجى إدخال 6 أحرف على الأقل']);
+}
+
+class TimeoutFailure extends Failure {
+  const TimeoutFailure([super.message = 'انتهت مهلة الاتصال بالخادم. يرجى المحاولة لاحقاً']);
+}

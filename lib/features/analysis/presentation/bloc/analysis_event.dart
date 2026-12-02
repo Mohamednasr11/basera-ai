@@ -1,6 +1,4 @@
 import 'package:equatable/equatable.dart';
-import '../../domain/entities/campaign.dart';
-import '../../domain/entities/product_profile.dart';
 
 abstract class AnalysisEvent extends Equatable {
   const AnalysisEvent();
@@ -9,12 +7,26 @@ abstract class AnalysisEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class SubmitAnalysisEvent extends AnalysisEvent {
-  final Campaign campaign;
-  final ProductProfileEntity profile;
-
-  const SubmitAnalysisEvent({required this.campaign, required this.profile});
+class AnalysisStarted extends AnalysisEvent {
+  final String projectId;
+  const AnalysisStarted(this.projectId);
 
   @override
-  List<Object?> get props => [campaign, profile];
+  List<Object?> get props => [projectId];
+}
+
+class AnalysisRetried extends AnalysisEvent {
+  final String projectId;
+  const AnalysisRetried(this.projectId);
+
+  @override
+  List<Object?> get props => [projectId];
+}
+
+class PdfExportRequested extends AnalysisEvent {
+  final String projectId;
+  const PdfExportRequested(this.projectId);
+
+  @override
+  List<Object?> get props => [projectId];
 }
