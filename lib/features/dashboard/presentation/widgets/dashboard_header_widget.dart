@@ -10,11 +10,14 @@ class DashboardHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AuthCubit, AuthState>(
-      builder: (context, state) {
-        final userName = (state is AuthAuthenticatedState)
-            ? (state.user.displayName ?? 'يا بطل')
-            : 'يا بطل';
+    return BlocSelector<AuthCubit, AuthState, String>(
+      selector: (state) {
+        if (state is AuthAuthenticatedState) {
+          return state.user.displayName ?? 'يا بطل';
+        }
+        return 'يا بطل';
+      },
+      builder: (context, userName) {
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

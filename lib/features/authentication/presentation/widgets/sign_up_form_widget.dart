@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/di/injection_container.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/toast/toast.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
-import '../cubit/auth_cubit.dart';
-import '../cubit/auth_state.dart';
+import '../cubit/sign_up_cubit.dart';
+import '../cubit/sign_up_state.dart';
 
-class SignUpFormWidget extends StatefulWidget {
+class SignUpFormWidget extends StatelessWidget {
   final VoidCallback? onSuccess;
 
   const SignUpFormWidget({
@@ -16,10 +18,24 @@ class SignUpFormWidget extends StatefulWidget {
   });
 
   @override
-  State<SignUpFormWidget> createState() => _SignUpFormWidgetState();
+  Widget build(BuildContext context) {
+    return BlocProvider<SignUpCubit>(
+      create: (_) => sl<SignUpCubit>(),
+      child: _SignUpFormView(onSuccess: onSuccess),
+    );
+  }
 }
 
-class _SignUpFormWidgetState extends State<SignUpFormWidget> {
+class _SignUpFormView extends StatefulWidget {
+  final VoidCallback? onSuccess;
+
+  const _SignUpFormView({this.onSuccess});
+
+  @override
+  State<_SignUpFormView> createState() => _SignUpFormViewState();
+}
+
+class _SignUpFormViewState extends State<_SignUpFormView> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
@@ -39,7 +55,11 @@ class _SignUpFormWidgetState extends State<SignUpFormWidget> {
       final name = _nameController.text.trim();
       final email = _emailController.text.trim();
       final password = _passwordController.text.trim();
-      context.read<AuthCubit>().register(name, email, password);
+      context.read<SignUpCubit>().register(
+        name: name,
+        email: email,
+        password: password,
+      );
     }
   }
 
@@ -114,12 +134,11 @@ class _SignUpFormWidgetState extends State<SignUpFormWidget> {
           ),
           const SizedBox(height: 32),
 
-          BlocConsumer<AuthCubit, AuthState>(
+          BlocConsumer<SignUpCubit, SignUpState>(
             listener: (context, state) {
-              if (state is AuthAuthenticatedState) {
+              if (state.status == SignUpStatus.success) {
                 ShowToast.showToastSuccessTop(
-                  message:
-                      'تم إنشاء الحساب بنجاح! أهلاً بك ${state.user.displayName ?? ""}',
+                  message: 'تم إنشاء الحساب بنجاح! أهلاً بك',
                   context: context,
                 );
                 if (widget.onSuccess != null) {
@@ -127,9 +146,9 @@ class _SignUpFormWidgetState extends State<SignUpFormWidget> {
                 } else {
                   Navigator.of(context).pushReplacementNamed('/dashboard');
                 }
-              } else if (state is AuthErrorState) {
+              } else if (state.status == SignUpStatus.failure) {
                 ShowToast.showToastErrorTop(
-                  message: state.message,
+                  message: state.errorMessage,
                   context: context,
                 );
               }
@@ -137,7 +156,7 @@ class _SignUpFormWidgetState extends State<SignUpFormWidget> {
             builder: (context, state) {
               return AppButton(
                 text: 'إنشاء الحساب ',
-                isLoading: state is AuthLoadingState,
+                isLoading: state.status == SignUpStatus.loading,
                 onPressed: _onRegisterSubmitted,
               );
             },

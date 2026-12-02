@@ -36,9 +36,14 @@ class _ProfileView extends StatelessWidget {
           elevation: 0,
           title: Column(
             children: [
-              BlocBuilder<AuthCubit, AuthState>(
-                builder: (context, state) {
-                  final badge = (state is AuthAuthenticatedState) ? 'حساب مفعّل' : 'وضع الضيف';
+              BlocSelector<AuthCubit, AuthState, String>(
+                selector: (state) {
+                  if (state is AuthAuthenticatedState) {
+                    return 'حساب مفعّل';
+                  }
+                  return 'الحساب الشخصي';
+                },
+                builder: (context, badge) {
                   return Text(
                     badge,
                     style: AppTextStyles.bodyMedium.copyWith(

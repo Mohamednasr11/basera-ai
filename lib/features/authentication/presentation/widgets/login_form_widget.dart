@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/di/injection_container.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/toast/toast.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
-import '../cubit/auth_cubit.dart';
-import '../cubit/auth_state.dart';
+import '../cubit/login_cubit.dart';
+import '../cubit/login_state.dart';
 
-class LoginFormWidget extends StatefulWidget {
+class LoginFormWidget extends StatelessWidget {
   final VoidCallback? onSuccess;
 
   const LoginFormWidget({
@@ -18,10 +19,24 @@ class LoginFormWidget extends StatefulWidget {
   });
 
   @override
-  State<LoginFormWidget> createState() => _LoginFormWidgetState();
+  Widget build(BuildContext context) {
+    return BlocProvider<LoginCubit>(
+      create: (_) => sl<LoginCubit>(),
+      child: _LoginFormView(onSuccess: onSuccess),
+    );
+  }
 }
 
-class _LoginFormWidgetState extends State<LoginFormWidget> {
+class _LoginFormView extends StatefulWidget {
+  final VoidCallback? onSuccess;
+
+  const _LoginFormView({this.onSuccess});
+
+  @override
+  State<_LoginFormView> createState() => _LoginFormViewState();
+}
+
+class _LoginFormViewState extends State<_LoginFormView> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -38,7 +53,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
     if (_formKey.currentState?.validate() ?? false) {
       final email = _emailController.text.trim();
       final password = _passwordController.text.trim();
-      context.read<AuthCubit>().login(email, password);
+      context.read<LoginCubit>().login(email: email, password: password);
     }
   }
 
@@ -97,7 +112,6 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
           ),
           const SizedBox(height: 12),
 
-          // Forgot Password Link
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
@@ -113,12 +127,11 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
           ),
           const SizedBox(height: 20),
 
-          BlocConsumer<AuthCubit, AuthState>(
+          BlocConsumer<LoginCubit, LoginState>(
             listener: (context, state) {
-              if (state is AuthAuthenticatedState) {
+              if (state.status == LoginStatus.success) {
                 ShowToast.showToastSuccessTop(
-                  message:
-                      'تم تسجيل الدخول بنجاح! أهلاً بعودتك ${state.user.displayName ?? ""}',
+                  message: 'تم تسجيل الدخول بنجاح! أهلاً بعودتك',
                   context: context,
                 );
                 if (widget.onSuccess != null) {
@@ -126,9 +139,9 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                 } else {
                   Navigator.of(context).pushReplacementNamed(AppRouter.dashboard);
                 }
-              } else if (state is AuthErrorState) {
+              } else if (state.status == LoginStatus.failure) {
                 ShowToast.showToastErrorTop(
-                  message: state.message,
+                  message: state.errorMessage,
                   context: context,
                 );
               }
@@ -136,7 +149,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
             builder: (context, state) {
               return AppButton(
                 text: 'تسجيل الدخول',
-                isLoading: state is AuthLoadingState,
+                isLoading: state.status == LoginStatus.loading,
                 onPressed: _onLoginSubmitted,
               );
             },

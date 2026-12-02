@@ -4,9 +4,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/analysis/data/datasources/analysis_remote_data_source.dart';
 import '../../features/analysis/data/repositories/analysis_repository_impl.dart';
+import '../../features/analysis/data/repositories/prediction_repository_impl.dart';
 import '../../features/analysis/domain/repositories/analysis_repository.dart';
+import '../../features/analysis/domain/repositories/prediction_repository.dart';
 import '../../features/analysis/domain/usecases/analyze_project_usecase.dart';
 import '../../features/analysis/domain/usecases/get_report_usecase.dart';
+import '../../features/analysis/presentation/bloc/analysis_bloc.dart';
 import '../../features/analysis/presentation/cubit/analysis_cubit.dart';
 import '../../features/authentication/data/datasources/auth_remote_data_source.dart';
 import '../../features/authentication/data/repositories/auth_repository_impl.dart';
@@ -14,6 +17,8 @@ import '../../features/authentication/domain/repositories/auth_repository.dart';
 import '../../features/authentication/domain/usecases/login_usecase.dart';
 import '../../features/authentication/domain/usecases/register_usecase.dart';
 import '../../features/authentication/presentation/cubit/auth_cubit.dart';
+import '../../features/authentication/presentation/cubit/login_cubit.dart';
+import '../../features/authentication/presentation/cubit/sign_up_cubit.dart';
 import '../../features/dataQuality/data/datasources/data_quality_remote_data_source.dart';
 import '../../features/dataQuality/data/repositories/data_quality_repository_impl.dart';
 import '../../features/dataQuality/domain/repositories/data_quality_repository.dart';
@@ -69,6 +74,7 @@ Future<void> initServiceLocator() async {
   sl.registerLazySingleton<ProjectRepository>(() => ProjectRepositoryImpl(remoteDataSource: sl()));
   sl.registerLazySingleton<DataQualityRepository>(() => DataQualityRepositoryImpl(remoteDataSource: sl()));
   sl.registerLazySingleton<AnalysisRepository>(() => AnalysisRepositoryImpl(remoteDataSource: sl()));
+  sl.registerLazySingleton<PredictionRepository>(() => PredictionRepositoryImpl(remoteDataSource: sl()));
   sl.registerLazySingleton<SavedProjectsRepository>(() => SavedProjectsRepositoryImpl(remoteDataSource: sl()));
 
   // Use Cases
@@ -83,11 +89,14 @@ Future<void> initServiceLocator() async {
   sl.registerLazySingleton(() => GetSavedProjectsUseCase(sl()));
   sl.registerLazySingleton(() => DeleteProjectUseCase(sl()));
 
-  // Cubits
-  sl.registerFactory(() => AuthCubit(loginUseCase: sl(), registerUseCase: sl()));
+  // Cubits & Blocs
+  sl.registerFactory(() => AuthCubit(authRepository: sl()));
+  sl.registerFactory(() => LoginCubit(authRepository: sl()));
+  sl.registerFactory(() => SignUpCubit(authRepository: sl()));
   sl.registerFactory(() => MetaCubit(getMetaUseCase: sl()));
   sl.registerFactory(() => PlanYourProjectCubit(createProjectUseCase: sl(), patchProjectStepUseCase: sl()));
   sl.registerFactory(() => DataQualityCubit(getDataQualityUseCase: sl()));
   sl.registerFactory(() => AnalysisCubit(analyzeProjectUseCase: sl(), getReportUseCase: sl()));
+  sl.registerFactory(() => AnalysisBloc(predictionRepository: sl()));
   sl.registerFactory(() => SavedProjectsCubit(getSavedProjectsUseCase: sl(), deleteProjectUseCase: sl()));
 }

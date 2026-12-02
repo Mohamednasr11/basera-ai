@@ -3,6 +3,7 @@ import '../../../../core/error/exceptions.dart';
 import '../../domain/entities/user_entity.dart';
 
 abstract class AuthRemoteDataSource {
+  Stream<UserEntity?> get authStateChanges;
   Future<UserEntity> login(String email, String password);
   Future<UserEntity> register(String name, String email, String password);
   Future<void> logout();
@@ -13,6 +14,18 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   AuthRemoteDataSourceImpl({FirebaseAuth? firebaseAuth})
       : firebaseAuth = firebaseAuth ?? FirebaseAuth.instance;
+
+  @override
+  Stream<UserEntity?> get authStateChanges {
+    return firebaseAuth.authStateChanges().map((user) {
+      if (user == null) return null;
+      return UserEntity(
+        uid: user.uid,
+        email: user.email ?? '',
+        displayName: user.displayName,
+      );
+    });
+  }
 
   @override
   Future<UserEntity> login(String email, String password) async {

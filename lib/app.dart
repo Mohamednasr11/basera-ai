@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -9,6 +8,7 @@ import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/analysis/presentation/cubit/analysis_cubit.dart';
 import 'features/authentication/presentation/cubit/auth_cubit.dart';
+import 'features/authentication/presentation/cubit/auth_state.dart';
 import 'features/dashboard/presentation/pages/dashboard_page.dart';
 import 'features/dataQuality/presentation/cubit/data_quality_cubit.dart';
 import 'features/meta/presentation/cubit/meta_cubit.dart';
@@ -21,8 +21,6 @@ class BasseraApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLoggedIn = FirebaseAuth.instance.currentUser != null;
-
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthCubit>(create: (_) => sl<AuthCubit>()),
@@ -48,7 +46,14 @@ class BasseraApp extends StatelessWidget {
         ],
 
         onGenerateRoute: AppRouter.onGenerateRoute,
-        home: isLoggedIn ? const DashboardPage() : const OnboardingPage(),
+        home: BlocBuilder<AuthCubit, AuthState>(
+          builder: (context, state) {
+            if (state is AuthAuthenticatedState) {
+              return const DashboardPage();
+            }
+            return const OnboardingPage();
+          },
+        ),
       ),
     );
   }
