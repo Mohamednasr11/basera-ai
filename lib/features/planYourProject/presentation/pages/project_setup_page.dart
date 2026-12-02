@@ -7,24 +7,33 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/toast/toast.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../cubit/plan_your_project_cubit.dart';
+import '../cubit/project_setup_cubit.dart';
+import '../cubit/project_setup_state.dart';
 import '../widgets/data_mode_selection_widget.dart';
 import '../widgets/field_selection_widget.dart';
 import '../widgets/goal_selection_widget.dart';
 
-class ProjectSetupPage extends StatefulWidget {
+class ProjectSetupPage extends StatelessWidget {
   const ProjectSetupPage({super.key});
 
   @override
-  State<ProjectSetupPage> createState() => _ProjectSetupPageState();
+  Widget build(BuildContext context) {
+    return BlocProvider<ProjectSetupCubit>(
+      create: (_) => ProjectSetupCubit(),
+      child: const _ProjectSetupView(),
+    );
+  }
 }
 
-class _ProjectSetupPageState extends State<ProjectSetupPage> {
-  final PageController _pageController = PageController();
-  int _currentStepIndex = 0;
+class _ProjectSetupView extends StatefulWidget {
+  const _ProjectSetupView();
 
-  String _selectedFieldId = 'gym_equipment';
-  final List<String> _selectedGoalIds = ['competitor_analysis', 'market_opportunities'];
-  String _selectedDataMode = 'collecting';
+  @override
+  State<_ProjectSetupView> createState() => _ProjectSetupViewState();
+}
+
+class _ProjectSetupViewState extends State<_ProjectSetupView> {
+  final PageController _pageController = PageController();
 
   @override
   void dispose() {
@@ -32,20 +41,19 @@ class _ProjectSetupPageState extends State<ProjectSetupPage> {
     super.dispose();
   }
 
-  void _nextStep() {
-    if (_currentStepIndex < 2) {
+  void _nextStep(BuildContext context, int currentStep, String fieldId) {
+    if (currentStep < 2) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
     } else {
-      // Step 3 completed -> Trigger POST /api/v1/projects
-      context.read<PlanYourProjectCubit>().initProject(fieldId: _selectedFieldId);
+      context.read<PlanYourProjectCubit>().initProject(fieldId: fieldId);
     }
   }
 
-  void _previousStep() {
-    if (_currentStepIndex > 0) {
+  void _previousStep(BuildContext context, int currentStep) {
+    if (currentStep > 0) {
       _pageController.previousPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
@@ -55,140 +63,112 @@ class _ProjectSetupPageState extends State<ProjectSetupPage> {
     }
   }
 
-  String get _buttonText {
-    if (_currentStepIndex == 0) return 'التالي  ←';
-    if (_currentStepIndex == 1) return 'ابتدأ مع بصيرة  ←';
-    return 'ابدأ خطوة بخطوة  ←';
-  }
-
   @override
   Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18, color: AppColors.textPrimary),
-            onPressed: _previousStep,
-          ),
-          title: Text(
-            'إعداد المشروع (${_currentStepIndex + 1}/3)',
-            style: AppTextStyles.bodyMedium.copyWith(
-              fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+      child: BlocBuilder<ProjectSetupCubit, ProjectSetupState>(
+        builder: (context, setupState) {
+          final currentStepIndex = setupState.currentStepIndex;
+
+          return Scaffold(
+            backgroundColor: AppColors.background,
+            appBar: AppBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18, color: AppColors.textPrimary),
+                onPressed: () => _previousStep(context, currentStepIndex),
+              ),
+              title: Text(
+                'إعداد المشروع (${currentStepIndex + 1}/3)',
+                style: AppTextStyles.bodyMedium.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              centerTitle: true,
             ),
-          ),
-          centerTitle: true,
-        ),
-        body: SafeArea(
-          child: Column(
-            children: [
-              // Step Progress Bar
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: (_currentStepIndex + 1) / 3,
-                    backgroundColor: AppColors.border,
-                    valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
-                    minHeight: 4,
+            body: SafeArea(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: (currentStepIndex + 1) / 3,
+                        backgroundColor: AppColors.border,
+                        valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                        minHeight: 4,
+                      ),
+                    ),
                   ),
-                ),
-              ),
 
-              // PageView Content
-              Expanded(
-                child: PageView(
-                  controller: _pageController,
-                  physics: const NeverScrollableScrollPhysics(),
-                  onPageChanged: (index) {
-                    setState(() {
-                      _currentStepIndex = index;
-                    });
-                  },
-                  children: [
-                    // Step 1: Field Selection
-                    SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                      child: FieldSelectionWidget(
-                        selectedFieldId: _selectedFieldId,
-                        onFieldSelected: (fieldId) {
-                          setState(() {
-                            _selectedFieldId = fieldId;
-                          });
-                        },
-                      ),
+                  Expanded(
+                    child: PageView(
+                      controller: _pageController,
+                      physics: const NeverScrollableScrollPhysics(),
+                      onPageChanged: (index) => context.read<ProjectSetupCubit>().setStepIndex(index),
+                      children: [
+                        SingleChildScrollView(
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                          child: FieldSelectionWidget(
+                            selectedFieldId: setupState.selectedFieldId,
+                            onFieldSelected: (fId) => context.read<ProjectSetupCubit>().selectField(fId),
+                          ),
+                        ),
+
+                        SingleChildScrollView(
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                          child: GoalSelectionWidget(
+                            selectedGoalIds: setupState.selectedGoalIds,
+                            onGoalToggled: (gId) => context.read<ProjectSetupCubit>().toggleGoal(gId),
+                          ),
+                        ),
+
+                        SingleChildScrollView(
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                          child: DataModeSelectionWidget(
+                            selectedDataMode: setupState.selectedDataMode,
+                            onDataModeSelected: (mode) => context.read<ProjectSetupCubit>().selectDataMode(mode),
+                          ),
+                        ),
+                      ],
                     ),
+                  ),
 
-                    // Step 2: Goal Selection
-                    SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                      child: GoalSelectionWidget(
-                        selectedGoalIds: _selectedGoalIds,
-                        onGoalToggled: (goalId) {
-                          setState(() {
-                            if (_selectedGoalIds.contains(goalId)) {
-                              if (_selectedGoalIds.length > 1) {
-                                _selectedGoalIds.remove(goalId);
-                              }
-                            } else {
-                              _selectedGoalIds.add(goalId);
-                            }
-                          });
-                        },
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: BlocConsumer<PlanYourProjectCubit, PlanYourProjectState>(
+                      listener: (context, state) {
+                        if (state is PlanYourProjectStepState) {
+                          ShowToast.showToastSuccessTop(
+                            message: 'تم إنشاء مشروعك بنجاح! جاري الانتقال للمعالج...',
+                            context: context,
+                          );
+                          Navigator.of(context).pushReplacementNamed(AppRouter.campaignStep);
+                        } else if (state is PlanYourProjectErrorState) {
+                          ShowToast.showToastErrorTop(
+                            message: state.message,
+                            context: context,
+                          );
+                        }
+                      },
+                      builder: (context, state) {
+                        return AppButton(
+                          text: setupState.buttonText,
+                          isLoading: state is PlanYourProjectLoadingState,
+                          onPressed: () => _nextStep(context, currentStepIndex, setupState.selectedFieldId),
+                        );
+                      },
                     ),
-
-                    // Step 3: Data Mode Selection
-                    SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                      child: DataModeSelectionWidget(
-                        selectedDataMode: _selectedDataMode,
-                        onDataModeSelected: (mode) {
-                          setState(() {
-                            _selectedDataMode = mode;
-                          });
-                        },
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-
-              // Bottom Sticky Action Button with BlocConsumer
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: BlocConsumer<PlanYourProjectCubit, PlanYourProjectState>(
-                  listener: (context, state) {
-                    if (state is PlanYourProjectStepState) {
-                      ShowToast.showToastSuccessTop(
-                        message: 'تم إنشاء مشروعك بنجاح! جاري الانتقال للمعالج...',
-                        context: context,
-                      );
-                      Navigator.of(context).pushReplacementNamed(AppRouter.campaignStep);
-                    } else if (state is PlanYourProjectErrorState) {
-                      ShowToast.showToastErrorTop(
-                        message: state.message,
-                        context: context,
-                      );
-                    }
-                  },
-                  builder: (context, state) {
-                    return AppButton(
-                      text: _buttonText,
-                      isLoading: state is PlanYourProjectLoadingState,
-                      onPressed: _nextStep,
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
