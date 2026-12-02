@@ -1,5 +1,6 @@
 import 'package:bassera_ai/core/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/onboarding_data.dart';
 import '../widgets/bottom_bar_widget.dart';
@@ -45,25 +46,27 @@ class _OnboardingPageState extends State<OnboardingPage> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: SafeArea(
-          child: Column(
-            children: [
-              OnboardingHeaderWidget(onSkip: _skip),
-              Expanded(
-                child: PageViewWidget(
-                  controller: _pageController,
-                  onPageChanged: (index) {
-                    setState(() {
-                      _currentIndex = index;
-                    });
-                  },
+          child: ResponsiveBody(
+            child: Column(
+              children: [
+                OnboardingHeaderWidget(onSkip: _skip),
+                Expanded(
+                  child: PageViewWidget(
+                    controller: _pageController,
+                    onPageChanged: (index) {
+                      setState(() {
+                        _currentIndex = index;
+                      });
+                    },
+                  ),
                 ),
-              ),
-              BottomBarWidget(
-                currentIndex: _currentIndex,
-                totalSlides: OnboardingData.slides.length,
-                onNextPressed: _onNextPressed,
-              ),
-            ],
+                BottomBarWidget(
+                  currentIndex: _currentIndex,
+                  totalSlides: OnboardingData.slides.length,
+                  onNextPressed: _onNextPressed,
+                ),
+              ],
+            ),
           ),
         ),
       ),
