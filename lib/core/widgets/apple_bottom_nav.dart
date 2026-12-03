@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../constants/app_colors.dart';
+
 class AppleNavItem {
   const AppleNavItem({
     required this.icon,
@@ -59,7 +61,7 @@ class AppleBottomNav extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0xEE0F172A), // Dark navy glass #0F172A
+                  color: Colors.transparent,
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
                     color: Colors.white.withValues(alpha: 0.18),
@@ -114,8 +116,8 @@ class _NavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = selected ? Colors.white : Colors.white60;
-    final activeBg = Colors.white.withValues(alpha: 0.18);
+    final fg = selected ? AppColors.primary : Colors.white;
+    final activeBg = Colors.white.withValues(alpha: 0.18) ;
     final activeBorder = Colors.white.withValues(alpha: 0.3);
 
     return Semantics(
@@ -158,4 +160,14 @@ class _NavButton extends StatelessWidget {
       ),
     );
   }
+}
+extension AnimationPageRouter on Widget {
+  PageRouteBuilder<dynamic> get withAnimation => PageRouteBuilder(
+    transitionDuration: const Duration(milliseconds: 200),
+    reverseTransitionDuration: const Duration(milliseconds: 200),
+    pageBuilder: (context, animation, secondaryAnimation) => FadeTransition(
+      opacity: animation,
+      child: this,
+    ),
+  );
 }

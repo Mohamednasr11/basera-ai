@@ -7,6 +7,7 @@ import '../../features/dataQuality/presentation/pages/data_quality_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/planYourProject/presentation/pages/project_setup_page.dart';
 import '../../features/planYourProject/presentation/pages/project_wizard_page.dart';
+import 'apple_page_router.dart';
 
 class AppRouter {
   static const String onboarding = '/onboarding';
@@ -21,25 +22,23 @@ class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case onboarding:
-        return MaterialPageRoute(builder: (_) => const OnboardingPage());
+        return ApplePageRouteBuilder(page: const OnboardingPage(), settings: settings);
       case signUp:
-        return MaterialPageRoute(builder: (_) => const SignUpPage());
+        return ApplePageRouteBuilder(page: const SignUpPage(), settings: settings);
       case login:
-        return MaterialPageRoute(builder: (_) => const LoginPage());
+        return ApplePageRouteBuilder(page: const LoginPage(), settings: settings);
       case dashboard:
-        return MaterialPageRoute(builder: (_) => const DashboardPage());
+        return ApplePageRouteBuilder(page: const DashboardPage(), settings: settings);
       case projectSetup:
-        return MaterialPageRoute(builder: (_) => const ProjectSetupPage());
+        return ApplePageRouteBuilder(page: const ProjectSetupPage(), settings: settings);
       case campaignStep:
-        return MaterialPageRoute(builder: (_) => const ProjectWizardPage());
+        return ApplePageRouteBuilder(page: const ProjectWizardPage(), settings: settings);
       case dataQualityPage:
-        return MaterialPageRoute(builder: (_) => const DataQualityPage());
+        return ApplePageRouteBuilder(page: const DataQualityPage(), settings: settings);
       case analysisResultsPage:
-        return MaterialPageRoute(builder: (_) => const AnalysisResultsPage());
+        return ApplePageRouteBuilder(page: const AnalysisResultsPage(), settings: settings);
       default:
-        return MaterialPageRoute(
-          builder: (_) => const OnboardingPage(),
-        );
+        return ApplePageRouteBuilder(page: const OnboardingPage(), settings: settings);
     }
   }
 }

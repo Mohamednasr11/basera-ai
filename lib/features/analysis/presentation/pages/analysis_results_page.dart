@@ -49,7 +49,7 @@ class _AnalysisResultsPageState extends State<AnalysisResultsPage> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18, color: AppColors.textPrimary),
+            icon: const Icon(Icons.arrow_back_ios_rounded, size: 18, color: AppColors.textPrimary),
             onPressed: () => Navigator.of(context).pop(),
           ),
           title: Text(
