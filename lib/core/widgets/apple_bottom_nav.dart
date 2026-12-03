@@ -17,7 +17,7 @@ class AppleNavItem {
   final String? sfSymbolName;
 }
 
-/// Floating frosted-glass bottom navigation (iOS native + Android adaptive style).
+/// Floating dark frosted-glass bottom navigation (Liquid Glass style).
 class AppleBottomNav extends StatelessWidget {
   const AppleBottomNav({
     super.key,
@@ -55,18 +55,19 @@ class AppleBottomNav extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(32),
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+              filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.72),
+                  color: const Color(0xEE0F172A), // Dark navy glass #0F172A
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.6),
+                    color: Colors.white.withValues(alpha: 0.18),
+                    width: 1.0,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.08),
+                      color: Colors.black.withValues(alpha: 0.35),
                       blurRadius: 24,
                       offset: const Offset(0, 8),
                     ),
@@ -113,7 +114,10 @@ class _NavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = selected ? color : Colors.black45;
+    final fg = selected ? Colors.white : Colors.white60;
+    final activeBg = Colors.white.withValues(alpha: 0.18);
+    final activeBorder = Colors.white.withValues(alpha: 0.3);
+
     return Semantics(
       button: true,
       selected: selected,
@@ -124,15 +128,19 @@ class _NavButton extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOut,
-          padding: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
-            color: selected ? color.withValues(alpha: 0.12) : Colors.transparent,
+            color: selected ? activeBg : Colors.transparent,
             borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: selected ? activeBorder : Colors.transparent,
+              width: 1.0,
+            ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(selected ? item.selectedIcon : item.icon, color: fg, size: 24),
+              Icon(selected ? item.selectedIcon : item.icon, color: fg, size: 22),
               const SizedBox(height: 2),
               Text(
                 item.label,
@@ -140,7 +148,7 @@ class _NavButton extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 11,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  fontWeight: selected ? FontWeight.bold : FontWeight.w500,
                   color: fg,
                 ),
               ),
