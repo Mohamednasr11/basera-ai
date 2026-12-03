@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/apple_bottom_nav.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
 import '../../../saved_projects/presentation/pages/saved_projects_page.dart';
 import '../cubit/dashboard_cubit.dart';
@@ -43,28 +44,28 @@ class _DashboardView extends StatelessWidget {
         builder: (context, selectedTabIndex) {
           return Scaffold(
             backgroundColor: AppColors.background,
+            extendBody: true,
             body: IndexedStack(
               index: selectedTabIndex,
               children: _pages,
             ),
-            bottomNavigationBar: BottomNavigationBar(
+            bottomNavigationBar: AppleBottomNav(
               currentIndex: selectedTabIndex,
               onTap: (index) => context.read<DashboardCubit>().selectTab(index),
-              selectedItemColor: AppColors.primary,
-              unselectedItemColor: AppColors.textMuted,
-              selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-              unselectedLabelStyle: const TextStyle(fontSize: 12),
               items: const [
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.home_filled),
+                AppleNavItem(
+                  icon: Icons.home_outlined,
+                  selectedIcon: Icons.home_filled,
                   label: 'الرئيسية',
                 ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.folder_open_rounded),
+                AppleNavItem(
+                  icon: Icons.folder_outlined,
+                  selectedIcon: Icons.folder_open_rounded,
                   label: 'خططي',
                 ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.person_outline_rounded),
+                AppleNavItem(
+                  icon: Icons.person_outline,
+                  selectedIcon: Icons.person_rounded,
                   label: 'حسابي',
                 ),
               ],
@@ -141,6 +142,7 @@ class _HomeTabContent extends StatelessWidget {
               DashboardLastActivityWidget(
                 onViewAll: () => context.read<DashboardCubit>().selectTab(1),
               ),
+              const SizedBox(height: 80),
             ],
           ),
         ),
