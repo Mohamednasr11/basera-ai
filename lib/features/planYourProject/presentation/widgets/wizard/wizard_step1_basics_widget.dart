@@ -41,7 +41,20 @@ class WizardStep1BasicsWidget extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.border)),
-              child: const Row(children: [Icon(Icons.storefront_outlined, size: 20, color: AppColors.textSecondary), SizedBox(width: 10), Text('متجر لياقة بدنية', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))]),
+              child: const Row(
+                children: [
+                  Icon(Icons.storefront_outlined, size: 20, color: AppColors.textSecondary),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'متجر لياقة بدنية',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                    ),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 16),
 
@@ -49,12 +62,13 @@ class WizardStep1BasicsWidget extends StatelessWidget {
             const SizedBox(height: 6),
             DropdownButtonFormField<String>(
               initialValue: state.selectedStage,
+              isExpanded: true,
               decoration: InputDecoration(fillColor: Colors.white, filled: true, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.border))),
               items: const [
-                DropdownMenuItem(value: 'idea', child: Text('فكرة قيد الدراسة')),
-                DropdownMenuItem(value: 'in_development', child: Text('منتج قيد التطوير')),
-                DropdownMenuItem(value: 'prototype', child: Text('نموذج أولي جاهز')),
-                DropdownMenuItem(value: 'launched', child: Text('إطلاق في السوق')),
+                DropdownMenuItem(value: 'idea', child: Text('فكرة قيد الدراسة', overflow: TextOverflow.ellipsis)),
+                DropdownMenuItem(value: 'in_development', child: Text('منتج قيد التطوير', overflow: TextOverflow.ellipsis)),
+                DropdownMenuItem(value: 'prototype', child: Text('نموذج أولي جاهز', overflow: TextOverflow.ellipsis)),
+                DropdownMenuItem(value: 'launched', child: Text('إطلاق في السوق', overflow: TextOverflow.ellipsis)),
               ],
               onChanged: (val) => cubit.selectStage(val!),
             ),
@@ -63,7 +77,14 @@ class WizardStep1BasicsWidget extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('مين العملاء اللي هيشتري المنتج؟', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold)),
+                Expanded(
+                  child: Text(
+                    'مين العملاء اللي هيشتري المنتج؟',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                ),
                 TextButton(
                   onPressed: () => AssistantModalWidget.show(
                     context,

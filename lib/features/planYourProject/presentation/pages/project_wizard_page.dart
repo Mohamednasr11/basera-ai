@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -83,44 +84,47 @@ class _ProjectWizardViewState extends State<_ProjectWizardView> {
               builder: (context, state) {
                 final isLoading = state is PlanYourProjectLoadingState;
                 return SafeArea(
-                  child: Column(
-                    children: [
-                      WizardProgressBarWidget(activeStep: activeStep),
+                  child: ResponsiveBody(
+                    maxWidth: 840,
+                    child: Column(
+                      children: [
+                        WizardProgressBarWidget(activeStep: activeStep),
 
-                      Expanded(
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                          child: WizardActiveStepContentWidget(
-                            activeStep: activeStep,
-                            controllers: _controllers,
-                            onAddCompetitor: () => setState(() => _controllers.competitors.add(CompetitorEntry())),
-                            onDeleteCompetitor: (idx) => setState(() => _controllers.competitors.removeAt(idx)),
-                            onChanged: () => setState(() {}),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                            child: WizardActiveStepContentWidget(
+                              activeStep: activeStep,
+                              controllers: _controllers,
+                              onAddCompetitor: () => setState(() => _controllers.competitors.add(CompetitorEntry())),
+                              onDeleteCompetitor: (idx) => setState(() => _controllers.competitors.removeAt(idx)),
+                              onChanged: () => setState(() {}),
+                            ),
                           ),
                         ),
-                      ),
 
-                      Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: AppButton(
-                          text: activeStep == 5
-                              ? 'مراجعة الخطة  ←'
-                              : (activeStep == 6 ? 'فحص جودة البيانات  ←' : 'حفظ والمتابعة  ←'),
-                          isLoading: isLoading,
-                          onPressed: () {
-                            if (activeStep <= 5) {
-                              _controllers.submitStep(
-                                activeStep: activeStep,
-                                cubit: context.read<PlanYourProjectCubit>(),
-                                state: wizardState,
-                              );
-                            } else {
-                              Navigator.of(context).pushNamed(AppRouter.dataQualityPage);
-                            }
-                          },
+                        Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: AppButton(
+                            text: activeStep == 5
+                                ? 'مراجعة الخطة  ←'
+                                : (activeStep == 6 ? 'فحص جودة البيانات  ←' : 'حفظ والمتابعة  ←'),
+                            isLoading: isLoading,
+                            onPressed: () {
+                              if (activeStep <= 5) {
+                                _controllers.submitStep(
+                                  activeStep: activeStep,
+                                  cubit: context.read<PlanYourProjectCubit>(),
+                                  state: wizardState,
+                                );
+                              } else {
+                                Navigator.of(context).pushNamed(AppRouter.dataQualityPage);
+                              }
+                            },
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 );
               },
