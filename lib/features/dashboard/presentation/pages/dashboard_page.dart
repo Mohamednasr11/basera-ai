@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
@@ -81,58 +82,67 @@ class _HomeTabContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const DashboardHeaderWidget(),
-            const SizedBox(height: 12),
+      child: ResponsiveBody(
+        maxWidth: 840,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const DashboardHeaderWidget(),
+              const SizedBox(height: 12),
 
-            // Active Field Tag
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: const Row(
-                    children: [
-                      Icon(Icons.store_rounded, size: 16, color: AppColors.textSecondary),
-                      SizedBox(width: 6),
-                      Text(
-                        'متجر لياقة بدنية',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+              Row(
+                children: [
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.border),
                       ),
-                    ],
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.store_rounded, size: 16, color: AppColors.textSecondary),
+                          SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              'متجر لياقة بدنية',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                TextButton(
-                  onPressed: () {},
-                  child: const Text('تعديل', style: TextStyle(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.bold)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
+                  const SizedBox(width: 8),
+                  TextButton(
+                    onPressed: () {},
+                    child: const Text('تعديل', style: TextStyle(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.bold)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
 
-            DashboardHeroBannerWidget(
-              onStartNewWizard: () => Navigator.of(context).pushNamed(AppRouter.projectSetup),
-            ),
-            const SizedBox(height: 28),
+              DashboardHeroBannerWidget(
+                onStartNewWizard: () => Navigator.of(context).pushNamed(AppRouter.projectSetup),
+              ),
+              const SizedBox(height: 28),
 
-            DashboardToolsGridWidget(
-              onStartNewWizard: () => Navigator.of(context).pushNamed(AppRouter.projectSetup),
-            ),
-            const SizedBox(height: 28),
+              DashboardToolsGridWidget(
+                onStartNewWizard: () => Navigator.of(context).pushNamed(AppRouter.projectSetup),
+              ),
+              const SizedBox(height: 28),
 
-            DashboardLastActivityWidget(
-              onViewAll: () => context.read<DashboardCubit>().selectTab(1),
-            ),
-          ],
+              DashboardLastActivityWidget(
+                onViewAll: () => context.read<DashboardCubit>().selectTab(1),
+              ),
+            ],
+          ),
         ),
       ),
     );

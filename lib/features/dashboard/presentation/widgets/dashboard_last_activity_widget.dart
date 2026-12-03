@@ -17,9 +17,13 @@ class DashboardLastActivityWidget extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'آخر نشاط',
-              style: AppTextStyles.heading2.copyWith(fontSize: 18),
+            Expanded(
+              child: Text(
+                'آخر نشاط',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.heading2.copyWith(fontSize: 18),
+              ),
             ),
             TextButton(
               onPressed: onViewAll,

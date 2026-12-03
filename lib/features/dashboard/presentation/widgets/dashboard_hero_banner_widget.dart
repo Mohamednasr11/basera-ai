@@ -33,12 +33,16 @@ class DashboardHeroBannerWidget extends StatelessWidget {
             children: [
               const Icon(Icons.auto_awesome_rounded, size: 16, color: AppColors.accentTeal),
               const SizedBox(width: 6),
-              Text(
-                'مدعوم بالذكاء الاصطناعي',
-                style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.accentTeal,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
+              Flexible(
+                child: Text(
+                  'مدعوم بالذكاء الاصطناعي',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.accentTeal,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
@@ -75,9 +79,13 @@ class DashboardHeroBannerWidget extends StatelessWidget {
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  'إنشاء خطة عمل',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                Flexible(
+                  child: Text(
+                    'إنشاء خطة عمل',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                  ),
                 ),
                 SizedBox(width: 8),
                 Icon(Icons.arrow_forward_rounded, size: 18),
