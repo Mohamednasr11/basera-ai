@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -77,62 +78,65 @@ class _DataQualityPageState extends State<DataQualityPage> {
                 : 'إضافة 3 أسعار منافسين على الأقل هتخلي توصيات التسعير أكثر فائدة.';
 
             return SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                child: Column(
-                  children: [
-                    DataQualityScoreRingWidget(score: score),
-                    const SizedBox(height: 20),
+              child: ResponsiveBody(
+                maxWidth: 720,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                  child: Column(
+                    children: [
+                      DataQualityScoreRingWidget(score: score),
+                      const SizedBox(height: 20),
 
-                    Text('خطتك جاهزة للتحليل', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 4),
-                    Text('نقدر نبدأ، ونحسنها بعدين', style: AppTextStyles.heading1.copyWith(fontSize: 22, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 6),
-                    Text(
-                      'النتيجة هتعكس جودة المعلومات اللي قدمتها، ومش هنعرض التقديرات كأنها حقائق مؤكدة.',
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.bodyMedium.copyWith(fontSize: 12, color: AppColors.textSecondary),
-                    ),
-                    const SizedBox(height: 24),
-
-                    DataQualitySectionsListWidget(sections: sections),
-                    const SizedBox(height: 20),
-
-                    DataQualityOpportunityCardWidget(message: firstSuggestionMsg),
-                    const SizedBox(height: 20),
-
-                    OutlinedButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(double.infinity, 48),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      Text('خطتك جاهزة للتحليل', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 4),
+                      Text('نقدر نبدأ، ونحسنها بعدين', style: AppTextStyles.heading1.copyWith(fontSize: 22, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 6),
+                      Text(
+                        'النتيجة هتعكس جودة المعلومات اللي قدمتها، ومش هنعرض التقديرات كأنها حقائق مؤكدة.',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.bodyMedium.copyWith(fontSize: 12, color: AppColors.textSecondary),
                       ),
-                      child: const Text('تحسين البيانات أولاً', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary)),
-                    ),
-                    const SizedBox(height: 14),
+                      const SizedBox(height: 24),
 
-                    BlocConsumer<AnalysisCubit, AnalysisState>(
-                      listener: (context, analysisState) {
-                        if (analysisState is AnalysisLoadedState) {
-                          ShowToast.showToastSuccessTop(message: 'تم تحليل المشروع بنجاح!', context: context);
-                          Navigator.of(context).pushReplacementNamed(AppRouter.analysisResultsPage);
-                        } else if (analysisState is AnalysisErrorState) {
-                          ShowToast.showToastErrorTop(message: analysisState.message, context: context);
-                        }
-                      },
-                      builder: (context, analysisState) {
-                        return AppButton(
-                          text: 'متابعة التحليل ✨',
-                          isLoading: analysisState is AnalysisLoadingState,
-                          onPressed: () {
-                            if (projectId != null) {
-                              context.read<AnalysisCubit>().runAnalysis(projectId);
-                            }
-                          },
-                        );
-                      },
-                    ),
-                  ],
+                      DataQualitySectionsListWidget(sections: sections),
+                      const SizedBox(height: 20),
+
+                      DataQualityOpportunityCardWidget(message: firstSuggestionMsg),
+                      const SizedBox(height: 20),
+
+                      OutlinedButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(double.infinity, 48),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
+                        child: const Text('تحسين البيانات أولاً', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary)),
+                      ),
+                      const SizedBox(height: 14),
+
+                      BlocConsumer<AnalysisCubit, AnalysisState>(
+                        listener: (context, analysisState) {
+                          if (analysisState is AnalysisLoadedState) {
+                            ShowToast.showToastSuccessTop(message: 'تم تحليل المشروع بنجاح!', context: context);
+                            Navigator.of(context).pushReplacementNamed(AppRouter.analysisResultsPage);
+                          } else if (analysisState is AnalysisErrorState) {
+                            ShowToast.showToastErrorTop(message: analysisState.message, context: context);
+                          }
+                        },
+                        builder: (context, analysisState) {
+                          return AppButton(
+                            text: 'متابعة التحليل ✨',
+                            isLoading: analysisState is AnalysisLoadingState,
+                            onPressed: () {
+                              if (projectId != null) {
+                                context.read<AnalysisCubit>().runAnalysis(projectId);
+                              }
+                            },
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
