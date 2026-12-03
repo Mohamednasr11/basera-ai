@@ -13,12 +13,12 @@ class SavedProjectsFilterChipsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
       children: [
         _buildFilterChip(0, 'الكل'),
-        const SizedBox(width: 8),
         _buildFilterChip(1, 'مسودات'),
-        const SizedBox(width: 8),
         _buildFilterChip(2, 'مكتملة'),
       ],
     );

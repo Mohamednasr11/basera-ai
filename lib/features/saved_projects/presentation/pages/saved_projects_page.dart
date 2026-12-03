@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -74,72 +76,75 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
                 : [];
 
             return SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SavedProjectsInfoBannerWidget(),
-                    const SizedBox(height: 16),
+              child: ResponsiveBody(
+                maxWidth: 840,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SavedProjectsInfoBannerWidget(),
+                      const SizedBox(height: 16),
 
-                    BlocSelector<SavedProjectsCubit, SavedProjectsState, int>(
-                      selector: (s) => s.selectedFilterIndex,
-                      builder: (context, filterIndex) {
-                        return SavedProjectsFilterChipsWidget(
-                          selectedIndex: filterIndex,
-                          onFilterChanged: (index) {
-                            context.read<SavedProjectsCubit>().setFilterIndex(index);
-                          },
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 16),
+                      BlocSelector<SavedProjectsCubit, SavedProjectsState, int>(
+                        selector: (s) => s.selectedFilterIndex,
+                        builder: (context, filterIndex) {
+                          return SavedProjectsFilterChipsWidget(
+                            selectedIndex: filterIndex,
+                            onFilterChanged: (index) {
+                              context.read<SavedProjectsCubit>().setFilterIndex(index);
+                            },
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 16),
 
-                    Expanded(
-                      child: projects.isEmpty
-                          ? ListView(
-                              children: [
-                                SavedProjectItemCardWidget(
-                                  id: 'demo-1',
-                                  name: 'معداتك',
-                                  field: 'متجر لياقة بدنية',
-                                  status: 'draft',
-                                  updatedText: 'تم التحديث اليوم',
-                                  onDelete: () {},
-                                  onTapAction: () {
-                                    context.read<PlanYourProjectCubit>().currentProjectId = 'demo-1';
-                                    Navigator.of(context).pushNamed(AppRouter.campaignStep);
-                                  },
-                                ),
-                              ],
-                            )
-                          : ListView.builder(
-                              itemCount: projects.length,
-                              itemBuilder: (context, index) {
-                                final p = projects[index];
-                                return SavedProjectItemCardWidget(
-                                  key: ValueKey(p.id),
-                                  id: p.id,
-                                  name: p.projectName,
-                                  field: 'متجر لياقة بدنية',
-                                  status: p.status,
-                                  updatedText: 'تم التحديث اليوم',
-                                  onDelete: () {
-                                    context.read<SavedProjectsCubit>().removeProject(p.id);
-                                  },
-                                  onTapAction: () {
-                                    context.read<PlanYourProjectCubit>().currentProjectId = p.id;
-                                    if (p.status == 'analyzed') {
-                                      Navigator.of(context).pushNamed(AppRouter.analysisResultsPage);
-                                    } else {
+                      Expanded(
+                        child: projects.isEmpty
+                            ? ListView(
+                                children: [
+                                  SavedProjectItemCardWidget(
+                                    id: 'demo-1',
+                                    name: 'معداتك',
+                                    field: 'متجر لياقة بدنية',
+                                    status: 'draft',
+                                    updatedText: 'تم التحديث اليوم',
+                                    onDelete: () {},
+                                    onTapAction: () {
+                                      context.read<PlanYourProjectCubit>().currentProjectId = 'demo-1';
                                       Navigator.of(context).pushNamed(AppRouter.campaignStep);
-                                    }
-                                  },
-                                );
-                              },
-                            ),
-                    ),
-                  ],
+                                    },
+                                  ),
+                                ],
+                              )
+                            : ListView.builder(
+                                itemCount: projects.length,
+                                itemBuilder: (context, index) {
+                                  final p = projects[index];
+                                  return SavedProjectItemCardWidget(
+                                    key: ValueKey(p.id),
+                                    id: p.id,
+                                    name: p.projectName,
+                                    field: 'متجر لياقة بدنية',
+                                    status: p.status,
+                                    updatedText: 'تم التحديث اليوم',
+                                    onDelete: () {
+                                      context.read<SavedProjectsCubit>().removeProject(p.id);
+                                    },
+                                    onTapAction: () {
+                                      context.read<PlanYourProjectCubit>().currentProjectId = p.id;
+                                      if (p.status == 'analyzed') {
+                                        Navigator.of(context).pushNamed(AppRouter.analysisResultsPage);
+                                      } else {
+                                        Navigator.of(context).pushNamed(AppRouter.campaignStep);
+                                      }
+                                    },
+                                  );
+                                },
+                              ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
