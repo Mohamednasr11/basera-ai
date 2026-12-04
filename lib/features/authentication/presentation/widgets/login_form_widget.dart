@@ -131,13 +131,13 @@ class _LoginFormViewState extends State<_LoginFormView> {
             listener: (context, state) {
               if (state.status == LoginStatus.success) {
                 ShowToast.showToastSuccessTop(
-                  message: 'تم تسجيل الدخول بنجاح! أهلاً بعودتك',
+                  message: 'تم تسجيل الدخول بنجاح! جاري البدء في إعداد خطتك...',
                   context: context,
                 );
                 if (widget.onSuccess != null) {
                   widget.onSuccess!();
                 } else {
-                  Navigator.of(context).pushReplacementNamed(AppRouter.dashboard);
+                  Navigator.of(context).pushReplacementNamed(AppRouter.projectSetup);
                 }
               } else if (state.status == LoginStatus.failure) {
                 ShowToast.showToastErrorTop(
