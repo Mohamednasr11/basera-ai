@@ -12,6 +12,7 @@ def test_startup_fails_fast_when_firebase_not_configured(monkeypatch):
     monkeypatch.delenv("FIREBASE_PROJECT_ID", raising=False)
     monkeypatch.delenv("GOOGLE_CLOUD_PROJECT", raising=False)
     monkeypatch.delenv("TESTING", raising=False)
+    monkeypatch.delenv("ENVIRONMENT", raising=False)
 
     monkeypatch.setattr(settings, "ENVIRONMENT", "production")
 

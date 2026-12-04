@@ -3,8 +3,12 @@ import json
 from fastapi import Header, HTTPException, status
 import firebase_admin
 from firebase_admin import auth, credentials
+from google.oauth2 import id_token
+from google.auth.transport import requests
 
 from app.core.config import settings
+
+_google_auth_request = requests.Request()
 
 
 def init_firebase_admin():
@@ -38,26 +42,25 @@ def init_firebase_admin():
         os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
         return firebase_admin.initialize_app(options={"projectId": project_id})
 
-    # Fallback for development & pytest
-    if settings.ENVIRONMENT == "test" or os.getenv("TESTING") == "true" or settings.ENVIRONMENT == "development":
-        os.environ["GOOGLE_CLOUD_PROJECT"] = "bassera-ai"
-        return firebase_admin.initialize_app(options={"projectId": "bassera-ai"})
+    # In production without configuration, fail fast at startup!
+    if settings.ENVIRONMENT == "production":
+        raise RuntimeError(
+            "CRITICAL STARTUP ERROR: Firebase Admin SDK is not configured. "
+            "Please set FIREBASE_SERVICE_ACCOUNT_JSON, GOOGLE_APPLICATION_CREDENTIALS, "
+            "or GOOGLE_CLOUD_PROJECT / FIREBASE_PROJECT_ID in environment variables."
+        )
 
-    # Fail fast at startup if no configuration is present in production!
-    raise RuntimeError(
-        "CRITICAL STARTUP ERROR: Firebase Admin SDK is not configured. "
-        "Please set FIREBASE_SERVICE_ACCOUNT_JSON, GOOGLE_APPLICATION_CREDENTIALS, "
-        "or GOOGLE_CLOUD_PROJECT / FIREBASE_PROJECT_ID in environment variables."
-    )
+    # Fallback for local development & pytest
+    os.environ["GOOGLE_CLOUD_PROJECT"] = "bassera-ai"
+    return firebase_admin.initialize_app(options={"projectId": "bassera-ai"})
 
 
-# Initialize on module load
 init_firebase_admin()
 
 
 def verify_firebase_token(authorization: str | None = Header(default=None)) -> str:
     """
-    Verifies Firebase ID Token strictly with firebase_admin.auth.verify_id_token.
+    Verifies Firebase ID Token strictly against Firebase Admin SDK or Google OAuth2 Public x509 Certs.
     Returns the authenticated user's UID or raises HTTP 401 Unauthorized.
     """
     if not authorization or not authorization.startswith("Bearer "):
@@ -70,25 +73,35 @@ def verify_firebase_token(authorization: str | None = Header(default=None)) -> s
     if not token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail={"error": "unauthorized", "message": "Missing or invalid Authorization header"},
+            detail={"error": "unauthorized", "message": "Token string is empty"},
         )
 
     if (settings.ENVIRONMENT == "test" or os.getenv("TESTING") == "true") and token.startswith("test-token-"):
         return token.replace("test-token-", "")
 
+    # 1. Try Firebase Admin SDK
     try:
         decoded_token = auth.verify_id_token(token)
         uid = decoded_token.get("uid")
-        if not uid:
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail={"error": "unauthorized", "message": "Invalid token payload: missing UID"},
-            )
-        return uid
-    except HTTPException:
-        raise
+        if uid:
+            return uid
+    except Exception:
+        pass
+
+    # 2. Fallback to Google OAuth2 Public Key Certificate verification (works without local service account file)
+    p_id = os.getenv("GOOGLE_CLOUD_PROJECT", "bassera-ai")
+    try:
+        claims = id_token.verify_firebase_token(token, _google_auth_request, audience=p_id)
+        uid = claims.get("user_id") or claims.get("sub") or claims.get("uid")
+        if uid:
+            return uid
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail={"error": "unauthorized", "message": "Firebase ID Token verification failed", "detail": str(exc)},
         )
+
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail={"error": "unauthorized", "message": "Unable to verify Firebase token UID"},
+    )
