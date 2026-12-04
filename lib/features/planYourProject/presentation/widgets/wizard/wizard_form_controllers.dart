@@ -15,18 +15,18 @@ class CompetitorEntry {
 }
 
 class WizardFormControllers {
-  final projectNameController = TextEditingController(text: 'معداتك');
-  final audienceDescriptionController = TextEditingController(text: 'كل ما هو له متعلق بمجال الجيم');
-  final productNameController = TextEditingController(text: 'بروتين طبيعي');
-  final productDescriptionController = TextEditingController(text: 'بروتين طبيعي جامد جدا فيه 100 جرام بروتين');
-  final differentiatorController = TextEditingController(text: 'مستخلص من مواد طبيعية');
-  final painStoryController = TextEditingController(text: 'السعر عالي التكلفة وغير متوفر في مصر وصعب الوصول');
+  final projectNameController = TextEditingController();
+  final audienceDescriptionController = TextEditingController();
+  final productNameController = TextEditingController();
+  final productDescriptionController = TextEditingController();
+  final differentiatorController = TextEditingController();
+  final painStoryController = TextEditingController();
   final List<CompetitorEntry> competitors = [CompetitorEntry()];
-  final sellingPriceController = TextEditingController(text: '0');
-  final unitCostController = TextEditingController(text: '0');
-  final marketingBudgetController = TextEditingController(text: '0');
-  final warrantyMonthsController = TextEditingController(text: '0');
-  final followersController = TextEditingController(text: '0');
+  final sellingPriceController = TextEditingController();
+  final unitCostController = TextEditingController();
+  final marketingBudgetController = TextEditingController();
+  final warrantyMonthsController = TextEditingController();
+  final followersController = TextEditingController();
 
   void dispose() {
     projectNameController.dispose();
