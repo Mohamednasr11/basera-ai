@@ -43,7 +43,6 @@ class AppleBottomNav extends StatelessWidget {
   static const double _outerMargin = 12;
   static const double _maxWidth = 420;
 
-  /// Bottom space scrollable content needs when Scaffold.extendBody is true.
   static double contentClearance(BuildContext context) =>
       _barHeight + _outerMargin + 8 + MediaQuery.paddingOf(context).bottom;
 
@@ -84,8 +83,6 @@ class AppleBottomNav extends StatelessWidget {
                   height: _barHeight,
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    // Dark and mostly opaque: text is always readable,
-                    // the blur only adds a subtle glass feel.
                     color: backgroundColor.withValues(alpha: 0.92),
                     borderRadius: BorderRadius.circular(34),
                     border: Border.all(
