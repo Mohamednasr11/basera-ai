@@ -10,13 +10,14 @@ from app.services.prediction_service import PredictionService, PredictionError
 from app.ml.model_loader import ModelLoadError
 from app.schemas.prediction import PredictionRequest
 from app.core.config import settings
+from app.core.auth_verification import verify_firebase_token
 
 
 def project_analysis_router(prediction_service: PredictionService, insights_service) -> APIRouter:
     router = APIRouter(prefix="/api/v1/projects", tags=["project-analysis"])
 
-    def find_project(project_id, db, guest_id):
-        project = db.query(Project).filter(Project.id == project_id, Project.owner_id == (guest_id or "guest")).first()
+    def find_project(project_id, db, auth_uid):
+        project = db.query(Project).filter(Project.id == project_id, Project.owner_id == auth_uid).first()
         if not project:
             raise HTTPException(404, "Project not found")
         return project
@@ -40,8 +41,8 @@ def project_analysis_router(prediction_service: PredictionService, insights_serv
         return {"score": overall, "sections": sections, "suggestions": suggestions}
 
     @router.post("/{project_id}/analyze")
-    def analyze(project_id: str, db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
-        project = find_project(project_id, db, x_guest_id)
+    def analyze(project_id: str, db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token)):
+        project = find_project(project_id, db, auth_uid)
         profile = project.profile
         goal = derive_goal(profile)
         features = map_profile_to_model_features(profile)
@@ -83,8 +84,8 @@ def project_analysis_router(prediction_service: PredictionService, insights_serv
         return {"success": True, "data": {"analysis_id": analysis.id, **result}}
 
     @router.get("/{project_id}/report")
-    def report(project_id: str, lang: str = "ar", db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID"), x_lang: str | None = Header(default=None, alias="X-Lang")):
-        project = find_project(project_id, db, x_guest_id)
+    def report(project_id: str, lang: str = "ar", db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token), x_lang: str | None = Header(default=None, alias="X-Lang")):
+        project = find_project(project_id, db, auth_uid)
         is_ar = lang == "ar" or (x_lang and x_lang.lower().startswith("ar"))
         stale_msg = "تحليل المشروع غير مكتمل أو منتهي الصلاحية. يرجى تشغيل /analyze أولاً." if is_ar else "Project analysis is stale or not performed. Please run /analyze first."
         if project.status != "analyzed":
@@ -95,8 +96,8 @@ def project_analysis_router(prediction_service: PredictionService, insights_serv
         return {"success": True, "data": {"project_summary": project.profile, "generated_at": analysis.created_at.isoformat(), "model_version": analysis.model_version, **analysis.result}}
 
     @router.get("/{project_id}/report.pdf")
-    def report_pdf(project_id: str, lang: str = "ar", db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID"), x_lang: str | None = Header(default=None, alias="X-Lang")):
-        project = find_project(project_id, db, x_guest_id)
+    def report_pdf(project_id: str, lang: str = "ar", db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token), x_lang: str | None = Header(default=None, alias="X-Lang")):
+        project = find_project(project_id, db, auth_uid)
         is_ar = lang == "ar" or (x_lang and x_lang.lower().startswith("ar"))
         stale_msg = "تحليل المشروع غير مكتمل أو منتهي الصلاحية. يرجى تشغيل /analyze أولاً." if is_ar else "Project analysis is stale or not performed. Please run /analyze first."
         if project.status != "analyzed":
