@@ -9,14 +9,14 @@ class AppColors {
   static const Color darkCardBackground = Color(0xFF0F172A);
 
   static const Color accentGreen = Color(0xFF10B981);
-  static const Color accentOrange = Color(0xFFF59E0B);
+  static const Color accentOrange = Color(0xFFF95B1C);
   static const Color accentTeal = Color(0xFF3A813F);
 
   static const Color background = Color(0xFFf2f2f2);
   static const Color cardBackground = Colors.white;
 
-  static const Color textPrimary = Color(0xFF0F172A);
-  static const Color textSecondary = Color(0xFF64748B);
+  static const Color textPrimary = Color(0xFF090F1F);
+  static const Color textSecondary = Color(0x80090F1F); // 50% opacity (0x80)
   static const Color textMuted = Color(0xFF94A3B8);
 
   static const Color border = Color(0xFFE2E8F0);
