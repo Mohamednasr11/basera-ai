@@ -5,7 +5,10 @@ import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/apple_bottom_nav.dart';
+import '../../../planYourProject/presentation/cubit/plan_your_project_cubit.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
+import '../../../saved_projects/domain/entities/saved_project_entity.dart';
+import '../../../saved_projects/presentation/cubit/saved_projects_cubit.dart';
 import '../../../saved_projects/presentation/pages/saved_projects_page.dart';
 import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_state.dart';
@@ -96,41 +99,76 @@ class _HomeTabContent extends StatelessWidget {
               const DashboardHeaderWidget(),
               const SizedBox(height: 12),
 
-              Row(
-                children: [
-                  Flexible(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.store_rounded, size: 16, color: AppColors.textSecondary),
-                          SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              'متجر لياقة بدنية',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+              BlocBuilder<SavedProjectsCubit, SavedProjectsState>(
+                builder: (context, state) {
+                  final projects = (state is SavedProjectsLoadedState)
+                      ? state.projects
+                      : <SavedProjectEntity>[];
+
+                  if (projects.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+
+                  final activeProject = projects.first;
+                  final isDraft = activeProject.status == 'draft';
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.store_rounded, size: 16, color: AppColors.textSecondary),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    activeProject.projectName,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.textPrimary,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                        const SizedBox(width: 8),
+                        TextButton(
+                          onPressed: () {
+                            context.read<PlanYourProjectCubit>().currentProjectId = activeProject.id;
+                            if (isDraft) {
+                              Navigator.of(context).pushNamed(AppRouter.campaignStep);
+                            } else {
+                              Navigator.of(context).pushNamed(AppRouter.analysisResultsPage);
+                            }
+                          },
+                          child: Text(
+                            isDraft ? 'تعديل' : 'عرض التقرير',
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  TextButton(
-                    onPressed: () {},
-                    child: const Text('تعديل', style: TextStyle(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.bold)),
-                  ),
-                ],
+                  );
+                },
               ),
-              const SizedBox(height: 20),
 
               DashboardHeroBannerWidget(
                 onStartNewWizard: () => Navigator.of(context).pushNamed(AppRouter.projectSetup),
