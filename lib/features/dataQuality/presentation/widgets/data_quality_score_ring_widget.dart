@@ -14,40 +14,45 @@ class DataQualityScoreRingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return RepaintBoundary(
       child: Center(
-        child: SizedBox(
-          width: 140,
-          height: 140,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              SizedBox(
-                width: 130,
-                height: 130,
-                child: CircularProgressIndicator(
-                  value: score / 100,
-                  strokeWidth: 12,
-                  backgroundColor: AppColors.border,
-                  valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFF59E0B)),
-                ),
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final size = (constraints.maxWidth * 0.4).clamp(100.0, 140.0);
+            return SizedBox(
+              width: size,
+              height: size,
+              child: Stack(
+                alignment: Alignment.center,
                 children: [
-                  Text(
-                    '$score%',
-                    style: AppTextStyles.heading1.copyWith(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
+                  SizedBox(
+                    width: size - 10,
+                    height: size - 10,
+                    child: CircularProgressIndicator(
+                      value: score / 100,
+                      strokeWidth: size * 0.08,
+                      backgroundColor: AppColors.border,
+                      valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFF59E0B)),
                     ),
                   ),
-                  const Text(
-                    'درجة البيانات',
-                    style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        '$score%',
+                        style: AppTextStyles.heading1.copyWith(
+                          fontSize: size * 0.22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const Text(
+                        'درجة البيانات',
+                        style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );

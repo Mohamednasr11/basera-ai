@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../widgets/auth_header_widget.dart';
@@ -15,32 +16,35 @@ class LoginPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const AuthHeaderWidget(
-                badgeText: 'أهلاً بعودتك',
-                title: 'ادخل على حسابك',
-                subtitle: 'هترجع لنفس خطتك مباشرة بعد تسجيل الدخول.',
-              ),
-              const SizedBox(height: 32),
+        child: ResponsiveBody(
+          maxWidth: 500,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const AuthHeaderWidget(
+                  badgeText: 'أهلاً بعودتك',
+                  title: 'ادخل على حسابك',
+                  subtitle: 'هترجع لنفس خطتك مباشرة بعد تسجيل الدخول.',
+                ),
+                const SizedBox(height: 32),
 
-              const LoginFormWidget(),
-              const SizedBox(height: 20),
+                const LoginFormWidget(),
+                const SizedBox(height: 20),
 
-              AuthToggleLinkWidget(
-                promptText: 'معندكش حساب؟ ',
-                actionText: 'إنشاء حساب',
-                onTap: () {
-                  Navigator.of(context).pushReplacementNamed(AppRouter.signUp);
-                },
-              ),
-              const SizedBox(height: 24),
+                AuthToggleLinkWidget(
+                  promptText: 'معندكش حساب؟ ',
+                  actionText: 'إنشاء حساب',
+                  onTap: () {
+                    Navigator.of(context).pushReplacementNamed(AppRouter.signUp);
+                  },
+                ),
+                const SizedBox(height: 24),
 
-              const AuthTermsWidget(),
-            ],
+                const AuthTermsWidget(),
+              ],
+            ),
           ),
         ),
       ),

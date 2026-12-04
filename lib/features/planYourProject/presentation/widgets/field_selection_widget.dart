@@ -67,8 +67,8 @@ class FieldSelectionWidget extends StatelessWidget {
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 220,
             mainAxisSpacing: 14,
             crossAxisSpacing: 14,
             childAspectRatio: 1.15,
@@ -93,9 +93,9 @@ class FieldSelectionWidget extends StatelessWidget {
                 child: Stack(
                   children: [
                     if (isSelected)
-                      Positioned(
+                      PositionedDirectional(
                         top: 0,
-                        right: 0,
+                        end: 0,
                         child: Container(
                           padding: const EdgeInsets.all(3),
                           decoration: const BoxDecoration(

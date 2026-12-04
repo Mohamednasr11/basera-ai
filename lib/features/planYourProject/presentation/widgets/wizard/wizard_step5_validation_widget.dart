@@ -62,9 +62,9 @@ class WizardStep5ValidationWidget extends StatelessWidget {
 
             Row(
               children: [
-                Expanded(child: AppTextField(label: 'مدة الضمان (اختياري)', hint: '0 شهر', controller: warrantyMonthsController, keyboardType: TextInputType.number)),
+                Expanded(child: AppTextField(label: 'مدة الضمان (اختياري)', hint: 'مثال: 12 شهر', controller: warrantyMonthsController, keyboardType: TextInputType.number)),
                 const SizedBox(width: 12),
-                Expanded(child: AppTextField(label: 'عدد المتابعين', hint: '0', controller: followersController, keyboardType: TextInputType.number)),
+                Expanded(child: AppTextField(label: 'عدد المتابعين', hint: 'مثال: 5000', controller: followersController, keyboardType: TextInputType.number)),
               ],
             ),
             const SizedBox(height: 20),

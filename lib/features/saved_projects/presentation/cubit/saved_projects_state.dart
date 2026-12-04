@@ -37,9 +37,14 @@ class SavedProjectsLoadedState extends SavedProjectsState {
 
 class SavedProjectsErrorState extends SavedProjectsState {
   final String message;
+  final List<SavedProjectEntity> previousProjects;
 
-  const SavedProjectsErrorState(this.message, {super.selectedFilterIndex});
+  const SavedProjectsErrorState(
+    this.message, {
+    super.selectedFilterIndex,
+    this.previousProjects = const [],
+  });
 
   @override
-  List<Object?> get props => [message, selectedFilterIndex];
+  List<Object?> get props => [message, selectedFilterIndex, previousProjects];
 }

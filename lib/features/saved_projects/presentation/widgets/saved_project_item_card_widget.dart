@@ -74,12 +74,24 @@ class SavedProjectItemCardWidget extends StatelessWidget {
                 child: const Icon(Icons.description_outlined, color: AppColors.primary, size: 22),
               ),
               const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(name, style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 16)),
-                  Text(field, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-                ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 16),
+                    ),
+                    Text(
+                      field,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -89,7 +101,14 @@ class SavedProjectItemCardWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(updatedText, style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
+              Expanded(
+                child: Text(
+                  updatedText,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                ),
+              ),
               TextButton.icon(
                 onPressed: onTapAction,
                 icon: const Icon(Icons.arrow_forward, size: 16),

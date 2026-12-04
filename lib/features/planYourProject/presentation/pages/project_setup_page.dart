@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -90,81 +91,84 @@ class _ProjectSetupViewState extends State<_ProjectSetupView> {
               centerTitle: true,
             ),
             body: SafeArea(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: (currentStepIndex + 1) / 3,
-                        backgroundColor: AppColors.border,
-                        valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
-                        minHeight: 4,
+              child: ResponsiveBody(
+                maxWidth: 720,
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: (currentStepIndex + 1) / 3,
+                          backgroundColor: AppColors.border,
+                          valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                          minHeight: 4,
+                        ),
                       ),
                     ),
-                  ),
 
-                  Expanded(
-                    child: PageView(
-                      controller: _pageController,
-                      physics: const NeverScrollableScrollPhysics(),
-                      onPageChanged: (index) => context.read<ProjectSetupCubit>().setStepIndex(index),
-                      children: [
-                        SingleChildScrollView(
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                          child: FieldSelectionWidget(
-                            selectedFieldId: setupState.selectedFieldId,
-                            onFieldSelected: (fId) => context.read<ProjectSetupCubit>().selectField(fId),
+                    Expanded(
+                      child: PageView(
+                        controller: _pageController,
+                        physics: const NeverScrollableScrollPhysics(),
+                        onPageChanged: (index) => context.read<ProjectSetupCubit>().setStepIndex(index),
+                        children: [
+                          SingleChildScrollView(
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                            child: FieldSelectionWidget(
+                              selectedFieldId: setupState.selectedFieldId,
+                              onFieldSelected: (fId) => context.read<ProjectSetupCubit>().selectField(fId),
+                            ),
                           ),
-                        ),
 
-                        SingleChildScrollView(
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                          child: GoalSelectionWidget(
-                            selectedGoalIds: setupState.selectedGoalIds,
-                            onGoalToggled: (gId) => context.read<ProjectSetupCubit>().toggleGoal(gId),
+                          SingleChildScrollView(
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                            child: GoalSelectionWidget(
+                              selectedGoalIds: setupState.selectedGoalIds,
+                              onGoalToggled: (gId) => context.read<ProjectSetupCubit>().toggleGoal(gId),
+                            ),
                           ),
-                        ),
 
-                        SingleChildScrollView(
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                          child: DataModeSelectionWidget(
-                            selectedDataMode: setupState.selectedDataMode,
-                            onDataModeSelected: (mode) => context.read<ProjectSetupCubit>().selectDataMode(mode),
+                          SingleChildScrollView(
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                            child: DataModeSelectionWidget(
+                              selectedDataMode: setupState.selectedDataMode,
+                              onDataModeSelected: (mode) => context.read<ProjectSetupCubit>().selectDataMode(mode),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
 
-                  Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: BlocConsumer<PlanYourProjectCubit, PlanYourProjectState>(
-                      listener: (context, state) {
-                        if (state is PlanYourProjectStepState) {
-                          ShowToast.showToastSuccessTop(
-                            message: 'تم إنشاء مشروعك بنجاح! جاري الانتقال للمعالج...',
-                            context: context,
+                    Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: BlocConsumer<PlanYourProjectCubit, PlanYourProjectState>(
+                        listener: (context, state) {
+                          if (state is PlanYourProjectStepState) {
+                            ShowToast.showToastSuccessTop(
+                              message: 'تم إنشاء مشروعك بنجاح! جاري الانتقال للمعالج...',
+                              context: context,
+                            );
+                            Navigator.of(context).pushReplacementNamed(AppRouter.campaignStep);
+                          } else if (state is PlanYourProjectErrorState) {
+                            ShowToast.showToastErrorTop(
+                              message: state.message,
+                              context: context,
+                            );
+                          }
+                        },
+                        builder: (context, state) {
+                          return AppButton(
+                            text: setupState.buttonText,
+                            isLoading: state is PlanYourProjectLoadingState,
+                            onPressed: () => _nextStep(context, currentStepIndex, setupState.selectedFieldId),
                           );
-                          Navigator.of(context).pushReplacementNamed(AppRouter.campaignStep);
-                        } else if (state is PlanYourProjectErrorState) {
-                          ShowToast.showToastErrorTop(
-                            message: state.message,
-                            context: context,
-                          );
-                        }
-                      },
-                      builder: (context, state) {
-                        return AppButton(
-                          text: setupState.buttonText,
-                          isLoading: state is PlanYourProjectLoadingState,
-                          onPressed: () => _nextStep(context, currentStepIndex, setupState.selectedFieldId),
-                        );
-                      },
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );

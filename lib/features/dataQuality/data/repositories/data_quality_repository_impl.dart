@@ -15,7 +15,7 @@ class DataQualityRepositoryImpl implements DataQualityRepository {
       final res = await remoteDataSource.getProjectDataQuality(projectId);
       return Right(res);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 }

@@ -19,16 +19,8 @@ class PredictionRepositoryImpl implements PredictionRepository {
     try {
       final res = await remoteDataSource.analyzeProject(projectId);
       return Right(res);
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
-        return const Left(TimeoutFailure());
-      }
-      if (e.type == DioExceptionType.connectionError) {
-        return const Left(NetworkFailure());
-      }
-      return Left(ServerFailure(e.message ?? 'حدث خطأ في معالجة التنبؤات'));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 
@@ -41,16 +33,8 @@ class PredictionRepositoryImpl implements PredictionRepository {
     try {
       final res = await remoteDataSource.getProjectReport(projectId, lang: lang);
       return Right(res);
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.receiveTimeout) {
-        return const Left(TimeoutFailure());
-      }
-      if (e.type == DioExceptionType.connectionError) {
-        return const Left(NetworkFailure());
-      }
-      return Left(ServerFailure(e.message ?? 'حدث خطأ في استرجاع تقرير المشروع'));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 }

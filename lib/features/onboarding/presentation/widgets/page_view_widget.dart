@@ -28,39 +28,47 @@ class PageViewWidget extends StatelessWidget {
         itemBuilder: (context, index) {
           final slide = slides[index];
           return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                MiddleIllustrationWidget(slide: slide),
-                const SizedBox(height: 50),
-                Text(
-                  slide.tag,
-                  style: AppTextStyles.bodyMedium.copyWith(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.bold,
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const SizedBox(height: 16),
+                  MiddleIllustrationWidget(slide: slide),
+                  const SizedBox(height: 32),
+                  Text(
+                    slide.tag,
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  slide.title,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.heading1.copyWith(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    height: 1.3,
+                  const SizedBox(height: 12),
+                  Text(
+                    slide.title,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.heading1.copyWith(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      height: 1.3,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 14),
-                Text(
-                  slide.subtitle,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
-                    height: 1.5,
+                  const SizedBox(height: 12),
+                  Text(
+                    slide.subtitle,
+                    textAlign: TextAlign.center,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: AppColors.textSecondary,
+                      height: 1.4,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 16),
+                ],
+              ),
             ),
           );
         },

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/toast/toast.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -138,13 +139,13 @@ class _SignUpFormViewState extends State<_SignUpFormView> {
             listener: (context, state) {
               if (state.status == SignUpStatus.success) {
                 ShowToast.showToastSuccessTop(
-                  message: 'تم إنشاء الحساب بنجاح! أهلاً بك',
+                  message: 'تم إنشاء الحساب بنجاح! يرجى تسجيل الدخول بكتابة بياناتك',
                   context: context,
                 );
                 if (widget.onSuccess != null) {
                   widget.onSuccess!();
                 } else {
-                  Navigator.of(context).pushReplacementNamed('/dashboard');
+                  Navigator.of(context).pushReplacementNamed(AppRouter.login);
                 }
               } else if (state.status == SignUpStatus.failure) {
                 ShowToast.showToastErrorTop(

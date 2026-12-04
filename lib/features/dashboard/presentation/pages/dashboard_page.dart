@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_shimmer.dart';
+import '../../../../core/widgets/apple_bottom_nav.dart';
+import '../../../planYourProject/presentation/cubit/plan_your_project_cubit.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
+import '../../../saved_projects/domain/entities/saved_project_entity.dart';
+import '../../../saved_projects/presentation/cubit/saved_projects_cubit.dart';
 import '../../../saved_projects/presentation/pages/saved_projects_page.dart';
 import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_state.dart';
@@ -32,6 +38,9 @@ class _DashboardView extends StatelessWidget {
     SavedProjectsPage(),
     ProfilePage(),
   ];
+  final String user='assets/icons/user.json';
+  final String plans='assets/icons/my_plans.json';
+  final String dashboard='assets/icons/Home Icon Loading.json';
 
   @override
   Widget build(BuildContext context) {
@@ -42,29 +51,35 @@ class _DashboardView extends StatelessWidget {
         builder: (context, selectedTabIndex) {
           return Scaffold(
             backgroundColor: AppColors.background,
+            extendBody: true,
             body: IndexedStack(
               index: selectedTabIndex,
               children: _pages,
             ),
-            bottomNavigationBar: BottomNavigationBar(
+            bottomNavigationBar: AppleBottomNav(
               currentIndex: selectedTabIndex,
               onTap: (index) => context.read<DashboardCubit>().selectTab(index),
-              selectedItemColor: AppColors.primary,
-              unselectedItemColor: AppColors.textMuted,
-              selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-              unselectedLabelStyle: const TextStyle(fontSize: 12),
-              items: const [
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.home_filled),
+              items: [
+                AppleNavItem(
+                  icon: Icons.home_outlined,
+                  selectedIcon: Icons.home_filled,
                   label: 'الرئيسية',
+                  sfSymbolName: 'house.fill',
+                  lottieAsset: dashboard,
                 ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.folder_open_rounded),
+                 AppleNavItem(
+                  icon: Icons.folder_outlined,
+                  selectedIcon: Icons.folder_open_rounded,
                   label: 'خططي',
+                  sfSymbolName: 'folder.fill',
+                  lottieAsset: plans,
                 ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.person_outline_rounded),
+                 AppleNavItem(
+                  icon: Icons.person_outline,
+                  selectedIcon: Icons.person_rounded,
                   label: 'حسابي',
+                  sfSymbolName: 'person.fill',
+                  lottieAsset: user,
                 ),
               ],
             ),
@@ -81,58 +96,116 @@ class _HomeTabContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const DashboardHeaderWidget(),
-            const SizedBox(height: 12),
+      child: ResponsiveBody(
+        maxWidth: 840,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const DashboardHeaderWidget(),
+              const SizedBox(height: 12),
 
-            // Active Field Tag
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: const Row(
-                    children: [
-                      Icon(Icons.store_rounded, size: 16, color: AppColors.textSecondary),
-                      SizedBox(width: 6),
-                      Text(
-                        'متجر لياقة بدنية',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+              BlocBuilder<SavedProjectsCubit, SavedProjectsState>(
+                builder: (context, state) {
+                  if (state is SavedProjectsLoadingState) {
+                    return const Padding(
+                      padding: EdgeInsets.only(bottom: 20),
+                      child: Row(
+                        children: [
+                          AppShimmer(width: 130, height: 28, borderRadius: 12),
+                          SizedBox(width: 8),
+                          AppShimmer(width: 48, height: 20, borderRadius: 6),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                TextButton(
-                  onPressed: () {},
-                  child: const Text('تعديل', style: TextStyle(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.bold)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
+                    );
+                  }
 
-            DashboardHeroBannerWidget(
-              onStartNewWizard: () => Navigator.of(context).pushNamed(AppRouter.projectSetup),
-            ),
-            const SizedBox(height: 28),
+                  final projects = (state is SavedProjectsLoadedState)
+                      ? state.projects
+                      : <SavedProjectEntity>[];
 
-            DashboardToolsGridWidget(
-              onStartNewWizard: () => Navigator.of(context).pushNamed(AppRouter.projectSetup),
-            ),
-            const SizedBox(height: 28),
+                  if (projects.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
 
-            DashboardLastActivityWidget(
-              onViewAll: () => context.read<DashboardCubit>().selectTab(1),
-            ),
-          ],
+                  final activeProject = projects.first;
+                  final isDraft = activeProject.status == 'draft';
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.store_rounded, size: 16, color: AppColors.textSecondary),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    activeProject.projectName,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.textPrimary,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        TextButton(
+                          onPressed: () {
+                            context.read<PlanYourProjectCubit>().currentProjectId = activeProject.id;
+                            if (isDraft) {
+                              Navigator.of(context).pushNamed(AppRouter.campaignStep);
+                            } else {
+                              Navigator.of(context).pushNamed(AppRouter.analysisResultsPage);
+                            }
+                          },
+                          child: Text(
+                            isDraft ? 'تعديل' : 'عرض التقرير',
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+
+              DashboardHeroBannerWidget(
+                onStartNewWizard: () => Navigator.of(context).pushNamed(AppRouter.projectSetup),
+              ),
+              const SizedBox(height: 28),
+
+              DashboardToolsGridWidget(
+                onStartNewWizard: () => Navigator.of(context).pushNamed(AppRouter.projectSetup),
+              ),
+              const SizedBox(height: 28),
+
+              DashboardLastActivityWidget(
+                onViewAll: () => context.read<DashboardCubit>().selectTab(1),
+              ),
+              const SizedBox(height: 80),
+            ],
+          ),
         ),
       ),
     );

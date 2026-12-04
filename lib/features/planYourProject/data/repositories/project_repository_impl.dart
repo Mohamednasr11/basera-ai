@@ -15,7 +15,7 @@ class ProjectRepositoryImpl implements ProjectRepository {
       final res = await remoteDataSource.createProject(body);
       return Right(res);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 
@@ -25,7 +25,7 @@ class ProjectRepositoryImpl implements ProjectRepository {
       final res = await remoteDataSource.patchProjectStep(projectId, step, profile);
       return Right(res);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 
@@ -35,7 +35,7 @@ class ProjectRepositoryImpl implements ProjectRepository {
       final res = await remoteDataSource.getProject(projectId);
       return Right(res);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 }

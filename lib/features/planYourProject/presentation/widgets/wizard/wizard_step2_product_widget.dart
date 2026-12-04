@@ -35,11 +35,11 @@ class WizardStep2ProductWidget extends StatelessWidget {
             Text('إيه اللي بتقدمه وإيه اللي بخليه مختلف؟', style: AppTextStyles.bodyMedium),
             const SizedBox(height: 20),
 
-            AppTextField(label: 'اسم المنتج أو الخدمة', hint: 'بروتين طبيعي', controller: productNameController),
+            AppTextField(label: 'اسم المنتج أو الخدمة', hint: 'مثال: بروتين طبيعي', controller: productNameController),
             const SizedBox(height: 16),
-            AppTextField(label: 'وصف مختصر', hint: 'بروتين طبيعي جامد جدا فيه 100 جرام بروتين', controller: productDescriptionController, maxLines: 3),
+            AppTextField(label: 'وصف مختصر', hint: 'مثال: مكمل بروتين مستخلص من مكونات نباتية طبيعية', controller: productDescriptionController, maxLines: 3),
             const SizedBox(height: 16),
-            AppTextField(label: 'إيه أهم ميزة مختلفة؟', hint: 'مستخلص من مواد طبيعية', controller: differentiatorController),
+            AppTextField(label: 'إيه أهم ميزة مختلفة؟', hint: 'مثال: خالٍ من المواد الحافظة وسريع الامتصاص', controller: differentiatorController),
             const SizedBox(height: 20),
 
             Text('إيه أصعب حاجة بيواجهها العميل؟', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold)),
@@ -58,7 +58,7 @@ class WizardStep2ProductWidget extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            AppTextField(label: 'احكي لنا المشكلة بطريقتك', hint: 'السعر عالي التكلفة وغير متوفر في مصر وصعب الوصول', controller: painStoryController, maxLines: 3),
+            AppTextField(label: 'احكي لنا المشكلة بطريقتك', hint: 'مثال: الأسعار المرتفعة وعدم توفر منتج محلي عالي الجودة', controller: painStoryController, maxLines: 3),
           ],
         );
       },

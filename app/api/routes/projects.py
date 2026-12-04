@@ -1,12 +1,12 @@
-from fastapi import APIRouter, Depends, Header, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi import APIRouter, Depends, HTTPException
+from fastapi.exceptions import RequestValidationError
 from sqlalchemy.orm import Session
 from pydantic import ValidationError
-from io import BytesIO
 
 from app.db.database import get_db
-from app.db.models import Project, Analysis
+from app.db.models import Project
 from app.schemas.projects import ProjectCreate, ProjectPatch, ProjectProfile
+from app.core.auth_verification import verify_firebase_token
 
 router = APIRouter(prefix="/api/v1/projects", tags=["projects"])
 
@@ -28,14 +28,10 @@ def completion(profile: dict) -> dict:
     return result
 
 
-def owner_id(x_guest_id: str | None) -> str:
-    return x_guest_id or "guest"
-
-
 @router.post("", status_code=201)
-def create_project(body: ProjectCreate, db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
+def create_project(body: ProjectCreate, db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token)):
     profile = body.model_dump(exclude_none=True)
-    project = Project(owner_id=owner_id(x_guest_id), status="draft", current_step=0, profile=profile)
+    project = Project(owner_id=auth_uid, status="draft", current_step=0, profile=profile)
     db.add(project)
     db.commit()
     db.refresh(project)
@@ -43,8 +39,8 @@ def create_project(body: ProjectCreate, db: Session = Depends(get_db), x_guest_i
 
 
 @router.patch("/{project_id}")
-def patch_project(project_id: str, body: ProjectPatch, db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
-    project = db.query(Project).filter(Project.id == project_id, Project.owner_id == owner_id(x_guest_id)).first()
+def patch_project(project_id: str, body: ProjectPatch, db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token)):
+    project = db.query(Project).filter(Project.id == project_id, Project.owner_id == auth_uid).first()
     if not project:
         raise HTTPException(404, "Project not found")
     step_name, allowed = SECTION_STEPS[body.step]
@@ -55,7 +51,9 @@ def patch_project(project_id: str, body: ProjectPatch, db: Session = Depends(get
         merged = {**project.profile, **body.profile}
         ProjectProfile.model_validate(merged)
     except ValidationError as exc:
-        raise HTTPException(422, {"error": "validation_error", "detail": exc.errors()})
+        raise RequestValidationError(exc.errors())
+    if project.status == "analyzed":
+        project.status = "draft"
     project.profile = merged
     project.current_step = max(project.current_step, body.step)
     db.commit()
@@ -67,22 +65,22 @@ def patch_project(project_id: str, body: ProjectPatch, db: Session = Depends(get
 
 
 @router.get("")
-def list_projects(db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
-    projects = db.query(Project).filter(Project.owner_id == owner_id(x_guest_id)).order_by(Project.updated_at.desc()).all()
-    return {"success": True, "data": [{"id": p.id, "status": p.status, "current_step": p.current_step, "project_name": p.profile.get("project_name") or p.profile.get("name") or "مشروع بدون اسم", "updated_at": p.updated_at.iso_now() if False else p.updated_at.isoformat(), "completion": completion(p.profile)} for p in projects]}
+def list_projects(db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token)):
+    projects = db.query(Project).filter(Project.owner_id == auth_uid).order_by(Project.updated_at.desc()).all()
+    return {"success": True, "data": [{"id": p.id, "status": p.status, "current_step": p.current_step, "project_name": p.profile.get("project_name") or p.profile.get("name") or "مشروع بدون اسم", "updated_at": p.updated_at.isoformat(), "completion": completion(p.profile)} for p in projects]}
 
 
 @router.get("/{project_id}")
-def get_project(project_id: str, db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
-    project = db.query(Project).filter(Project.id == project_id, Project.owner_id == owner_id(x_guest_id)).first()
+def get_project(project_id: str, db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token)):
+    project = db.query(Project).filter(Project.id == project_id, Project.owner_id == auth_uid).first()
     if not project:
         raise HTTPException(404, "Project not found")
     return {"success": True, "data": {"id": project.id, "status": project.status, "current_step": project.current_step, "profile": project.profile, "completion": completion(project.profile), "created_at": project.created_at.isoformat(), "updated_at": project.updated_at.isoformat()}}
 
 
 @router.delete("/{project_id}", status_code=204)
-def delete_project(project_id: str, db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
-    project = db.query(Project).filter(Project.id == project_id, Project.owner_id == owner_id(x_guest_id)).first()
+def delete_project(project_id: str, db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token)):
+    project = db.query(Project).filter(Project.id == project_id, Project.owner_id == auth_uid).first()
     if not project:
         raise HTTPException(404, "Project not found")
     db.delete(project)
@@ -91,8 +89,8 @@ def delete_project(project_id: str, db: Session = Depends(get_db), x_guest_id: s
 
 
 @router.post("/{project_id}/data-quality")
-def project_data_quality(project_id: str, db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
-    project = db.query(Project).filter(Project.id == project_id, Project.owner_id == owner_id(x_guest_id)).first()
+def project_data_quality(project_id: str, db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token)):
+    project = db.query(Project).filter(Project.id == project_id, Project.owner_id == auth_uid).first()
     if not project:
         raise HTTPException(404, "Project not found")
 
@@ -136,25 +134,43 @@ def project_data_quality(project_id: str, db: Session = Depends(get_db), x_guest
 
     suggestions = []
     if product < 100:
-        suggestions.append({"section": "product", "action": "complete_product_profile"})
+        suggestions.append({
+            "section": "product",
+            "action": "complete_product_profile",
+            "message_ar": "أكمل وصف المنتج ونقاط الألم",
+        })
 
     if pricing_numbers_unknown:
         suggestions.append({
             "section": "pricing",
             "action": "numbers_unknown",
+            "message_ar": "تم الإبلاغ بأن الأرقام غير معروفة؛ أدخل التقديرات عند توفرها",
             "reported": True,
         })
     elif pricing < 100:
-        suggestions.append({"section": "pricing", "action": "add_pricing_numbers"})
+        suggestions.append({
+            "section": "pricing",
+            "action": "add_pricing_numbers",
+            "message_ar": "أدخل سعر البيع والتكلفة والميزانية",
+        })
 
     competitors = profile.get("competitors") or []
     market_filled = 1 if filled(profile.get("demand_strength")) else 0
     market_filled += 1 if len(competitors) >= 1 else 0
     if market_filled < 2:
-        suggestions.append({"section": "market_research", "action": "add_competitors", "min": 3})
+        suggestions.append({
+            "section": "market_research",
+            "action": "add_competitors",
+            "message_ar": "أضف مستوى الطلب والمنافسين",
+            "min": 3,
+        })
 
     if validation < 100:
-        suggestions.append({"section": "validation", "action": "add_customer_validation"})
+        suggestions.append({
+            "section": "validation",
+            "action": "add_customer_validation",
+            "message_ar": "أضف نتائج التحقق وثقة الأرقام",
+        })
 
     return {
         "success": True,

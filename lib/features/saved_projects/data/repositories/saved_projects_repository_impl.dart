@@ -15,7 +15,7 @@ class SavedProjectsRepositoryImpl implements SavedProjectsRepository {
       final res = await remoteDataSource.listProjects();
       return Right(res);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 
@@ -25,7 +25,7 @@ class SavedProjectsRepositoryImpl implements SavedProjectsRepository {
       await remoteDataSource.deleteProject(projectId);
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 }
