@@ -71,9 +71,42 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
               );
             }
 
+            if (state is SavedProjectsErrorState && state.previousProjects.isEmpty) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.cloud_off_rounded, size: 54, color: AppColors.textMuted),
+                      const SizedBox(height: 12),
+                      Text(
+                        state.message,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.heading2.copyWith(fontSize: 16),
+                      ),
+                      const SizedBox(height: 16),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          context.read<SavedProjectsCubit>().fetchSavedProjects();
+                        },
+                        icon: const Icon(Icons.refresh_rounded, size: 18),
+                        label: const Text('إعادة المحاولة'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+
             final projects = (state is SavedProjectsLoadedState)
                 ? state.filteredProjects
-                : [];
+                : (state is SavedProjectsErrorState ? state.previousProjects : []);
 
             return SafeArea(
               child: ResponsiveBody(

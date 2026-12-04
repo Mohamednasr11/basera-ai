@@ -15,7 +15,7 @@ class AnalysisRepositoryImpl implements AnalysisRepository {
       final res = await remoteDataSource.analyzeProject(projectId);
       return Right(res);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 
@@ -25,7 +25,7 @@ class AnalysisRepositoryImpl implements AnalysisRepository {
       final res = await remoteDataSource.getProjectReport(projectId, lang: lang);
       return Right(res);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(mapDioExceptionToFailure(e));
     }
   }
 }
