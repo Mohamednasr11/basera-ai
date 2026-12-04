@@ -6,7 +6,9 @@ from firebase_admin import auth, credentials
 
 from app.core.config import settings
 
-# Initialize Firebase Admin SDK if not already initialized
+PROJECT_ID = os.getenv("FIREBASE_PROJECT_ID", "bassera-ai")
+
+# Initialize Firebase Admin SDK with project ID options
 if not firebase_admin._apps:
     service_account_json = os.getenv("FIREBASE_SERVICE_ACCOUNT_JSON")
     service_account_file = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
@@ -15,20 +17,20 @@ if not firebase_admin._apps:
         try:
             cred_dict = json.loads(service_account_json)
             cred = credentials.Certificate(cred_dict)
-            firebase_admin.initialize_app(cred)
+            firebase_admin.initialize_app(cred, options={"projectId": PROJECT_ID})
         except Exception as exc:
             print(f"Warning: Failed to load FIREBASE_SERVICE_ACCOUNT_JSON: {exc}")
     elif service_account_file and os.path.exists(service_account_file):
         try:
             cred = credentials.Certificate(service_account_file)
-            firebase_admin.initialize_app(cred)
+            firebase_admin.initialize_app(cred, options={"projectId": PROJECT_ID})
         except Exception as exc:
             print(f"Warning: Failed to load GOOGLE_APPLICATION_CREDENTIALS: {exc}")
     else:
         try:
-            firebase_admin.initialize_app()
-        except Exception:
-            pass
+            firebase_admin.initialize_app(options={"projectId": PROJECT_ID})
+        except Exception as exc:
+            print(f"Warning: Default firebase_admin init: {exc}")
 
 
 def verify_firebase_token(authorization: str | None = Header(default=None)) -> str:

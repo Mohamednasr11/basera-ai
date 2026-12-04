@@ -55,11 +55,19 @@ def test_user_b_cannot_access_or_delete_user_a_projects():
     analyze_res = client.post(f"/api/v1/projects/{project_id}/analyze", headers=USER_B_HEADERS)
     assert analyze_res.status_code == 404
 
-    # 6. User B tries to DELETE User A's project -> 404
+    # 6. User B tries to GET REPORT User A's project -> 404
+    report_res = client.get(f"/api/v1/projects/{project_id}/report", headers=USER_B_HEADERS)
+    assert report_res.status_code == 404
+
+    # 7. User B tries to GET REPORT PDF User A's project -> 404
+    pdf_res = client.get(f"/api/v1/projects/{project_id}/report.pdf", headers=USER_B_HEADERS)
+    assert pdf_res.status_code == 404
+
+    # 8. User B tries to DELETE User A's project -> 404
     delete_res = client.delete(f"/api/v1/projects/{project_id}", headers=USER_B_HEADERS)
     assert delete_res.status_code == 404
 
-    # 7. Confirm User A can still GET and DELETE their own project
+    # 9. Confirm User A can still GET and DELETE their own project
     user_a_get = client.get(f"/api/v1/projects/{project_id}", headers=USER_A_HEADERS)
     assert user_a_get.status_code == 200
 
