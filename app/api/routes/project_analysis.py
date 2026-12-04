@@ -10,13 +10,14 @@ from app.services.prediction_service import PredictionService, PredictionError
 from app.ml.model_loader import ModelLoadError
 from app.schemas.prediction import PredictionRequest
 from app.core.config import settings
+from app.core.auth_verification import verify_firebase_token
 
 
 def project_analysis_router(prediction_service: PredictionService, insights_service) -> APIRouter:
     router = APIRouter(prefix="/api/v1/projects", tags=["project-analysis"])
 
-    def find_project(project_id, db, guest_id):
-        project = db.query(Project).filter(Project.id == project_id, Project.owner_id == (guest_id or "guest")).first()
+    def find_project(project_id, db, auth_uid):
+        project = db.query(Project).filter(Project.id == project_id, Project.owner_id == auth_uid).first()
         if not project:
             raise HTTPException(404, "Project not found")
         return project
@@ -40,8 +41,8 @@ def project_analysis_router(prediction_service: PredictionService, insights_serv
         return {"score": overall, "sections": sections, "suggestions": suggestions}
 
     @router.post("/{project_id}/analyze")
-    def analyze(project_id: str, db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
-        project = find_project(project_id, db, x_guest_id)
+    def analyze(project_id: str, db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token)):
+        project = find_project(project_id, db, auth_uid)
         profile = project.profile
         goal = derive_goal(profile)
         features = map_profile_to_model_features(profile)
@@ -50,12 +51,21 @@ def project_analysis_router(prediction_service: PredictionService, insights_serv
             prediction = prediction_service.predict(request)
         except (ModelLoadError, PredictionError) as exc:
             raise HTTPException(503 if isinstance(exc, ModelLoadError) else 422, str(exc))
+        if goal.get("assumed") is True:
+            prediction["data"]["goal_source"] = "assumed"
+            if isinstance(prediction["data"].get("assumptions"), dict):
+                prediction["data"]["assumptions"]["goal_assumed"] = True
+
         dq = quality(profile)
         from app.services.mentor_mapping import derive_mentor_needs
         mentor_needs = derive_mentor_needs(profile, dq)
         MentorMatchRequest = __import__("app.schemas.insights", fromlist=["MentorMatchRequest"]).MentorMatchRequest
         mentors = insights_service.match_mentors(MentorMatchRequest(identified_needs=mentor_needs))
         estimate = limited_estimate(profile)
+        assumptions = prediction["data"].get("assumptions")
+        if goal.get("assumed") is True and isinstance(assumptions, dict):
+            assumptions["goal_assumed"] = True
+
         result = {
             "generated_at": datetime.utcnow().isoformat(), "model_version": settings.APP_VERSION,
             "goal": goal, "model_features": features, "data_quality": dq,
@@ -63,7 +73,7 @@ def project_analysis_router(prediction_service: PredictionService, insights_serv
             "insights": {"limited_estimate": estimate, "data_confidence": confidence_to_data_confidence(profile)},
             "prediction": prediction["data"], "mentor_matches": mentors,
             "honesty": "التقدير مبني على بيانات محدودة ومقياس النموذج غير معاير وليست ضمانًا للنجاح",
-            "assumptions": prediction["data"].get("assumptions"),
+            "assumptions": assumptions,
             "prediction_basis": prediction["data"].get("prediction_basis"),
         }
         analysis = Analysis(project_id=project.id, input_snapshot=dict(profile), result=result, model_version=settings.APP_VERSION)
@@ -74,24 +84,32 @@ def project_analysis_router(prediction_service: PredictionService, insights_serv
         return {"success": True, "data": {"analysis_id": analysis.id, **result}}
 
     @router.get("/{project_id}/report")
-    def report(project_id: str, db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
-        project = find_project(project_id, db, x_guest_id)
+    def report(project_id: str, lang: str = "ar", db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token), x_lang: str | None = Header(default=None, alias="X-Lang")):
+        project = find_project(project_id, db, auth_uid)
+        is_ar = lang == "ar" or (x_lang and x_lang.lower().startswith("ar"))
+        stale_msg = "تحليل المشروع غير مكتمل أو منتهي الصلاحية. يرجى تشغيل /analyze أولاً." if is_ar else "Project analysis is stale or not performed. Please run /analyze first."
+        if project.status != "analyzed":
+            raise HTTPException(409, detail={"success": False, "error": "analysis_stale", "message": stale_msg, "detail": stale_msg})
         analysis = db.query(Analysis).filter(Analysis.project_id == project.id).order_by(Analysis.created_at.desc()).first()
         if not analysis:
-            raise HTTPException(404, "Project has not been analyzed")
+            raise HTTPException(409, detail={"success": False, "error": "analysis_stale", "message": stale_msg, "detail": stale_msg})
         return {"success": True, "data": {"project_summary": project.profile, "generated_at": analysis.created_at.isoformat(), "model_version": analysis.model_version, **analysis.result}}
 
     @router.get("/{project_id}/report.pdf")
-    def report_pdf(project_id: str, lang: str = "ar", db: Session = Depends(get_db), x_guest_id: str | None = Header(default=None, alias="X-Guest-ID")):
-        project = find_project(project_id, db, x_guest_id)
+    def report_pdf(project_id: str, lang: str = "ar", db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token), x_lang: str | None = Header(default=None, alias="X-Lang")):
+        project = find_project(project_id, db, auth_uid)
+        is_ar = lang == "ar" or (x_lang and x_lang.lower().startswith("ar"))
+        stale_msg = "تحليل المشروع غير مكتمل أو منتهي الصلاحية. يرجى تشغيل /analyze أولاً." if is_ar else "Project analysis is stale or not performed. Please run /analyze first."
+        if project.status != "analyzed":
+            raise HTTPException(409, detail={"success": False, "error": "analysis_stale", "message": stale_msg, "detail": stale_msg})
         analysis = db.query(Analysis).filter(Analysis.project_id == project.id).order_by(Analysis.created_at.desc()).first()
         if not analysis:
-            raise HTTPException(404, "Project has not been analyzed")
-        from app.services.pdf_report import build_pdf, PDFUnavailableError
+            raise HTTPException(409, detail={"success": False, "error": "analysis_stale", "message": stale_msg, "detail": stale_msg})
+        from app.services.pdf_report import build_pdf
         try:
             pdf = build_pdf(project.profile, analysis.result, lang)
-        except PDFUnavailableError as exc:
-            raise HTTPException(status_code=503, detail={"error":"pdf_unavailable","message":"WeasyPrint/Pango runtime or bundled Cairo font is unavailable","detail":str(exc)}) from exc
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail={"error": "pdf_unavailable", "message": "PDF generation is unavailable", "detail": str(exc)}) from exc
         return StreamingResponse(iter([pdf]), media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="bassera-{project.id}.pdf"'})
 
     return router
