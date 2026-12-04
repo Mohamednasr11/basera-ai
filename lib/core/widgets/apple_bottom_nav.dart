@@ -3,6 +3,7 @@ import 'package:cupertino_native/cupertino_native.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:lottie/lottie.dart';
 
 import '../constants/app_colors.dart';
 
@@ -12,11 +13,13 @@ class AppleNavItem {
     required this.selectedIcon,
     required this.label,
     this.sfSymbolName,
+    this.lottieAsset,
   });
   final IconData icon;
   final IconData selectedIcon;
   final String label;
   final String? sfSymbolName;
+  final String? lottieAsset;
 }
 
 /// Floating dark frosted-glass bottom navigation (Liquid Glass style).
@@ -61,7 +64,7 @@ class AppleBottomNav extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
                 decoration: BoxDecoration(
-                  color: Colors.transparent,
+                  color: const Color(0xEE0F172A),
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
                     color: Colors.white.withValues(alpha: 0.18),
@@ -117,7 +120,7 @@ class _NavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = selected ? AppColors.primary : Colors.white;
-    final activeBg = Colors.white.withValues(alpha: 0.18) ;
+    final activeBg = Colors.white.withValues(alpha: 0.18);
     final activeBorder = Colors.white.withValues(alpha: 0.3);
 
     return Semantics(
@@ -130,7 +133,7 @@ class _NavButton extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOut,
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 6),
           decoration: BoxDecoration(
             color: selected ? activeBg : Colors.transparent,
             borderRadius: BorderRadius.circular(24),
@@ -142,7 +145,16 @@ class _NavButton extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(selected ? item.selectedIcon : item.icon, color: fg, size: 22),
+              if (item.lottieAsset != null)
+                Lottie.asset(
+                  item.lottieAsset!,
+                  width: 24,
+                  height: 24,
+                  animate: selected,
+                  repeat: selected,
+                )
+              else
+                Icon(selected ? item.selectedIcon : item.icon, color: fg, size: 22),
               const SizedBox(height: 2),
               Text(
                 item.label,
@@ -160,14 +172,4 @@ class _NavButton extends StatelessWidget {
       ),
     );
   }
-}
-extension AnimationPageRouter on Widget {
-  PageRouteBuilder<dynamic> get withAnimation => PageRouteBuilder(
-    transitionDuration: const Duration(milliseconds: 200),
-    reverseTransitionDuration: const Duration(milliseconds: 200),
-    pageBuilder: (context, animation, secondaryAnimation) => FadeTransition(
-      opacity: animation,
-      child: this,
-    ),
-  );
 }
