@@ -37,6 +37,9 @@ class _DashboardView extends StatelessWidget {
     SavedProjectsPage(),
     ProfilePage(),
   ];
+  final String user='assets/icons/user.json';
+  final String plans='assets/icons/my_plans.json';
+  final String dashboard='assets/icons/Home Icon Loading.json';
 
   @override
   Widget build(BuildContext context) {
@@ -55,27 +58,27 @@ class _DashboardView extends StatelessWidget {
             bottomNavigationBar: AppleBottomNav(
               currentIndex: selectedTabIndex,
               onTap: (index) => context.read<DashboardCubit>().selectTab(index),
-              items: const [
+              items: [
                 AppleNavItem(
                   icon: Icons.home_outlined,
                   selectedIcon: Icons.home_filled,
                   label: 'الرئيسية',
                   sfSymbolName: 'house.fill',
-                  lottieAsset: 'assets/icons/Home Icon Loading.json',
+                  lottieAsset: dashboard,
                 ),
-                AppleNavItem(
+                 AppleNavItem(
                   icon: Icons.folder_outlined,
                   selectedIcon: Icons.folder_open_rounded,
                   label: 'خططي',
                   sfSymbolName: 'folder.fill',
-                  lottieAsset: 'assets/icons/my_plans.json',
+                  lottieAsset: plans,
                 ),
-                AppleNavItem(
+                 AppleNavItem(
                   icon: Icons.person_outline,
                   selectedIcon: Icons.person_rounded,
                   label: 'حسابي',
                   sfSymbolName: 'person.fill',
-                  lottieAsset: 'assets/icons/user.json',
+                  lottieAsset: user,
                 ),
               ],
             ),

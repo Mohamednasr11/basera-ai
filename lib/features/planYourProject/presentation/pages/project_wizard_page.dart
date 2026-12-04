@@ -58,7 +58,7 @@ class _ProjectWizardViewState extends State<_ProjectWizardView> {
               backgroundColor: Colors.transparent,
               elevation: 0,
               leading: IconButton(
-                icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18, color: AppColors.textPrimary),
+                icon: const Icon(Icons.arrow_forward_ios, size: 18, color: AppColors.textPrimary),
                 onPressed: () {
                   if (activeStep > 1) {
                     context.read<WizardCubit>().previousStep();

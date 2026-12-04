@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/responsive/responsive_body.dart';
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/pdf_downloader.dart';
 import '../../../../core/utils/toast/toast.dart';
+import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_shimmer.dart';
 import '../../../planYourProject/presentation/cubit/plan_your_project_cubit.dart';
 import '../cubit/analysis_cubit.dart';
@@ -126,6 +128,39 @@ class _AnalysisResultsPageState extends State<AnalysisResultsPage> {
                         badgeColor: Color(0xFFF59E0B),
                         icon: Icons.shield_outlined,
                       ),
+                      const SizedBox(height: 28),
+
+                      // Bottom Action Buttons
+                      AppButton(
+                        text: 'العودة للرئيسية 🏠',
+                        onPressed: () {
+                          Navigator.of(context).pushNamedAndRemoveUntil(
+                            AppRouter.dashboard,
+                            (route) => false,
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 12),
+
+                      OutlinedButton.icon(
+                        onPressed: () {
+                          if (projectId != null) {
+                            context.read<PlanYourProjectCubit>().currentProjectId = projectId;
+                          }
+                          Navigator.of(context).pushNamed(AppRouter.campaignStep);
+                        },
+                        icon: const Icon(Icons.edit_note_rounded, size: 20, color: AppColors.primary),
+                        label: const Text(
+                          'تعديل البيانات واختبار سيناريو جديد 💡',
+                          style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(double.infinity, 48),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                          side: const BorderSide(color: AppColors.primary),
+                        ),
+                      ),
+                      const SizedBox(height: 20),
                     ],
                   ),
                 ),
