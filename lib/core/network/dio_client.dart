@@ -17,7 +17,7 @@ class DioClient {
       ),
     );
     _dio.interceptors.addAll([
-      ApiInterceptor(),
+      ApiInterceptor(dio: _dio),
       PrettyDioLogger(
         requestHeader: false,
         requestBody: true,
