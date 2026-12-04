@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_shimmer.dart';
 import '../../../../core/widgets/apple_bottom_nav.dart';
 import '../../../planYourProject/presentation/cubit/plan_your_project_cubit.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
@@ -107,6 +108,19 @@ class _HomeTabContent extends StatelessWidget {
 
               BlocBuilder<SavedProjectsCubit, SavedProjectsState>(
                 builder: (context, state) {
+                  if (state is SavedProjectsLoadingState) {
+                    return const Padding(
+                      padding: EdgeInsets.only(bottom: 20),
+                      child: Row(
+                        children: [
+                          AppShimmer(width: 130, height: 28, borderRadius: 12),
+                          SizedBox(width: 8),
+                          AppShimmer(width: 48, height: 20, borderRadius: 6),
+                        ],
+                      ),
+                    );
+                  }
+
                   final projects = (state is SavedProjectsLoadedState)
                       ? state.projects
                       : <SavedProjectEntity>[];

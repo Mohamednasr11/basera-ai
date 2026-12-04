@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/app_shimmer.dart';
 import '../../../planYourProject/presentation/cubit/plan_your_project_cubit.dart';
 import '../../../saved_projects/domain/entities/saved_project_entity.dart';
 import '../../../saved_projects/presentation/cubit/saved_projects_cubit.dart';
@@ -20,6 +21,17 @@ class DashboardLastActivityWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<SavedProjectsCubit, SavedProjectsState>(
       builder: (context, state) {
+        if (state is SavedProjectsLoadingState) {
+          return const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppShimmer(width: 100, height: 18, borderRadius: 6),
+              SizedBox(height: 12),
+              CardSkeletonLoader(count: 1),
+            ],
+          );
+        }
+
         final projects = (state is SavedProjectsLoadedState) ? state.projects : <SavedProjectEntity>[];
 
         if (projects.isEmpty) {

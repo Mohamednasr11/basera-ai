@@ -132,7 +132,7 @@ class _AnalysisResultsPageState extends State<AnalysisResultsPage> {
 
                       // Bottom Action Buttons
                       AppButton(
-                        text: 'العودة للرئيسية 🏠',
+                        text: 'العودة للرئيسية ',
                         onPressed: () {
                           Navigator.of(context).pushNamedAndRemoveUntil(
                             AppRouter.dashboard,
@@ -151,7 +151,7 @@ class _AnalysisResultsPageState extends State<AnalysisResultsPage> {
                         },
                         icon: const Icon(Icons.edit_note_rounded, size: 20, color: AppColors.primary),
                         label: const Text(
-                          'تعديل البيانات واختبار سيناريو جديد 💡',
+                          'تعديل البيانات واختبار سيناريو جديد ',
                           style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
                         ),
                         style: OutlinedButton.styleFrom(
