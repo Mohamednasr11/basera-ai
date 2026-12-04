@@ -31,6 +31,7 @@ dependencies:
   bloc_concurrency: ^0.2.5
   mocktail: ^1.0.5
   cupertino_native: ^0.1.1
+  lottie: ^3.8.2
 
 dev_dependencies:
   flutter_test:
