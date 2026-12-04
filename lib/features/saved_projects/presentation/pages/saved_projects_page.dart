@@ -101,21 +101,38 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
 
                       Expanded(
                         child: projects.isEmpty
-                            ? ListView(
-                                children: [
-                                  SavedProjectItemCardWidget(
-                                    id: 'demo-1',
-                                    name: 'معداتك',
-                                    field: 'متجر لياقة بدنية',
-                                    status: 'draft',
-                                    updatedText: 'تم التحديث اليوم',
-                                    onDelete: () {},
-                                    onTapAction: () {
-                                      context.read<PlanYourProjectCubit>().currentProjectId = 'demo-1';
-                                      Navigator.of(context).pushNamed(AppRouter.campaignStep);
-                                    },
+                            ? Center(
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const Icon(Icons.folder_off_outlined, size: 54, color: AppColors.textMuted),
+                                      const SizedBox(height: 12),
+                                      Text(
+                                        'لا توجد خطط محفوظة حالياً',
+                                        style: AppTextStyles.heading2.copyWith(fontSize: 16),
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        'أنشئ خطة جديدة وسيب لنا الباقي',
+                                        style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary, fontSize: 12),
+                                      ),
+                                      const SizedBox(height: 16),
+                                      ElevatedButton.icon(
+                                        onPressed: () {
+                                          Navigator.of(context).pushNamed(AppRouter.projectSetup);
+                                        },
+                                        icon: const Icon(Icons.add_rounded, size: 18),
+                                        label: const Text('إنشاء خطة جديدة'),
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: AppColors.primary,
+                                          foregroundColor: Colors.white,
+                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
+                                ),
                               )
                             : ListView.builder(
                                 itemCount: projects.length,
