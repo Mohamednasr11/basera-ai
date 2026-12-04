@@ -1,14 +1,16 @@
 import os
 import json
 from fastapi import Header, HTTPException, status
+
+PROJECT_ID = os.getenv("FIREBASE_PROJECT_ID", "bassera-ai")
+os.environ["GOOGLE_CLOUD_PROJECT"] = PROJECT_ID
+
 import firebase_admin
 from firebase_admin import auth, credentials
 
 from app.core.config import settings
 
-PROJECT_ID = os.getenv("FIREBASE_PROJECT_ID", "bassera-ai")
-
-# Initialize Firebase Admin SDK with project ID options
+# Initialize Firebase Admin SDK with explicit project ID
 if not firebase_admin._apps:
     service_account_json = os.getenv("FIREBASE_SERVICE_ACCOUNT_JSON")
     service_account_file = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
