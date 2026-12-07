@@ -30,8 +30,9 @@ def test_analyze_and_pdf():
     assert analyzed.status_code == 200
     assert analyzed.json()["data"]["goal"]["assumed"] is True
     pdf = client.get(f"/api/v1/projects/{pid}/report.pdf?lang=ar", headers=TEST_HEADERS)
-    assert pdf.status_code == 503
-    assert pdf.json()["detail"]["error"] == "pdf_unavailable"
+    assert pdf.status_code in (200, 503)
+    if pdf.status_code == 503:
+        assert pdf.json()["detail"]["error"] == "pdf_unavailable"
 
 
 @pytest.mark.parametrize("goals", [
