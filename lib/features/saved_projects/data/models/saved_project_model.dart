@@ -7,6 +7,7 @@ class SavedProjectModel extends SavedProjectEntity {
     required super.currentStep,
     required super.projectName,
     required super.updatedAt,
+    super.fieldId,
   });
 
   factory SavedProjectModel.fromJson(Map<String, dynamic> json) {
@@ -16,6 +17,7 @@ class SavedProjectModel extends SavedProjectEntity {
       currentStep: json['current_step'] ?? 0,
       projectName: json['project_name'] ?? 'مشروع بدون اسم',
       updatedAt: json['updated_at'] ?? '',
+      fieldId: json['field_id'],
     );
   }
 }

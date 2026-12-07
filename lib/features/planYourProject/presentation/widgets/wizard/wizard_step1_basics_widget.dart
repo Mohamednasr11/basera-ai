@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_text_styles.dart';
+import '../../../../../core/utils/field_catalog_helper.dart';
 import '../../../../../core/widgets/app_text_field.dart';
+import '../../../../saved_projects/presentation/cubit/saved_projects_cubit.dart';
 import '../../cubit/wizard_cubit.dart';
 import '../../cubit/wizard_state.dart';
 import '../assistant_modal_widget.dart';
@@ -24,6 +26,14 @@ class WizardStep1BasicsWidget extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<WizardCubit>();
 
+        String fieldTitle = 'فكرة مشروع جديدة';
+        try {
+          final savedProjectsState = context.watch<SavedProjectsCubit>().state;
+          if (savedProjectsState is SavedProjectsLoadedState && savedProjectsState.projects.isNotEmpty) {
+            fieldTitle = FieldCatalogHelper.getFieldTitle(savedProjectsState.projects.first.fieldId);
+          }
+        } catch (_) {}
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -41,16 +51,16 @@ class WizardStep1BasicsWidget extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.border)),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.storefront_outlined, size: 20, color: AppColors.textSecondary),
-                  SizedBox(width: 10),
+                  const Icon(Icons.storefront_outlined, size: 20, color: AppColors.textSecondary),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'متجر لياقة بدنية',
+                      fieldTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                     ),
                   ),
                 ],

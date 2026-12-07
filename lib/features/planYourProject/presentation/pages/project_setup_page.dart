@@ -78,7 +78,7 @@ class _ProjectSetupViewState extends State<_ProjectSetupView> {
               backgroundColor: Colors.transparent,
               elevation: 0,
               leading: IconButton(
-                icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18, color: AppColors.textPrimary),
+                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: AppColors.textPrimary),
                 onPressed: () => _previousStep(context, currentStepIndex),
               ),
               title: Text(

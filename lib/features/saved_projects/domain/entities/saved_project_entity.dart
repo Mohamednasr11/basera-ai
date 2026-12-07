@@ -6,6 +6,7 @@ class SavedProjectEntity extends Equatable {
   final int currentStep;
   final String projectName;
   final String updatedAt;
+  final String? fieldId;
 
   const SavedProjectEntity({
     required this.id,
@@ -13,8 +14,9 @@ class SavedProjectEntity extends Equatable {
     required this.currentStep,
     required this.projectName,
     required this.updatedAt,
+    this.fieldId,
   });
 
   @override
-  List<Object?> get props => [id, status, currentStep, projectName, updatedAt];
+  List<Object?> get props => [id, status, currentStep, projectName, updatedAt, fieldId];
 }

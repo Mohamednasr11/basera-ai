@@ -67,7 +67,7 @@ def patch_project(project_id: str, body: ProjectPatch, db: Session = Depends(get
 @router.get("")
 def list_projects(db: Session = Depends(get_db), auth_uid: str = Depends(verify_firebase_token)):
     projects = db.query(Project).filter(Project.owner_id == auth_uid).order_by(Project.updated_at.desc()).all()
-    return {"success": True, "data": [{"id": p.id, "status": p.status, "current_step": p.current_step, "project_name": p.profile.get("project_name") or p.profile.get("name") or "مشروع بدون اسم", "updated_at": p.updated_at.isoformat(), "completion": completion(p.profile)} for p in projects]}
+    return {"success": True, "data": [{"id": p.id, "status": p.status, "current_step": p.current_step, "field_id": p.profile.get("field_id"), "project_name": p.profile.get("project_name") or p.profile.get("name") or "مشروع بدون اسم", "updated_at": p.updated_at.isoformat(), "completion": completion(p.profile)} for p in projects]}
 
 
 @router.get("/{project_id}")

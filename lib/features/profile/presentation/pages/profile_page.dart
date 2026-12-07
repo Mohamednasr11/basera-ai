@@ -4,8 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/utils/field_catalog_helper.dart';
 import '../../../authentication/presentation/cubit/auth_cubit.dart';
 import '../../../authentication/presentation/cubit/auth_state.dart';
+import '../../../saved_projects/presentation/cubit/saved_projects_cubit.dart';
 import '../cubit/profile_cubit.dart';
 import '../cubit/profile_state.dart';
 import '../widgets/profile_account_card_widget.dart';
@@ -87,11 +89,21 @@ class _ProfileView extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
 
-                  ProfileSettingsTileWidget(
-                    icon: Icons.storefront_outlined,
-                    title: 'مجال المشروع',
-                    subtitle: 'متجر لياقة بدنية',
-                    onTap: () {},
+                  BlocSelector<SavedProjectsCubit, SavedProjectsState, String>(
+                    selector: (state) {
+                      if (state is SavedProjectsLoadedState && state.projects.isNotEmpty) {
+                        return FieldCatalogHelper.getFieldTitle(state.projects.first.fieldId);
+                      }
+                      return 'لم يحدد بعد';
+                    },
+                    builder: (context, fieldTitle) {
+                      return ProfileSettingsTileWidget(
+                        icon: Icons.storefront_outlined,
+                        title: 'مجال المشروع',
+                        subtitle: fieldTitle,
+                        onTap: () {},
+                      );
+                    },
                   ),
                   const SizedBox(height: 10),
 

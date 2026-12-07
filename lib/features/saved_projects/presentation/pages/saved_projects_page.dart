@@ -5,6 +5,7 @@ import '../../../../core/responsive/responsive_body.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/utils/field_catalog_helper.dart';
 import '../../../../core/utils/toast/toast.dart';
 import '../../../../core/widgets/app_shimmer.dart';
 import '../../../planYourProject/presentation/cubit/plan_your_project_cubit.dart';
@@ -175,7 +176,7 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
                                     key: ValueKey(p.id),
                                     id: p.id,
                                     name: p.projectName,
-                                    field: 'متجر لياقة بدنية',
+                                    field: FieldCatalogHelper.getFieldTitle(p.fieldId),
                                     status: p.status,
                                     updatedText: 'تم التحديث اليوم',
                                     onDelete: () {

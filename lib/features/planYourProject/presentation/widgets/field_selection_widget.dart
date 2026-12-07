@@ -19,12 +19,12 @@ class FieldSelectionWidget extends StatelessWidget {
   final ValueChanged<String> onFieldSelected;
 
   static const List<FieldItem> fields = [
-    FieldItem(id: 'supplements_nutrition', title: 'المكملات والتغذية', icon: Icons.auto_awesome_outlined),
+    FieldItem(id: 'supplements', title: 'المكملات والتغذية', icon: Icons.auto_awesome_outlined),
     FieldItem(id: 'sportswear', title: 'الملابس الرياضية', icon: Icons.work_outline_rounded),
     FieldItem(id: 'gym_equipment', title: 'معدات الجيم', icon: Icons.shield_outlined),
     FieldItem(id: 'fitness_accessories', title: 'إكسسوارات اللياقة', icon: Icons.ads_click_rounded),
     FieldItem(id: 'fitness_store', title: 'متجر لياقة بدنية', icon: Icons.storefront_outlined),
-    FieldItem(id: 'new_project_idea', title: 'فكرة مشروع جديدة', icon: Icons.lightbulb_outline_rounded),
+    FieldItem(id: 'new_idea', title: 'فكرة مشروع جديدة', icon: Icons.lightbulb_outline_rounded),
   ];
 
   const FieldSelectionWidget({
