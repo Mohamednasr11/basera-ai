@@ -181,4 +181,4 @@ $env:TESTING="true"; python -m pytest -v
 ## 📄 License
 
 هذا المشروع متاح للاستخدام الأكاديمي والمهني برخصة مفتوحة المصدر.  
-Developed with ❤️ by the **Bassera AI Team**.
+Developed with ❤️ by the **Bassera AI Team** 99% ME.
