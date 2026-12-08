@@ -73,19 +73,19 @@ class _ProjectSetupViewState extends State<_ProjectSetupView> {
           final currentStepIndex = setupState.currentStepIndex;
 
           return Scaffold(
-            backgroundColor: AppColors.background,
+            backgroundColor: context.backgroundColor,
             appBar: AppBar(
               backgroundColor: Colors.transparent,
               elevation: 0,
               leading: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: AppColors.textPrimary),
+                icon: Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: context.textPrimaryColor),
                 onPressed: () => _previousStep(context, currentStepIndex),
               ),
               title: Text(
                 'إعداد المشروع (${currentStepIndex + 1}/3)',
                 style: AppTextStyles.bodyMedium.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+                  color: context.textPrimaryColor,
                 ),
               ),
               centerTitle: true,
@@ -101,7 +101,7 @@ class _ProjectSetupViewState extends State<_ProjectSetupView> {
                         borderRadius: BorderRadius.circular(4),
                         child: LinearProgressIndicator(
                           value: (currentStepIndex + 1) / 3,
-                          backgroundColor: AppColors.border,
+                          backgroundColor: context.appBorderColor,
                           valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
                           minHeight: 4,
                         ),

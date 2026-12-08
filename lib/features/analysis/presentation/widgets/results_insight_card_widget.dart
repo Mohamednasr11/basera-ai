@@ -24,9 +24,9 @@ class ResultsInsightCardWidget extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appBorderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,9 +46,9 @@ class ResultsInsightCardWidget extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Text(title, style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 15)),
+          Text(title, style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 15, color: context.textPrimaryColor)),
           const SizedBox(height: 4),
-          Text(description, style: AppTextStyles.bodyMedium.copyWith(fontSize: 12, color: AppColors.textSecondary, height: 1.4)),
+          Text(description, style: AppTextStyles.bodyMedium.copyWith(fontSize: 12, color: context.textSecondaryColor, height: 1.4)),
         ],
       ),
     );

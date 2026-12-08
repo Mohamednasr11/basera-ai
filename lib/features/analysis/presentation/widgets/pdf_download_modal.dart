@@ -26,9 +26,9 @@ class PdfDownloadModal extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        decoration: BoxDecoration(
+          color: context.cardColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -39,7 +39,7 @@ class PdfDownloadModal extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.border,
+                  color: context.appBorderColor,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -49,8 +49,8 @@ class PdfDownloadModal extends StatelessWidget {
             // Top Icon Badge
             Container(
               padding: const EdgeInsets.all(14),
-              decoration: const BoxDecoration(
-                color: Color(0xFFEFF6FF),
+              decoration: BoxDecoration(
+                color: context.isDarkMode ? const Color(0xFF1E3A8A) : const Color(0xFFEFF6FF),
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.download_rounded, color: AppColors.primary, size: 30),
@@ -59,13 +59,13 @@ class PdfDownloadModal extends StatelessWidget {
 
             Text(
               'خطتك جاهزة!',
-              style: AppTextStyles.heading1.copyWith(fontSize: 22, fontWeight: FontWeight.bold),
+              style: AppTextStyles.heading1.copyWith(fontSize: 22, fontWeight: FontWeight.bold, color: context.textPrimaryColor),
             ),
             const SizedBox(height: 6),
             Text(
               'علشان تحفظ خطة العمل بصيغة PDF وتحتفظ بنسخة منها، اعمل حساب مجاني.',
               textAlign: TextAlign.center,
-              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary, fontSize: 13),
+              style: AppTextStyles.bodyMedium.copyWith(color: context.textSecondaryColor, fontSize: 13),
             ),
             const SizedBox(height: 16),
 
@@ -73,18 +73,18 @@ class PdfDownloadModal extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: const Color(0xFFF0FDF4),
+                color: context.isDarkMode ? const Color(0xFF064E3B) : const Color(0xFFF0FDF4),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFBBF7D0)),
+                border: Border.all(color: context.isDarkMode ? const Color(0xFF059669) : const Color(0xFFBBF7D0)),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.check_circle_rounded, size: 16, color: Color(0xFF166534)),
-                  SizedBox(width: 8),
+                  Icon(Icons.check_circle_rounded, size: 16, color: context.isDarkMode ? const Color(0xFF34D399) : const Color(0xFF166534)),
+                  const SizedBox(width: 8),
                   Text(
                     'خطتك محفوظة على الجهاز ومش هتفقد أي بيانات',
-                    style: TextStyle(color: Color(0xFF15803D), fontSize: 11, fontWeight: FontWeight.bold),
+                    style: TextStyle(color: context.isDarkMode ? Colors.white : const Color(0xFF15803D), fontSize: 11, fontWeight: FontWeight.bold),
                   ),
                 ],
               ),

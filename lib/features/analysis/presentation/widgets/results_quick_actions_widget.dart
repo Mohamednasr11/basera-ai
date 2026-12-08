@@ -15,9 +15,9 @@ class ResultsQuickActionsWidget extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appBorderColor),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,

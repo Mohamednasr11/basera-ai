@@ -43,7 +43,7 @@ class AppTextField extends StatelessWidget {
             style: TextStyle(
               fontFamily: GoogleFonts.tajawal().fontFamily,
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: context.textPrimaryColor,
               fontSize: 14,
             ),
           ),
@@ -61,7 +61,7 @@ class AppTextField extends StatelessWidget {
           style: TextStyle(
             fontFamily: GoogleFonts.tajawal().fontFamily,
             fontSize: 15,
-            color: AppColors.textPrimary,
+            color: context.textPrimaryColor,
           ),
           decoration: InputDecoration(
             hintText: hint,
@@ -74,18 +74,18 @@ class AppTextField extends StatelessWidget {
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             filled: true,
-            fillColor: AppColors.cardBackground,
+            fillColor: context.cardColor,
             contentPadding: const EdgeInsets.symmetric(
               vertical: 14,
               horizontal: 16,
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
-              borderSide: const BorderSide(color: AppColors.inputBorder, width: 1),
+              borderSide: BorderSide(color: context.appBorderColor, width: 1),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
-              borderSide: const BorderSide(color: AppColors.inputBorder, width: 1),
+              borderSide: BorderSide(color: context.appBorderColor, width: 1),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),

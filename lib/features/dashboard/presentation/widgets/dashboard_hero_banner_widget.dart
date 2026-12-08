@@ -16,7 +16,7 @@ class DashboardHeroBannerWidget extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.darkCardBackground,
+        color:context.isDarkMode ?  AppColors.primaryDark.withValues(alpha: 0.2) : AppColors.darkCard,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(

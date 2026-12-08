@@ -17,12 +17,12 @@ class DashboardToolsGridWidget extends StatelessWidget {
       children: [
         Text(
           'أدوات بصيرة',
-          style: AppTextStyles.heading2.copyWith(fontSize: 18),
+          style: AppTextStyles.heading2.copyWith(fontSize: 18, color: context.textPrimaryColor),
         ),
         const SizedBox(height: 4),
         Text(
           'كل اللي تحتاجه في مكان واحد',
-          style: AppTextStyles.bodyMedium.copyWith(fontSize: 12, color: AppColors.textSecondary),
+          style: AppTextStyles.bodyMedium.copyWith(fontSize: 12, color: context.textSecondaryColor),
         ),
         const SizedBox(height: 16),
 
@@ -30,10 +30,11 @@ class DashboardToolsGridWidget extends StatelessWidget {
           children: [
             Expanded(
               child: _buildToolCard(
+                context: context,
                 title: 'خطة العمل',
                 subtitle: 'ابن خطتك خطوة بخطوة',
                 icon: Icons.description_outlined,
-                iconBg: AppColors.primaryLight,
+                iconBg: context.isDarkMode ? const Color(0xFF1E3A8A) : AppColors.primaryLight,
                 iconColor: AppColors.primary,
                 onTap: onStartNewWizard,
               ),
@@ -41,10 +42,11 @@ class DashboardToolsGridWidget extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(
               child: _buildToolCard(
+                context: context,
                 title: 'تحليل السوق',
                 subtitle: 'افهم الفرص والمنافسين',
                 icon: Icons.bar_chart_rounded,
-                iconBg: const Color(0xFFE0F2FE),
+                iconBg: context.isDarkMode ? const Color(0xFF064E3B) : const Color(0xFFE0F2FE),
                 iconColor: AppColors.accentTeal,
                 onTap: onStartNewWizard,
               ),
@@ -56,6 +58,7 @@ class DashboardToolsGridWidget extends StatelessWidget {
   }
 
   Widget _buildToolCard({
+    required BuildContext context,
     required String title,
     required String subtitle,
     required IconData icon,
@@ -68,9 +71,9 @@ class DashboardToolsGridWidget extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.cardColor,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.appBorderColor),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,13 +93,14 @@ class DashboardToolsGridWidget extends StatelessWidget {
               style: AppTextStyles.bodyLarge.copyWith(
                 fontWeight: FontWeight.bold,
                 fontSize: 15,
+                color: context.textPrimaryColor,
               ),
             ),
             const SizedBox(height: 4),
             Text(
               subtitle,
               style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: context.textSecondaryColor,
                 fontSize: 11,
               ),
             ),

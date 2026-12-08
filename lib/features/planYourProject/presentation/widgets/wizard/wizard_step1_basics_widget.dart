@@ -37,30 +37,30 @@ class WizardStep1BasicsWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('أساسيات المشروع', style: AppTextStyles.heading1.copyWith(fontSize: 24, fontWeight: FontWeight.bold)),
+            Text('أساسيات المشروع', style: AppTextStyles.heading1.copyWith(fontSize: 24, fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
             const SizedBox(height: 4),
-            Text('عرفنا على فكرتك والجمهور اللي بتستهدفه.', style: AppTextStyles.bodyMedium),
+            Text('عرفنا على فكرتك والجمهور اللي بتستهدفه.', style: AppTextStyles.bodyMedium.copyWith(color: context.textSecondaryColor)),
             const SizedBox(height: 20),
 
             AppTextField(label: 'اسم المشروع أو الاسم المبدئي', hint: 'مثال: FitFuel', controller: projectNameController),
             const SizedBox(height: 16),
 
-            Text('مجال المشروع', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold)),
+            Text('مجال المشروع', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
             const SizedBox(height: 6),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.border)),
+              decoration: BoxDecoration(color: context.cardColor, borderRadius: BorderRadius.circular(14), border: Border.all(color: context.appBorderColor)),
               child: Row(
                 children: [
-                  const Icon(Icons.storefront_outlined, size: 20, color: AppColors.textSecondary),
+                  Icon(Icons.storefront_outlined, size: 20, color: context.textSecondaryColor),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       fieldTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: context.textPrimaryColor),
                     ),
                   ),
                 ],
@@ -68,12 +68,19 @@ class WizardStep1BasicsWidget extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            Text('مرحلة المشروع', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold)),
+            Text('مرحلة المشروع', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
             const SizedBox(height: 6),
             DropdownButtonFormField<String>(
               initialValue: state.selectedStage,
+              dropdownColor: context.cardColor,
+              style: TextStyle(color: context.textPrimaryColor, fontSize: 14, fontWeight: FontWeight.w600),
               isExpanded: true,
-              decoration: InputDecoration(fillColor: Colors.white, filled: true, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.border))),
+              decoration: InputDecoration(
+                fillColor: context.cardColor,
+                filled: true,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: context.appBorderColor)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: context.appBorderColor)),
+              ),
               items: const [
                 DropdownMenuItem(value: 'idea', child: Text('فكرة قيد الدراسة', overflow: TextOverflow.ellipsis)),
                 DropdownMenuItem(value: 'in_development', child: Text('منتج قيد التطوير', overflow: TextOverflow.ellipsis)),
@@ -92,7 +99,7 @@ class WizardStep1BasicsWidget extends StatelessWidget {
                     'مين العملاء اللي هيشتري المنتج؟',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold),
+                    style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: context.textPrimaryColor),
                   ),
                 ),
                 TextButton(
@@ -111,11 +118,11 @@ class WizardStep1BasicsWidget extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                _chipItem('المبتدئين', 'beginners', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
-                _chipItem('المهتمين باللياقة', 'fitness_enthusiasts', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
-                _chipItem('الرياضيين المحترفين', 'pro_athletes', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
-                _chipItem('المدربين', 'trainers', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
-                _chipItem('أصحاب الأعمال', 'business_owners', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
+                _chipItem(context, 'المبتدئين', 'beginners', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
+                _chipItem(context, 'المهتمين باللياقة', 'fitness_enthusiasts', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
+                _chipItem(context, 'الرياضيين المحترفين', 'pro_athletes', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
+                _chipItem(context, 'المدربين', 'trainers', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
+                _chipItem(context, 'أصحاب الأعمال', 'business_owners', state.selectedAudienceSegments, cubit.toggleAudienceSegment),
               ],
             ),
             const SizedBox(height: 16),
@@ -126,13 +133,14 @@ class WizardStep1BasicsWidget extends StatelessWidget {
     );
   }
 
-  Widget _chipItem(String title, String key, List<String> list, ValueChanged<String> onToggle) {
+  Widget _chipItem(BuildContext context, String title, String key, List<String> list, ValueChanged<String> onToggle) {
     final isSelected = list.contains(key);
     return ChoiceChip(
-      label: Text(title, style: TextStyle(color: isSelected ? Colors.white : AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600)),
+      label: Text(title, style: TextStyle(color: isSelected ? Colors.white : context.textPrimaryColor, fontSize: 12, fontWeight: FontWeight.w600)),
       selected: isSelected,
       selectedColor: AppColors.primary,
-      backgroundColor: Colors.white,
+      backgroundColor: context.cardColor,
+      side: BorderSide(color: isSelected ? AppColors.primary : context.appBorderColor),
       onSelected: (_) => onToggle(key),
     );
   }

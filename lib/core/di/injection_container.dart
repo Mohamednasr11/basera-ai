@@ -44,6 +44,7 @@ import '../../features/saved_projects/presentation/cubit/saved_projects_cubit.da
 import '../network/api_client.dart';
 import '../network/dio_client.dart';
 import '../network/network_info.dart';
+import '../theme/theme_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -99,4 +100,5 @@ Future<void> initServiceLocator() async {
   sl.registerFactory(() => AnalysisCubit(analyzeProjectUseCase: sl(), getReportUseCase: sl()));
   sl.registerFactory(() => AnalysisBloc(predictionRepository: sl()));
   sl.registerFactory(() => SavedProjectsCubit(getSavedProjectsUseCase: sl(), deleteProjectUseCase: sl()));
+  sl.registerLazySingleton(() => ThemeCubit());
 }

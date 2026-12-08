@@ -28,9 +28,9 @@ class WizardStep4FinanceWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('التسعير والتكاليف', style: AppTextStyles.heading1.copyWith(fontSize: 24, fontWeight: FontWeight.bold)),
+            Text('التسعير والتكاليف', style: AppTextStyles.heading1.copyWith(fontSize: 24, fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
             const SizedBox(height: 4),
-            Text('أرقام تقريبية كفاية، وتقدر تسيب أي رقم مش معروف.', style: AppTextStyles.bodyMedium),
+            Text('أرقام تقريبية كفاية، وتقدر تسيب أي رقم مش معروف.', style: AppTextStyles.bodyMedium.copyWith(color: context.textSecondaryColor)),
             const SizedBox(height: 20),
 
             Row(
@@ -57,18 +57,20 @@ class WizardStep4FinanceWidget extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: state.numbersUnknown ? AppColors.primaryLight : Colors.white,
+                  color: state.numbersUnknown
+                      ? (context.isDarkMode ? const Color(0xFF1E3A8A) : AppColors.primaryLight)
+                      : context.cardColor,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: state.numbersUnknown ? AppColors.primary : AppColors.border),
+                  border: Border.all(color: state.numbersUnknown ? AppColors.primary : context.appBorderColor),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(state.numbersUnknown ? Icons.check_circle : Icons.help_outline, color: state.numbersUnknown ? AppColors.primary : AppColors.textSecondary, size: 18),
+                    Icon(state.numbersUnknown ? Icons.check_circle : Icons.help_outline, color: state.numbersUnknown ? AppColors.primary : context.textSecondaryColor, size: 18),
                     const SizedBox(width: 8),
                     Text(
                       'لا أعرف الأرقام دي بعد - هكمل بتقدير محدود',
-                      style: TextStyle(color: state.numbersUnknown ? AppColors.primary : AppColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 13),
+                      style: TextStyle(color: state.numbersUnknown ? AppColors.primary : context.textPrimaryColor, fontWeight: FontWeight.bold, fontSize: 13),
                     ),
                   ],
                 ),

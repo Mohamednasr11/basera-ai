@@ -19,9 +19,19 @@ class FieldItemEntity extends Equatable {
 
 class FieldCatalogEntity extends Equatable {
   final List<FieldItemEntity> fields;
+  final String modelName;
+  final String modelVersion;
+  final List<String> limitations;
+  final Map<String, dynamic> disclaimer;
 
-  const FieldCatalogEntity({required this.fields});
+  const FieldCatalogEntity({
+    required this.fields,
+    this.modelName = 'logistic_regression',
+    this.modelVersion = '2.0.0',
+    this.limitations = const [],
+    this.disclaimer = const {},
+  });
 
   @override
-  List<Object?> get props => [fields];
+  List<Object?> get props => [fields, modelName, modelVersion, limitations, disclaimer];
 }

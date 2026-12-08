@@ -20,7 +20,7 @@ class DataModeSelectionWidget extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: AppColors.primaryLight,
+            color: context.isDarkMode ? const Color(0xFF1E3A8A) : AppColors.primaryLight,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Text(
@@ -40,6 +40,7 @@ class DataModeSelectionWidget extends StatelessWidget {
           style: AppTextStyles.heading1.copyWith(
             fontSize: 22,
             fontWeight: FontWeight.bold,
+            color: context.textPrimaryColor,
           ),
         ),
         const SizedBox(height: 6),
@@ -47,7 +48,7 @@ class DataModeSelectionWidget extends StatelessWidget {
           'مش لازم تكون كل المعلومات دقيقة 100%. اختار الطريقة الأنسب ليك، ونقدر نقول "مش عارف" في أي وقت.',
           textAlign: TextAlign.center,
           style: AppTextStyles.bodyMedium.copyWith(
-            color: AppColors.textSecondary,
+            color: context.textSecondaryColor,
             fontSize: 12,
           ),
         ),
@@ -55,6 +56,7 @@ class DataModeSelectionWidget extends StatelessWidget {
 
         // Option 1: Ready Data
         _buildOptionCard(
+          context: context,
           modeKey: 'ready_data',
           title: 'عندي بيانات جاهزة',
           subtitle: 'عندي أسعار منافسين، أو نتائج بحث أقدر أدخلها مباشرة.',
@@ -68,6 +70,7 @@ class DataModeSelectionWidget extends StatelessWidget {
           clipBehavior: Clip.none,
           children: [
             _buildOptionCard(
+              context: context,
               modeKey: 'collecting',
               title: 'لسه بجمع المعلومات',
               subtitle: 'بصيرة هيشرح كل سؤال، يقترح مصادر ويساعدني أحسب الأرقام.',
@@ -107,6 +110,7 @@ class DataModeSelectionWidget extends StatelessWidget {
   }
 
   Widget _buildOptionCard({
+    required BuildContext context,
     required String modeKey,
     required String title,
     required String subtitle,
@@ -119,10 +123,12 @@ class DataModeSelectionWidget extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFEFF6FF) : Colors.white,
+          color: isSelected
+              ? (context.isDarkMode ? const Color(0xFF1E3A8A) : const Color(0xFFEFF6FF))
+              : context.cardColor,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? AppColors.primary : context.appBorderColor,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -132,10 +138,10 @@ class DataModeSelectionWidget extends StatelessWidget {
               width: 22,
               height: 22,
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary : Colors.white,
+                color: isSelected ? AppColors.primary : context.cardColor,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? AppColors.primary : AppColors.border,
+                  color: isSelected ? AppColors.primary : context.appBorderColor,
                 ),
               ),
               child: isSelected ? const Icon(Icons.check, size: 14, color: Colors.white) : null,
@@ -150,14 +156,14 @@ class DataModeSelectionWidget extends StatelessWidget {
                     style: AppTextStyles.bodyMedium.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
-                      color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                      color: isSelected ? AppColors.primary : context.textPrimaryColor,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
                     style: AppTextStyles.bodyMedium.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.textSecondaryColor,
                       fontSize: 11,
                     ),
                   ),
@@ -168,10 +174,12 @@ class DataModeSelectionWidget extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: isSelected ? Colors.white : AppColors.background,
+                color: isSelected
+                    ? (context.isDarkMode ? const Color(0xFF1D4ED8) : Colors.white)
+                    : (context.isDarkMode ? const Color(0xFF334155) : AppColors.background),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: isSelected ? AppColors.primary : AppColors.textSecondary, size: 20),
+              child: Icon(icon, color: isSelected ? (context.isDarkMode ? Colors.white : AppColors.primary) : context.textSecondaryColor, size: 20),
             ),
           ],
         ),
@@ -194,7 +202,7 @@ class _FeatureChip extends StatelessWidget {
         const SizedBox(width: 4),
         Text(
           label,
-          style: const TextStyle(fontSize: 10, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
+          style: TextStyle(fontSize: 10, color: context.textSecondaryColor, fontWeight: FontWeight.w500),
         ),
       ],
     );

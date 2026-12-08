@@ -19,21 +19,24 @@ class ProfileSettingsTileWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: context.cardColor,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: context.appBorderColor),
       ),
       child: ListTile(
         onTap: onTap,
         leading: Container(
           padding: const EdgeInsets.all(8),
-          decoration: const BoxDecoration(color: Color(0xFFEFF6FF), shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: context.isDarkMode ? const Color(0xFF1E3A8A) : const Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
           child: Icon(icon, color: AppColors.primary, size: 20),
         ),
-        title: Text(title, style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 14)),
-        subtitle: Text(subtitle, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+        title: Text(title, style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 14, color: context.textPrimaryColor)),
+        subtitle: Text(subtitle, style: TextStyle(fontSize: 11, color: context.textSecondaryColor)),
         trailing: const Icon(Icons.arrow_back_ios_new_rounded, size: 14, color: AppColors.textMuted),
       ),
     );

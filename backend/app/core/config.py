@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 
 class Settings:
     APP_NAME = os.getenv("APP_NAME", "Bassera — AI-Powered Product Launch Decision Assistant")
-    APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
+    APP_VERSION = os.getenv("APP_VERSION", "2.0.0")
     ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
     MODEL_PATH = Path(os.getenv("MODEL_PATH", str(BASE_DIR / "model" / "model.joblib")))
     EGP_PER_USD = float(os.getenv("EGP_PER_USD", "49.0"))
