@@ -107,7 +107,7 @@ def meta():
             },
             "input_limits": {"product_description": 2000, "target_audience": 1000, "problem_solved": 1000, "unique_value": 500, "duration_days": [1, 100], "launch_month": [1, 12], "competitor_prices_max": 100},
             "currencies": ["EGP", "USD"],
-            "model": {"name": "saved_ml_pipeline", "version": settings.APP_VERSION, "metrics": metrics},
+            "model": {"name": "logistic_regression", "version": settings.APP_VERSION, "metrics": metrics},
             "limitations": ["The score is uncalibrated.", "The saved model is not a guarantee of campaign success.", "The UI product fields do not alter the ML model directly."],
             "disclaimer": {"ar": "درجة النموذج غير معايرة وليست نسبة نجاح مؤكدة.", "en": "The model score is uncalibrated and is not a guaranteed success percentage."},
         },

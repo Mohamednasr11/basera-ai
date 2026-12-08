@@ -33,7 +33,7 @@ class _ProfileView extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.backgroundColor,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -62,6 +62,7 @@ class _ProfileView extends StatelessWidget {
                 style: AppTextStyles.heading1.copyWith(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
+                  color: context.textPrimaryColor,
                 ),
               ),
             ],
@@ -156,7 +157,7 @@ class _ProfileView extends StatelessWidget {
 
                   Center(
                     child: Text(
-                      'بصيرة • الإصدار 1.0.0',
+                      'بصيرة • الإصدار 2.0.0',
                       style: AppTextStyles.bodyMedium.copyWith(fontSize: 11, color: AppColors.textMuted),
                     ),
                   ),

@@ -30,9 +30,9 @@ class WizardStep2ProductWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('تفاصيل المنتج', style: AppTextStyles.heading1.copyWith(fontSize: 24, fontWeight: FontWeight.bold)),
+            Text('تفاصيل المنتج', style: AppTextStyles.heading1.copyWith(fontSize: 24, fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
             const SizedBox(height: 4),
-            Text('إيه اللي بتقدمه وإيه اللي بخليه مختلف؟', style: AppTextStyles.bodyMedium),
+            Text('إيه اللي بتقدمه وإيه اللي بخليه مختلف؟', style: AppTextStyles.bodyMedium.copyWith(color: context.textSecondaryColor)),
             const SizedBox(height: 20),
 
             AppTextField(label: 'اسم المنتج أو الخدمة', hint: 'مثال: بروتين طبيعي', controller: productNameController),
@@ -42,19 +42,19 @@ class WizardStep2ProductWidget extends StatelessWidget {
             AppTextField(label: 'إيه أهم ميزة مختلفة؟', hint: 'مثال: خالٍ من المواد الحافظة وسريع الامتصاص', controller: differentiatorController),
             const SizedBox(height: 20),
 
-            Text('إيه أصعب حاجة بيواجهها العميل؟', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold)),
+            Text('إيه أصعب حاجة بيواجهها العميل؟', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                _chipItem('السعر مرتفع', 'high_price', state.selectedPainPoints, cubit.togglePainPoint),
-                _chipItem('المنتج بياخد مساحة كبيرة', 'takes_space', state.selectedPainPoints, cubit.togglePainPoint),
-                _chipItem('صعب الاستخدام', 'hard_to_use', state.selectedPainPoints, cubit.togglePainPoint),
-                _chipItem('الجودة ضعيفة', 'low_quality', state.selectedPainPoints, cubit.togglePainPoint),
-                _chipItem('مفيش ضمان كويس', 'no_warranty', state.selectedPainPoints, cubit.togglePainPoint),
-                _chipItem('مفيش منتج مناسب للمبتدئين', 'not_for_beginners', state.selectedPainPoints, cubit.togglePainPoint),
-                _chipItem('مشكلة أخرى', 'other', state.selectedPainPoints, cubit.togglePainPoint),
+                _chipItem(context, 'السعر مرتفع', 'high_price', state.selectedPainPoints, cubit.togglePainPoint),
+                _chipItem(context, 'المنتج بياخد مساحة كبيرة', 'takes_space', state.selectedPainPoints, cubit.togglePainPoint),
+                _chipItem(context, 'صعب الاستخدام', 'hard_to_use', state.selectedPainPoints, cubit.togglePainPoint),
+                _chipItem(context, 'الجودة ضعيفة', 'low_quality', state.selectedPainPoints, cubit.togglePainPoint),
+                _chipItem(context, 'مفيش ضمان كويس', 'no_warranty', state.selectedPainPoints, cubit.togglePainPoint),
+                _chipItem(context, 'مفيش منتج مناسب للمبتدئين', 'not_for_beginners', state.selectedPainPoints, cubit.togglePainPoint),
+                _chipItem(context, 'مشكلة أخرى', 'other', state.selectedPainPoints, cubit.togglePainPoint),
               ],
             ),
             const SizedBox(height: 16),
@@ -65,13 +65,14 @@ class WizardStep2ProductWidget extends StatelessWidget {
     );
   }
 
-  Widget _chipItem(String title, String key, List<String> list, ValueChanged<String> onToggle) {
+  Widget _chipItem(BuildContext context, String title, String key, List<String> list, ValueChanged<String> onToggle) {
     final isSelected = list.contains(key);
     return ChoiceChip(
-      label: Text(title, style: TextStyle(color: isSelected ? Colors.white : AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600)),
+      label: Text(title, style: TextStyle(color: isSelected ? Colors.white : context.textPrimaryColor, fontSize: 12, fontWeight: FontWeight.w600)),
       selected: isSelected,
       selectedColor: AppColors.primary,
-      backgroundColor: Colors.white,
+      backgroundColor: context.cardColor,
+      side: BorderSide(color: isSelected ? AppColors.primary : context.appBorderColor),
       onSelected: (_) => onToggle(key),
     );
   }

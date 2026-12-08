@@ -42,9 +42,9 @@ class AssistantModalWidget extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        decoration: BoxDecoration(
+          color: context.cardColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
         padding: const EdgeInsets.all(24),
         child: SafeArea(
@@ -58,7 +58,7 @@ class AssistantModalWidget extends StatelessWidget {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.border,
+                      color: context.appBorderColor,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -68,21 +68,22 @@ class AssistantModalWidget extends StatelessWidget {
                   children: [
                     Container(
                       padding: const EdgeInsets.all(10),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFFEF3C7),
+                      decoration: BoxDecoration(
+                        color: context.isDarkMode ? const Color(0xFF78350F) : const Color(0xFFFEF3C7),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.lightbulb_outline_rounded, color: Color(0xFFD97706), size: 24),
+                      child: Icon(Icons.lightbulb_outline_rounded, color: context.isDarkMode ? const Color(0xFFFBBF24) : const Color(0xFFD97706), size: 24),
                     ),
                     const SizedBox(width: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('مساعد البحث', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 11)),
-                        Text(title, style: AppTextStyles.heading2.copyWith(fontSize: 18, fontWeight: FontWeight.bold)),
-                      ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('مساعد البحث', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 11)),
+                          Text(title, style: AppTextStyles.heading2.copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
+                        ],
+                      ),
                     ),
-                    const Spacer(),
                     IconButton(
                       icon: const Icon(Icons.close_rounded, color: AppColors.textMuted),
                       onPressed: () => Navigator.of(context).pop(),
@@ -114,7 +115,7 @@ class AssistantModalWidget extends StatelessWidget {
                         Expanded(
                           child: Text(
                             steps[index],
-                            style: AppTextStyles.bodyMedium.copyWith(fontSize: 13, color: AppColors.textPrimary),
+                            style: AppTextStyles.bodyMedium.copyWith(fontSize: 13, color: context.textPrimaryColor),
                           ),
                         ),
                       ],
@@ -123,7 +124,7 @@ class AssistantModalWidget extends StatelessWidget {
                 }),
                 const SizedBox(height: 16),
                 if (resources.isNotEmpty) ...[
-                  Text('مصادر تقدر تستخدمها:', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, fontSize: 12)),
+                  Text('مصادر تقدر تستخدمها:', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, fontSize: 12, color: context.textPrimaryColor)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -131,11 +132,11 @@ class AssistantModalWidget extends StatelessWidget {
                     children: resources.map((r) => Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
-                        color: AppColors.background,
+                        color: context.backgroundColor,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: context.appBorderColor),
                       ),
-                      child: Text(r, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                      child: Text(r, style: TextStyle(fontSize: 11, color: context.textSecondaryColor)),
                     )).toList(),
                   ),
                   const SizedBox(height: 16),
@@ -143,16 +144,16 @@ class AssistantModalWidget extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF0FDF4),
+                    color: context.isDarkMode ? const Color(0xFF064E3B) : const Color(0xFFF0FDF4),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFBBF7D0)),
+                    border: Border.all(color: context.isDarkMode ? const Color(0xFF059669) : const Color(0xFFBBF7D0)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('مثال عملي:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: Color(0xFF15803D))),
+                      Text('مثال عملي:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: context.isDarkMode ? const Color(0xFF34D399) : const Color(0xFF15803D))),
                       const SizedBox(height: 4),
-                      Text(practicalExample, style: const TextStyle(fontSize: 12, color: Color(0xFF166534))),
+                      Text(practicalExample, style: TextStyle(fontSize: 12, color: context.isDarkMode ? Colors.white : const Color(0xFF166534))),
                     ],
                   ),
                 ),

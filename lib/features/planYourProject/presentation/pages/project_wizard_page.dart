@@ -53,12 +53,12 @@ class _ProjectWizardViewState extends State<_ProjectWizardView> {
           final activeStep = wizardState.activeStep;
 
           return Scaffold(
-            backgroundColor: AppColors.background,
+            backgroundColor: context.backgroundColor,
             appBar: AppBar(
               backgroundColor: Colors.transparent,
               elevation: 0,
               leading: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: AppColors.textPrimary),
+                icon: Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: context.textPrimaryColor),
                 onPressed: () {
                   if (activeStep > 1) {
                     context.read<WizardCubit>().previousStep();

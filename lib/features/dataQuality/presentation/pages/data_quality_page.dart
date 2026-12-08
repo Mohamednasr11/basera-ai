@@ -39,17 +39,17 @@ class _DataQualityPageState extends State<DataQualityPage> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.backgroundColor,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18, color: AppColors.textPrimary),
+            icon: Icon(Icons.arrow_forward_ios_rounded, size: 18, color: context.textPrimaryColor),
             onPressed: () => Navigator.of(context).pop(),
           ),
           title: Text(
             'فحص جودة البيانات',
-            style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+            style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: context.textPrimaryColor),
           ),
           centerTitle: true,
         ),
@@ -89,12 +89,12 @@ class _DataQualityPageState extends State<DataQualityPage> {
 
                       Text('خطتك جاهزة للتحليل', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary, fontWeight: FontWeight.bold)),
                       const SizedBox(height: 4),
-                      Text('نقدر نبدأ، ونحسنها بعدين', style: AppTextStyles.heading1.copyWith(fontSize: 22, fontWeight: FontWeight.bold)),
+                      Text('نقدر نبدأ، ونحسنها بعدين', style: AppTextStyles.heading1.copyWith(fontSize: 22, fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
                       const SizedBox(height: 6),
                       Text(
                         'النتيجة هتعكس جودة المعلومات اللي قدمتها، ومش هنعرض التقديرات كأنها حقائق مؤكدة.',
                         textAlign: TextAlign.center,
-                        style: AppTextStyles.bodyMedium.copyWith(fontSize: 12, color: AppColors.textSecondary),
+                        style: AppTextStyles.bodyMedium.copyWith(fontSize: 12, color: context.textSecondaryColor),
                       ),
                       const SizedBox(height: 24),
 

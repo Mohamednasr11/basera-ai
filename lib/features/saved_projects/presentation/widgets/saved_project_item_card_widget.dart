@@ -30,9 +30,9 @@ class SavedProjectItemCardWidget extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appBorderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,13 +43,17 @@ class SavedProjectItemCardWidget extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: isAnalyzed ? const Color(0xFFD1FAE5) : const Color(0xFFFEF3C7),
+                  color: isAnalyzed
+                      ? (context.isDarkMode ? const Color(0xFF064E3B) : const Color(0xFFD1FAE5))
+                      : (context.isDarkMode ? const Color(0xFF78350F) : const Color(0xFFFEF3C7)),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   isAnalyzed ? 'محللة' : 'مسودة محلية',
                   style: TextStyle(
-                    color: isAnalyzed ? const Color(0xFF047857) : const Color(0xFFB45309),
+                    color: isAnalyzed
+                        ? (context.isDarkMode ? const Color(0xFF34D399) : const Color(0xFF047857))
+                        : (context.isDarkMode ? const Color(0xFFFBBF24) : const Color(0xFFB45309)),
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                   ),
@@ -67,8 +71,8 @@ class SavedProjectItemCardWidget extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFEFF6FF),
+                decoration: BoxDecoration(
+                  color: context.isDarkMode ? const Color(0xFF1E3A8A) : const Color(0xFFEFF6FF),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.description_outlined, color: AppColors.primary, size: 22),
@@ -82,13 +86,13 @@ class SavedProjectItemCardWidget extends StatelessWidget {
                       name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 16),
+                      style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 16, color: context.textPrimaryColor),
                     ),
                     Text(
                       field,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      style: TextStyle(fontSize: 12, color: context.textSecondaryColor),
                     ),
                   ],
                 ),
@@ -96,7 +100,7 @@ class SavedProjectItemCardWidget extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          const Divider(),
+          Divider(color: context.appBorderColor),
 
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

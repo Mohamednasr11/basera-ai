@@ -6,6 +6,7 @@ import 'core/di/injection_container.dart';
 import 'core/localization/app_localizations.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_cubit.dart';
 import 'features/analysis/presentation/cubit/analysis_cubit.dart';
 import 'features/authentication/presentation/cubit/auth_cubit.dart';
 import 'features/authentication/presentation/cubit/auth_state.dart';
@@ -23,6 +24,7 @@ class BasseraApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider<ThemeCubit>(create: (_) => sl<ThemeCubit>()),
         BlocProvider<AuthCubit>(create: (_) => sl<AuthCubit>()),
         BlocProvider<MetaCubit>(create: (_) => sl<MetaCubit>()..fetchMeta()),
         BlocProvider<PlanYourProjectCubit>(create: (_) => sl<PlanYourProjectCubit>()),
@@ -30,30 +32,36 @@ class BasseraApp extends StatelessWidget {
         BlocProvider<AnalysisCubit>(create: (_) => sl<AnalysisCubit>()),
         BlocProvider<SavedProjectsCubit>(create: (_) => sl<SavedProjectsCubit>()),
       ],
-      child: MaterialApp(
-        title: 'بصيرة - Bassera AI',
-        debugShowCheckedModeBanner: false,
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
+          return MaterialApp(
+            title: 'بصيرة - Bassera AI',
+            debugShowCheckedModeBanner: false,
 
-        theme: AppTheme.lightTheme,
+            themeMode: themeMode,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
 
-        locale: AppLocalizations.arabicLocale,
-        supportedLocales: AppLocalizations.supportedLocales,
+            locale: AppLocalizations.arabicLocale,
+            supportedLocales: AppLocalizations.supportedLocales,
 
-        localizationsDelegates: const [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
 
-        onGenerateRoute: AppRouter.onGenerateRoute,
-        home: BlocBuilder<AuthCubit, AuthState>(
-          builder: (context, state) {
-            if (state is AuthAuthenticatedState) {
-              return const DashboardPage();
-            }
-            return const OnboardingPage();
-          },
-        ),
+            onGenerateRoute: AppRouter.onGenerateRoute,
+            home: BlocBuilder<AuthCubit, AuthState>(
+              builder: (context, state) {
+                if (state is AuthAuthenticatedState) {
+                  return const DashboardPage();
+                }
+                return const OnboardingPage();
+              },
+            ),
+          );
+        },
       ),
     );
   }

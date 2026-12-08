@@ -74,9 +74,13 @@ class _AnalysisResultsPageState extends State<AnalysisResultsPage> {
               );
             }
 
-            final predictionText = (state is AnalysisLoadedState)
-                ? (state.report.prediction['prediction']?.toString() ?? 'واعدة مبدئياً')
-                : 'واعدة مبدئياً';
+            final isLoaded = state is AnalysisLoadedState;
+            final report = isLoaded ? state.report : null;
+            final predictionText = report?.rawPrediction ?? 'Likely to Succeed';
+            final modelScore = report?.modelScore;
+            final disclaimer = report?.disclaimerAr;
+            final isCountryWarning = report?.isCountryNotInTrainingData ?? false;
+            final defaultsApplied = report?.defaultsApplied ?? const [];
 
             return SafeArea(
               child: ResponsiveBody(
@@ -86,7 +90,13 @@ class _AnalysisResultsPageState extends State<AnalysisResultsPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ResultsHeroCardWidget(predictionText: predictionText),
+                      ResultsHeroCardWidget(
+                        predictionText: predictionText,
+                        modelScore: modelScore,
+                        disclaimer: disclaimer,
+                        isCountryWarning: isCountryWarning,
+                        defaultsApplied: defaultsApplied,
+                      ),
                       const SizedBox(height: 16),
 
                       ResultsQuickActionsWidget(

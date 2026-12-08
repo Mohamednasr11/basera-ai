@@ -51,6 +51,7 @@ class GoalSelectionWidget extends StatelessWidget {
           style: AppTextStyles.heading1.copyWith(
             fontSize: 24,
             fontWeight: FontWeight.bold,
+            color: context.textPrimaryColor,
           ),
         ),
         const SizedBox(height: 6),
@@ -58,7 +59,7 @@ class GoalSelectionWidget extends StatelessWidget {
           'اختار هدف أو أكثر علشان نخصص تجربتك.',
           textAlign: TextAlign.center,
           style: AppTextStyles.bodyMedium.copyWith(
-            color: AppColors.textSecondary,
+            color: context.textSecondaryColor,
             fontSize: 13,
           ),
         ),
@@ -77,10 +78,12 @@ class GoalSelectionWidget extends StatelessWidget {
                 duration: const Duration(milliseconds: 200),
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 decoration: BoxDecoration(
-                  color: isSelected ? const Color(0xFFEFF6FF) : Colors.white,
+                  color: isSelected
+                      ? (context.isDarkMode ? const Color(0xFF1E3A8A) : const Color(0xFFEFF6FF))
+                      : context.cardColor,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: isSelected ? AppColors.primary : AppColors.border,
+                    color: isSelected ? AppColors.primary : context.appBorderColor,
                     width: isSelected ? 2 : 1,
                   ),
                 ),
@@ -90,10 +93,10 @@ class GoalSelectionWidget extends StatelessWidget {
                       width: 22,
                       height: 22,
                       decoration: BoxDecoration(
-                        color: isSelected ? AppColors.primary : Colors.white,
+                        color: isSelected ? AppColors.primary : context.cardColor,
                         borderRadius: BorderRadius.circular(6),
                         border: Border.all(
-                          color: isSelected ? AppColors.primary : AppColors.border,
+                          color: isSelected ? AppColors.primary : context.appBorderColor,
                         ),
                       ),
                       child: isSelected
@@ -106,7 +109,7 @@ class GoalSelectionWidget extends StatelessWidget {
                         goal.title,
                         style: AppTextStyles.bodyMedium.copyWith(
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                          color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                          color: isSelected ? AppColors.primary : context.textPrimaryColor,
                           fontSize: 14,
                         ),
                       ),

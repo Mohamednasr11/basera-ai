@@ -51,9 +51,9 @@ class AnalysisReportModel extends AnalysisReportEntity {
     final verdictMap = (metrics['verdict'] as Map<String, dynamic>?) ?? {};
 
     return AnalysisReportModel(
-      analysisId: data['analysis_id'] ?? '',
-      generatedAt: data['generated_at'] ?? '',
-      modelVersion: data['model_version'] ?? '1.0.0',
+      analysisId: data['analysis_id']?.toString() ?? '',
+      generatedAt: data['generated_at']?.toString() ?? '',
+      modelVersion: data['model_version']?.toString() ?? '2.0.0',
       prediction: prediction,
       verdict: VerdictModel.fromJson(verdictMap),
     );

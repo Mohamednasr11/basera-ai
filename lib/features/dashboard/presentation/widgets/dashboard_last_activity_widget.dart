@@ -51,7 +51,7 @@ class DashboardLastActivityWidget extends StatelessWidget {
                     'آخر نشاط',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.heading2.copyWith(fontSize: 18),
+                    style: AppTextStyles.heading2.copyWith(fontSize: 18, color: context.textPrimaryColor),
                   ),
                 ),
                 TextButton(
@@ -77,9 +77,9 @@ class DashboardLastActivityWidget extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.cardColor,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: context.appBorderColor),
                 ),
                 child: Row(
                   children: [
@@ -87,12 +87,14 @@ class DashboardLastActivityWidget extends StatelessWidget {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: isAnalyzed ? const Color(0xFFD1FAE5) : AppColors.primaryLight,
+                        color: isAnalyzed
+                            ? (context.isDarkMode ? const Color(0xFF064E3B) : const Color(0xFFD1FAE5))
+                            : (context.isDarkMode ? const Color(0xFF1E3A8A) : AppColors.primaryLight),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
                         isAnalyzed ? Icons.analytics_outlined : Icons.edit_document,
-                        color: isAnalyzed ? const Color(0xFF047857) : AppColors.primary,
+                        color: isAnalyzed ? const Color(0xFF10B981) : AppColors.primary,
                         size: 22,
                       ),
                     ),
@@ -105,17 +107,21 @@ class DashboardLastActivityWidget extends StatelessWidget {
                             lastProject.projectName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.bodyLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 15),
+                            style: AppTextStyles.bodyLarge.copyWith(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                              color: context.textPrimaryColor,
+                            ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             isAnalyzed ? 'مشروع مكتمل التقييم' : 'مسودة قيد الإعداد',
-                            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                            style: TextStyle(color: context.textSecondaryColor, fontSize: 12),
                           ),
                         ],
                       ),
                     ),
-                    const Icon(Icons.arrow_back_ios_new_rounded, size: 16, color: AppColors.textMuted),
+                    Icon(Icons.arrow_back_ios_new_rounded, size: 16, color: context.textSecondaryColor),
                   ],
                 ),
               ),

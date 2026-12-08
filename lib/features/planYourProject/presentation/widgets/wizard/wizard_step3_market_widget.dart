@@ -45,15 +45,15 @@ class WizardStep3MarketWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('خلينا نفهم السوق', style: AppTextStyles.heading1.copyWith(fontSize: 24, fontWeight: FontWeight.bold)),
+            Text('خلينا نفهم السوق', style: AppTextStyles.heading1.copyWith(fontSize: 24, fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
             const SizedBox(height: 4),
-            Text('مش مطلوب أرقام دقيقة. استخدم أقرب تقدير وبصيرة هيساعدك تحسنه.', style: AppTextStyles.bodyMedium),
+            Text('مش مطلوب أرقام دقيقة. استخدم أقرب تقدير وبصيرة هيساعدك تحسنه.', style: AppTextStyles.bodyMedium.copyWith(color: context.textSecondaryColor)),
             const SizedBox(height: 20),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('هل فيه طلب حالي على النوع ده؟', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold)),
+                Text('هل فيه طلب حالي على النوع ده؟', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
                 TextButton(
                   onPressed: () => AssistantModalWidget.show(
                     context,
@@ -68,28 +68,28 @@ class WizardStep3MarketWidget extends StatelessWidget {
             ),
             Row(
               children: [
-                _radioCard('ضعيف', 'weak', state.selectedDemandStrength, cubit.selectDemandStrength),
-                _radioCard('متوسط', 'medium', state.selectedDemandStrength, cubit.selectDemandStrength),
-                _radioCard('قوي', 'strong', state.selectedDemandStrength, cubit.selectDemandStrength),
-                _radioCard('مش تأكد', 'unsure', state.selectedDemandStrength, cubit.selectDemandStrength),
+                _radioCard(context, 'ضعيف', 'weak', state.selectedDemandStrength, cubit.selectDemandStrength),
+                _radioCard(context, 'متوسط', 'medium', state.selectedDemandStrength, cubit.selectDemandStrength),
+                _radioCard(context, 'قوي', 'strong', state.selectedDemandStrength, cubit.selectDemandStrength),
+                _radioCard(context, 'مش تأكد', 'unsure', state.selectedDemandStrength, cubit.selectDemandStrength),
               ],
             ),
             const SizedBox(height: 20),
 
-            Text('المنتجات والمنافسون المشابهون', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold)),
+            Text('المنتجات والمنافسون المشابهون', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
             const SizedBox(height: 10),
             ...List.generate(competitors.length, (index) {
               final comp = competitors[index];
               return Container(
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
+                decoration: BoxDecoration(color: context.cardColor, borderRadius: BorderRadius.circular(16), border: Border.all(color: context.appBorderColor)),
                 child: Column(
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('منافس ${index + 1}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                        Text('منافس ${index + 1}', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: context.textPrimaryColor)),
                         if (competitors.length > 1)
                           IconButton(icon: const Icon(Icons.delete_outline, color: Colors.red, size: 18), onPressed: () => onDeleteCompetitor(index)),
                       ],
@@ -129,7 +129,7 @@ class WizardStep3MarketWidget extends StatelessWidget {
     );
   }
 
-  Widget _radioCard(String title, String value, String groupValue, ValueChanged<String> onChanged) {
+  Widget _radioCard(BuildContext context, String title, String value, String groupValue, ValueChanged<String> onChanged) {
     final isSelected = value == groupValue;
     return Expanded(
       child: GestureDetector(
@@ -137,8 +137,14 @@ class WizardStep3MarketWidget extends StatelessWidget {
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 2),
           padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(color: isSelected ? const Color(0xFFEFF6FF) : Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: isSelected ? AppColors.primary : AppColors.border)),
-          child: Center(child: Text(title, style: TextStyle(fontSize: 11, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal, color: isSelected ? AppColors.primary : AppColors.textPrimary))),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? (context.isDarkMode ? const Color(0xFF1E3A8A) : const Color(0xFFEFF6FF))
+                : context.cardColor,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: isSelected ? AppColors.primary : context.appBorderColor),
+          ),
+          child: Center(child: Text(title, style: TextStyle(fontSize: 11, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal, color: isSelected ? AppColors.primary : context.textPrimaryColor))),
         ),
       ),
     );

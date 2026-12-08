@@ -38,9 +38,9 @@ class _DashboardView extends StatelessWidget {
     SavedProjectsPage(),
     ProfilePage(),
   ];
-  final String user='assets/icons/user.json';
-  final String plans='assets/icons/my_plans.json';
-  final String dashboard='assets/icons/Home Icon Loading.json';
+  final String user = 'assets/icons/user.json';
+  final String plans = 'assets/icons/my_plans.json';
+  final String dashboard = 'assets/icons/Home Icon Loading.json';
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +50,7 @@ class _DashboardView extends StatelessWidget {
         selector: (state) => state.selectedTabIndex,
         builder: (context, selectedTabIndex) {
           return Scaffold(
-            backgroundColor: AppColors.background,
+            backgroundColor: context.backgroundColor,
             extendBody: true,
             body: IndexedStack(
               index: selectedTabIndex,
@@ -67,14 +67,14 @@ class _DashboardView extends StatelessWidget {
                   sfSymbolName: 'house.fill',
                   lottieAsset: dashboard,
                 ),
-                 AppleNavItem(
+                AppleNavItem(
                   icon: Icons.folder_outlined,
                   selectedIcon: Icons.folder_open_rounded,
                   label: 'خططي',
                   sfSymbolName: 'folder.fill',
                   lottieAsset: plans,
                 ),
-                 AppleNavItem(
+                AppleNavItem(
                   icon: Icons.person_outline,
                   selectedIcon: Icons.person_rounded,
                   label: 'حسابي',
@@ -140,24 +140,24 @@ class _HomeTabContent extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: context.cardColor,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.border),
+                              border: Border.all(color: context.appBorderColor),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.store_rounded, size: 16, color: AppColors.textSecondary),
+                                Icon(Icons.store_rounded, size: 16, color: context.textSecondaryColor),
                                 const SizedBox(width: 6),
                                 Flexible(
                                   child: Text(
                                     activeProject.projectName,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.bold,
-                                      color: AppColors.textPrimary,
+                                      color: context.textPrimaryColor,
                                     ),
                                   ),
                                 ),

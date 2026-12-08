@@ -52,6 +52,7 @@ class FieldSelectionWidget extends StatelessWidget {
           style: AppTextStyles.heading1.copyWith(
             fontSize: 24,
             fontWeight: FontWeight.bold,
+            color: context.textPrimaryColor,
           ),
         ),
         const SizedBox(height: 6),
@@ -59,7 +60,7 @@ class FieldSelectionWidget extends StatelessWidget {
           'اختار مجال واحد أساسي. تقدر تغيره لاحقاً.',
           textAlign: TextAlign.center,
           style: AppTextStyles.bodyMedium.copyWith(
-            color: AppColors.textSecondary,
+            color: context.textSecondaryColor,
             fontSize: 13,
           ),
         ),
@@ -83,10 +84,12 @@ class FieldSelectionWidget extends StatelessWidget {
                 duration: const Duration(milliseconds: 200),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: isSelected ? const Color(0xFFEFF6FF) : Colors.white,
+                  color: isSelected
+                      ? (context.isDarkMode ? const Color(0xFF1E3A8A) : const Color(0xFFEFF6FF))
+                      : context.cardColor,
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(
-                    color: isSelected ? AppColors.primary : AppColors.border,
+                    color: isSelected ? AppColors.primary : context.appBorderColor,
                     width: isSelected ? 2 : 1,
                   ),
                 ),
@@ -110,12 +113,14 @@ class FieldSelectionWidget extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: isSelected ? Colors.white : AppColors.background,
+                          color: isSelected
+                              ? (context.isDarkMode ? const Color(0xFF1D4ED8) : Colors.white)
+                              : (context.isDarkMode ? const Color(0xFF334155) : AppColors.background),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           field.icon,
-                          color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                          color: isSelected ? (context.isDarkMode ? Colors.white : AppColors.primary) : context.textSecondaryColor,
                           size: 24,
                         ),
                       ),
@@ -127,7 +132,7 @@ class FieldSelectionWidget extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: AppTextStyles.bodyMedium.copyWith(
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                          color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                          color: isSelected ? AppColors.primary : context.textPrimaryColor,
                           fontSize: 13,
                         ),
                       ),

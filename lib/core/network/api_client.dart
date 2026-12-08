@@ -6,19 +6,30 @@ class ApiClient {
 
   ApiClient({DioClient? dioClient}) : _dioClient = dioClient ?? DioClient();
 
+  Map<String, dynamic> _sanitizeGoalPayload(Map<String, dynamic> body) {
+    final sanitized = Map<String, dynamic>.from(body);
+    if (sanitized.containsKey('goal_amount') && sanitized.containsKey('usd_goal')) {
+      sanitized.remove('usd_goal');
+    }
+    return sanitized;
+  }
+
   // Legacy Endpoints
   Future<Map<String, dynamic>> postInsights(Map<String, dynamic> body) async {
-    final response = await _dioClient.post(ApiConstants.insights, data: body);
+    final sanitized = _sanitizeGoalPayload(body);
+    final response = await _dioClient.post(ApiConstants.insights, data: sanitized);
     return response.data is Map<String, dynamic> ? response.data : {};
   }
 
   Future<Map<String, dynamic>> postReadiness(Map<String, dynamic> body) async {
-    final response = await _dioClient.post(ApiConstants.readiness, data: body);
+    final sanitized = _sanitizeGoalPayload(body);
+    final response = await _dioClient.post(ApiConstants.readiness, data: sanitized);
     return response.data is Map<String, dynamic> ? response.data : {};
   }
 
   Future<Map<String, dynamic>> postPredict(Map<String, dynamic> body) async {
-    final response = await _dioClient.post(ApiConstants.predict, data: body);
+    final sanitized = _sanitizeGoalPayload(body);
+    final response = await _dioClient.post(ApiConstants.predict, data: sanitized);
     return response.data is Map<String, dynamic> ? response.data : {};
   }
 

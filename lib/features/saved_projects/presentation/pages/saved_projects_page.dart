@@ -12,7 +12,6 @@ import '../../../planYourProject/presentation/cubit/plan_your_project_cubit.dart
 import '../cubit/saved_projects_cubit.dart';
 import '../widgets/saved_project_item_card_widget.dart';
 import '../widgets/saved_projects_filter_chips_widget.dart';
-import '../widgets/saved_projects_info_banner_widget.dart';
 
 class SavedProjectsPage extends StatefulWidget {
   const SavedProjectsPage({super.key});
@@ -33,7 +32,7 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.backgroundColor,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -42,9 +41,10 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
               Text(
                 'على هذا الجهاز',
                 style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.primary,
+               color: context.textSecondaryColor,
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
+
                 ),
               ),
               Text(
@@ -52,6 +52,7 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
                 style: AppTextStyles.heading1.copyWith(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
+                  color: context.textPrimaryColor,
                 ),
               ),
             ],
@@ -84,7 +85,7 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
                       Text(
                         state.message,
                         textAlign: TextAlign.center,
-                        style: AppTextStyles.heading2.copyWith(fontSize: 16),
+                        style: AppTextStyles.heading2.copyWith(fontSize: 16, color: context.textPrimaryColor),
                       ),
                       const SizedBox(height: 16),
                       ElevatedButton.icon(
@@ -117,9 +118,6 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SavedProjectsInfoBannerWidget(),
-                      const SizedBox(height: 16),
-
                       BlocSelector<SavedProjectsCubit, SavedProjectsState, int>(
                         selector: (s) => s.selectedFilterIndex,
                         builder: (context, filterIndex) {
@@ -144,12 +142,12 @@ class _SavedProjectsPageState extends State<SavedProjectsPage> {
                                       const SizedBox(height: 12),
                                       Text(
                                         'لا توجد خطط محفوظة حالياً',
-                                        style: AppTextStyles.heading2.copyWith(fontSize: 16),
+                                        style: AppTextStyles.heading2.copyWith(fontSize: 16, color: context.textPrimaryColor),
                                       ),
                                       const SizedBox(height: 6),
                                       Text(
                                         'أنشئ خطة جديدة وسيب لنا الباقي',
-                                        style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary, fontSize: 12),
+                                        style: AppTextStyles.bodyMedium.copyWith(color: context.textSecondaryColor, fontSize: 12),
                                       ),
                                       const SizedBox(height: 16),
                                       ElevatedButton.icon(

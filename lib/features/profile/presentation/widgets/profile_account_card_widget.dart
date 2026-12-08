@@ -29,8 +29,9 @@ class ProfileAccountCardWidget extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: AppColors.darkCardBackground,
+            color: context.isDarkMode ? const Color(0xFF1E293B) : AppColors.darkCardBackground,
             borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: context.appBorderColor),
           ),
           child: Row(
             children: [
