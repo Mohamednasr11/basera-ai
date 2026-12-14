@@ -2,20 +2,20 @@ services:
   - type: web
     name: basera-backend
     runtime: docker
-    repo: https://github.com/Mohamednasr11/basera-backend
-    branch: main
+    repo: https://github.com/Mohamednasr11/basera-ai
+    branch: dev
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
       - key: APP_NAME
         value: Bassera — AI-Powered Product Launch Decision Assistant
       - key: APP_VERSION
-        value: 1.0.0
+        value: 2.0.0
       - key: ENVIRONMENT
         value: production
       - key: MODEL_PATH
         value: ./model/model.joblib
       - key: CORS_ORIGINS
-        value: https://example.com
+        value: "*"
       - key: EGP_PER_USD
         value: "49.0"

@@ -1,0 +1,260 @@
+{
+  "test_results": [
+    {
+      "model": "Baseline: majority class",
+      "accuracy": 0.6650798433263031,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.3349201566736969,
+      "tn": 22074,
+      "fp": 0,
+      "fn": 11116,
+      "tp": 0
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.6119915637240133,
+      "balanced_accuracy": 0.6129316596212753,
+      "precision": 0.44298472689619467,
+      "recall": 0.6157790572148255,
+      "f1": 0.515281541704306,
+      "roc_auc": 0.6619210264254589,
+      "pr_auc": 0.490917703508309,
+      "tn": 13467,
+      "fp": 8607,
+      "fn": 4271,
+      "tp": 6845
+    }
+  ],
+  "temporal_results": [
+    {
+      "model": "Baseline: majority class",
+      "accuracy": 0.6402255772018527,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.3597744227981473,
+      "tn": 36215,
+      "fp": 0,
+      "fn": 20351,
+      "tp": 0
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.6297068910653042,
+      "balanced_accuracy": 0.6202772680069502,
+      "precision": 0.48784374616924775,
+      "recall": 0.586654218465923,
+      "f1": 0.5327056933785472,
+      "roc_auc": 0.6678052152146643,
+      "pr_auc": 0.5230223844681112,
+      "tn": 23681,
+      "fp": 12534,
+      "fn": 8412,
+      "tp": 11939
+    }
+  ],
+  "cv": {
+    "best_params": {
+      "C": 0.1
+    },
+    "cv_roc_auc_mean": 0.6612572086086603,
+    "cv_roc_auc_std": 0.0013544527653215521
+  },
+  "train_roc_auc": 0.6618222901481868,
+  "audit": {
+    "raw_rows": 378661,
+    "raw_columns": 15,
+    "state_counts": {
+      "failed": 197719,
+      "successful": 133956,
+      "canceled": 38779,
+      "undefined": 3562,
+      "live": 2799,
+      "suspended": 1846
+    },
+    "missing_used_columns": {
+      "category": 0,
+      "main_category": 0,
+      "country": 0,
+      "goal": 0,
+      "usd_goal_real": 0,
+      "launched": 0,
+      "deadline": 0,
+      "state": 0
+    },
+    "duplicate_ids": 0,
+    "cleaning_log": [
+      [
+        "Keep only finished campaigns (successful / failed)",
+        46986,
+        331675
+      ],
+      [
+        "Remove duplicate project IDs",
+        0,
+        331675
+      ],
+      [
+        "Remove unreadable dates or launch year before 2009 (1970 placeholder dates)",
+        0,
+        331675
+      ],
+      [
+        "Remove impossible durations (<= 0 or > 100 days)",
+        92,
+        331583
+      ],
+      [
+        "Remove goals <= 0",
+        0,
+        331583
+      ],
+      [
+        "Remove broken country codes (keep 2-letter codes only)",
+        210,
+        331373
+      ],
+      [
+        "Keep product-like main categories only",
+        165425,
+        165948
+      ],
+      [
+        "Remove rows with missing feature values",
+        0,
+        165948
+      ]
+    ],
+    "final_rows": 165948,
+    "final_success_rate": 0.3349241931207366,
+    "final_class_counts": {
+      "failed": 110368,
+      "successful": 55580
+    },
+    "years": [
+      2009,
+      2017
+    ],
+    "goal_usd_summary": {
+      "median": 7500.0,
+      "p90": 50000.0,
+      "p99": 328138.2036999999,
+      "max": 166361390.71
+    },
+    "rows_per_category": {
+      "Publishing": 35402,
+      "Games": 28514,
+      "Technology": 27040,
+      "Design": 25357,
+      "Food": 22050,
+      "Fashion": 19768,
+      "Crafts": 7817
+    },
+    "success_rate_per_category": {
+      "Crafts": 0.2706,
+      "Design": 0.4159,
+      "Fashion": 0.2829,
+      "Food": 0.2759,
+      "Games": 0.4389,
+      "Publishing": 0.3473,
+      "Technology": 0.2379
+    }
+  },
+  "logistic_effects": {
+    "double_goal_odds_ratio": 0.8310091659581206,
+    "plus_10_days_odds_ratio": 0.8707129954565156,
+    "category_levels": {
+      "main_category_Crafts": 0.5466415116886998,
+      "main_category_Design": 1.6848389258041407,
+      "main_category_Fashion": 0.7697331279109741,
+      "main_category_Food": 0.8382703708803921,
+      "main_category_Games": 1.6391695427472197,
+      "main_category_Publishing": 0.9728629709621035,
+      "main_category_Technology": 0.8387525458745851,
+      "country_AT": 0.8669866810980689,
+      "country_AU": 0.8917108322493538,
+      "country_BE": 0.9760944796505241,
+      "country_CA": 0.9530134610527792,
+      "country_CH": 1.2703461178201003,
+      "country_DE": 0.9098363072288596,
+      "country_DK": 1.2474507739282825,
+      "country_ES": 0.7126068646223882,
+      "country_FR": 1.357186276864648,
+      "country_GB": 1.1184049566554837,
+      "country_HK": 1.7542902805085092,
+      "country_IE": 0.9521984256084687,
+      "country_IT": 0.5992977329825718,
+      "country_JP": 1.0205657802503088,
+      "country_LU": 1.02048179708368,
+      "country_MX": 0.5533833500220262,
+      "country_NL": 0.8277178966754125,
+      "country_NO": 0.8531293044539667,
+      "country_NZ": 0.9888541315997456,
+      "country_SE": 1.1479478835406602,
+      "country_SG": 1.1950783904736435,
+      "country_US": 1.2822660255637217,
+      "launch_month_1": 0.8827628390770808,
+      "launch_month_2": 0.9966978670552379,
+      "launch_month_3": 1.039663864784619,
+      "launch_month_4": 1.0576055915325777,
+      "launch_month_5": 1.0670636106224842,
+      "launch_month_6": 0.9953900467183853,
+      "launch_month_7": 0.7704881807424468,
+      "launch_month_8": 0.9049868127473432,
+      "launch_month_9": 1.097709986776142,
+      "launch_month_10": 1.1071330121267686,
+      "launch_month_11": 1.0874020500167725,
+      "launch_month_12": 0.8394619840390598
+    },
+    "top_positive_levels": [
+      [
+        "country_HK",
+        1.7542902805085092
+      ],
+      [
+        "main_category_Design",
+        1.6848389258041407
+      ],
+      [
+        "main_category_Games",
+        1.6391695427472197
+      ],
+      [
+        "country_FR",
+        1.357186276864648
+      ],
+      [
+        "country_US",
+        1.2822660255637217
+      ]
+    ],
+    "top_negative_levels": [
+      [
+        "main_category_Crafts",
+        0.5466415116886998
+      ],
+      [
+        "country_MX",
+        0.5533833500220262
+      ],
+      [
+        "country_IT",
+        0.5992977329825718
+      ],
+      [
+        "country_ES",
+        0.7126068646223882
+      ],
+      [
+        "main_category_Fashion",
+        0.7697331279109741
+      ]
+    ]
+  }
+}

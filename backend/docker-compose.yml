@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bassera_backend_service
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=Bassera — AI-Powered Product Launch Decision Assistant
+      - APP_VERSION=2.0.0
+      - ENVIRONMENT=production
+      - MODEL_PATH=./model/model.joblib
+      - CORS_ORIGINS=*
+      - EGP_PER_USD=49.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
