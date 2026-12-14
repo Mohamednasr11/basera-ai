@@ -1,3 +1,4 @@
+
 name: bassera_ai
 description: "Bassera AI - Product & Campaign Insights Mobile App built with Clean Architecture"
 publish_to: 'none'
@@ -37,10 +38,13 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
   flutter_lints: ^6.0.0
   bloc_test: ^9.1.5
   flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.6
 
+# App launcher icon configuration
 flutter_launcher_icons:
   android: true
   ios: true
@@ -51,8 +55,19 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   background_color_ios: "#016DFC"
 
+# Native splash configuration
+flutter_native_splash:
+  color: "#FFFFFF"
+  android: true
+  ios: true
+
+  android_12:
+    color: "#FFFFFF"
+    image: "assets/images/transparent.png"
+
 flutter:
   uses-material-design: true
+
   assets:
     - assets/images/
     - assets/icons/

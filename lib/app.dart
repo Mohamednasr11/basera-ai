@@ -9,11 +9,8 @@ import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'features/analysis/presentation/cubit/analysis_cubit.dart';
 import 'features/authentication/presentation/cubit/auth_cubit.dart';
-import 'features/authentication/presentation/cubit/auth_state.dart';
-import 'features/dashboard/presentation/pages/dashboard_page.dart';
 import 'features/dataQuality/presentation/cubit/data_quality_cubit.dart';
 import 'features/meta/presentation/cubit/meta_cubit.dart';
-import 'features/onboarding/presentation/pages/onboarding_page.dart';
 import 'features/planYourProject/presentation/cubit/plan_your_project_cubit.dart';
 import 'features/saved_projects/presentation/cubit/saved_projects_cubit.dart';
 
