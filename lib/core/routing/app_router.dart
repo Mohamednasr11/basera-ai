@@ -7,6 +7,7 @@ import '../../features/dataQuality/presentation/pages/data_quality_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/planYourProject/presentation/pages/project_setup_page.dart';
 import '../../features/planYourProject/presentation/pages/project_wizard_page.dart';
+import '../LogoAnimationScreen/screen.dart';
 import 'apple_page_router.dart';
 
 class AppRouter {
@@ -18,6 +19,7 @@ class AppRouter {
   static const String campaignStep = '/campaignStep';
   static const String dataQualityPage = '/dataQualityPage';
   static const String analysisResultsPage = '/analysisResultsPage';
+  static const String animationPage = '/logoAnimationPage';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -37,6 +39,8 @@ class AppRouter {
         return ApplePageRouteBuilder(page: const DataQualityPage(), settings: settings);
       case analysisResultsPage:
         return ApplePageRouteBuilder(page: const AnalysisResultsPage(), settings: settings);
+      case animationPage:
+        return ApplePageRouteBuilder(page: const ThisScreen(),settings:settings );
       default:
         return ApplePageRouteBuilder(page: const OnboardingPage(), settings: settings);
     }

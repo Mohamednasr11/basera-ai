@@ -17,6 +17,8 @@ import 'features/onboarding/presentation/pages/onboarding_page.dart';
 import 'features/planYourProject/presentation/cubit/plan_your_project_cubit.dart';
 import 'features/saved_projects/presentation/cubit/saved_projects_cubit.dart';
 
+import 'core/LogoAnimationScreen/screen.dart';
+
 class BasseraApp extends StatelessWidget {
   const BasseraApp({super.key});
 
@@ -52,14 +54,7 @@ class BasseraApp extends StatelessWidget {
             ],
 
             onGenerateRoute: AppRouter.onGenerateRoute,
-            home: BlocBuilder<AuthCubit, AuthState>(
-              builder: (context, state) {
-                if (state is AuthAuthenticatedState) {
-                  return const DashboardPage();
-                }
-                return const OnboardingPage();
-              },
-            ),
+            home: const ThisScreen(),
           );
         },
       ),
