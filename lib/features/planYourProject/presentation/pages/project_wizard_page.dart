@@ -116,6 +116,7 @@ class _ProjectWizardViewState extends State<_ProjectWizardView> {
                                   activeStep: activeStep,
                                   cubit: context.read<PlanYourProjectCubit>(),
                                   state: wizardState,
+                                  context: context,
                                 );
                               } else {
                                 Navigator.of(context).pushNamed(AppRouter.dataQualityPage);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bassera_ai/core/utils/toast/toast.dart';
 
 class CompetitorEntry {
   final TextEditingController nameController = TextEditingController();
@@ -49,12 +50,23 @@ class WizardFormControllers {
     required int activeStep,
     required dynamic cubit,
     required dynamic state,
+    BuildContext? context,
   }) {
     if (activeStep == 1) {
+      final name = projectNameController.text.trim();
+      if (name.isEmpty) {
+        if (context != null) {
+          ShowToast.showToastErrorTop(
+            message: 'اسم المشروع مطلوب (This field is required)',
+            context: context,
+          );
+        }
+        return;
+      }
       cubit.submitStep(
         step: 1,
         stepProfile: {
-          'project_name': projectNameController.text.trim(),
+          'project_name': name,
           'stage': state.selectedStage,
           'audience_segments': state.selectedAudienceSegments,
           'audience_description': audienceDescriptionController.text.trim(),
@@ -102,9 +114,39 @@ class WizardFormControllers {
           },
         );
       } else {
-        final sell = double.tryParse(sellingPriceController.text.trim());
-        final cost = double.tryParse(unitCostController.text.trim());
-        final mkt = double.tryParse(marketingBudgetController.text.trim());
+        final sellText = sellingPriceController.text.trim();
+        double? sell;
+        if (sellText.isNotEmpty) {
+          sell = double.tryParse(sellText);
+          if (sell == null || sell <= 0) {
+            if (context != null) {
+              ShowToast.showToastErrorTop(
+                message: 'أدخل سعر موجب صالح (Enter a valid positive price)',
+                context: context,
+              );
+            }
+            return;
+          }
+        }
+
+        final costText = unitCostController.text.trim();
+        double? cost;
+        if (costText.isNotEmpty) {
+          cost = double.tryParse(costText);
+          if (cost == null || cost < 0) {
+            if (context != null) {
+              ShowToast.showToastErrorTop(
+                message: 'يرجى إدخال تكلفة رقمية موجبة صالحة (Please enter a valid number)',
+                context: context,
+              );
+            }
+            return;
+          }
+        }
+
+        final mktText = marketingBudgetController.text.trim();
+        final mkt = double.tryParse(mktText);
+
         cubit.submitStep(
           step: 4,
           stepProfile: {

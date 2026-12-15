@@ -45,60 +45,157 @@ class WizardStep3MarketWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('خلينا نفهم السوق', style: AppTextStyles.heading1.copyWith(fontSize: 24, fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
+            Text(
+              'خلينا نفهم السوق',
+              style: AppTextStyles.heading1.copyWith(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: context.textPrimaryColor,
+              ),
+            ),
             const SizedBox(height: 4),
-            Text('مش مطلوب أرقام دقيقة. استخدم أقرب تقدير وبصيرة هيساعدك تحسنه.', style: AppTextStyles.bodyMedium.copyWith(color: context.textSecondaryColor)),
+            Text(
+              'مش مطلوب أرقام دقيقة. استخدم أقرب تقدير وبصيرة هيساعدك تحسنه.',
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: context.textSecondaryColor,
+              ),
+            ),
             const SizedBox(height: 20),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('هل فيه طلب حالي على النوع ده؟', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
+                Text(
+                  'هل فيه طلب حالي على النوع ده؟',
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: context.textPrimaryColor,
+                  ),
+                ),
                 TextButton(
                   onPressed: () => AssistantModalWidget.show(
                     context,
                     title: 'إزاي تقدر قوة الطلب؟',
-                    steps: ['ابحث عن المنتج على 3 متاجر وقارن التقييمات والتعليقات.', 'راقب الأسئلة المتكررة في مجموعات فيسبوك وانستجرام.', 'اسأل 5 عملاء محتملين: هل اشتريت بديلاً خلال آخر سنة؟'],
-                    resources: ['المتاجر الإلكترونية', 'Google Trends', 'تطبيقات السوشيال'],
+                    steps: [
+                      'ابحث عن المنتج على 3 متاجر وقارن التقييمات والتعليقات.',
+                      'راقب الأسئلة المتكررة في مجموعات فيسبوك وانستجرام.',
+                      'اسأل 5 عملاء محتملين: هل اشتريت بديلاً خلال آخر سنة؟',
+                    ],
+                    resources: [
+                      'المتاجر الإلكترونية',
+                      'Google Trends',
+                      'تطبيقات السوشيال',
+                    ],
                     practicalExample: 'لو لقيت منتجات متعددة بتقييمات حديثة وأسئلة شراء متكررة، اختار «متوسطة» أو «قوية».',
                   ),
-                  child: const Text('ساعدني أعرف 💡', style: TextStyle(color: AppColors.primary, fontSize: 12, fontWeight: FontWeight.bold)),
+                  child: const Text(
+                    'ساعدني أعرف 💡',
+                    style: TextStyle(
+                      color: AppColors.primary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ],
             ),
             Row(
               children: [
-                _radioCard(context, 'ضعيف', 'weak', state.selectedDemandStrength, cubit.selectDemandStrength),
-                _radioCard(context, 'متوسط', 'medium', state.selectedDemandStrength, cubit.selectDemandStrength),
-                _radioCard(context, 'قوي', 'strong', state.selectedDemandStrength, cubit.selectDemandStrength),
-                _radioCard(context, 'مش تأكد', 'unsure', state.selectedDemandStrength, cubit.selectDemandStrength),
+                _radioCard(
+                  context,
+                  'ضعيف',
+                  'weak',
+                  state.selectedDemandStrength,
+                  cubit.selectDemandStrength,
+                ),
+                _radioCard(
+                  context,
+                  'متوسط',
+                  'medium',
+                  state.selectedDemandStrength,
+                  cubit.selectDemandStrength,
+                ),
+                _radioCard(
+                  context,
+                  'قوي',
+                  'strong',
+                  state.selectedDemandStrength,
+                  cubit.selectDemandStrength,
+                ),
+                _radioCard(
+                  context,
+                  'مش تأكد',
+                  'unsure',
+                  state.selectedDemandStrength,
+                  cubit.selectDemandStrength,
+                ),
               ],
             ),
             const SizedBox(height: 20),
 
-            Text('المنتجات والمنافسون المشابهون', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold, color: context.textPrimaryColor)),
+            Text(
+              'المنتجات والمنافسون المشابهون',
+              style: AppTextStyles.bodyMedium.copyWith(
+                fontWeight: FontWeight.bold,
+                color: context.textPrimaryColor,
+              ),
+            ),
             const SizedBox(height: 10),
             ...List.generate(competitors.length, (index) {
               final comp = competitors[index];
               return Container(
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: context.cardColor, borderRadius: BorderRadius.circular(16), border: Border.all(color: context.appBorderColor)),
+                decoration: BoxDecoration(
+                  color: context.cardColor,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: context.appBorderColor),
+                ),
                 child: Column(
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('منافس ${index + 1}', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: context.textPrimaryColor)),
+                        Text(
+                          'منافس ${index + 1}',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                            color: context.textPrimaryColor,
+                          ),
+                        ),
                         if (competitors.length > 1)
-                          IconButton(icon: const Icon(Icons.delete_outline, color: Colors.red, size: 18), onPressed: () => onDeleteCompetitor(index)),
+                          IconButton(
+                            icon: const Icon(
+                              Icons.delete_outline,
+                              color: Colors.red,
+                              size: 18,
+                            ),
+                            onPressed: () => onDeleteCompetitor(index),
+                          ),
                       ],
                     ),
                     Row(
                       children: [
-                        Expanded(flex: 2, child: AppTextField(label: '', hint: 'اسم المنتج أو المنافس', controller: comp.nameController)),
+                        Expanded(
+                          flex: 2,
+                          child: AppTextField(
+                            label: '',
+                            hint: 'اسم المنتج أو المنافس',
+                            controller: comp.nameController,
+                          ),
+                        ),
                         const SizedBox(width: 8),
-                        Expanded(flex: 1, child: AppTextField(label: '', hint: 'السعر ج.م', controller: comp.priceController, keyboardType: TextInputType.number, onChanged: (_) => onChanged())),
+                        Expanded(
+                          flex: 1,
+                          child: AppTextField(
+                            label: '',
+                            hint: 'السعر ج.م',
+                            controller: comp.priceController,
+                            keyboardType: TextInputType.number,
+                            onChanged: (_) => onChanged(),
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -114,12 +211,37 @@ class WizardStep3MarketWidget extends StatelessWidget {
 
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: AppColors.darkCardBackground, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                color: AppColors.darkCardBackground,
+                borderRadius: BorderRadius.circular(16),
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('متوسط سعر المنافسين', style: TextStyle(color: Colors.white70, fontSize: 12)), Text('بناءً على الأسعار المدخلة', style: TextStyle(color: AppColors.accentTeal, fontSize: 10))]),
-                  Text('${_calculatedAvgPrice.toStringAsFixed(1)} ج.م', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                  const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'متوسط سعر المنافسين',
+                        style: TextStyle(color: Colors.white70, fontSize: 12),
+                      ),
+                      Text(
+                        'بناءً على الأسعار المدخلة',
+                        style: TextStyle(
+                          color: AppColors.accentTeal,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    '${_calculatedAvgPrice.toStringAsFixed(1)} ج.م',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -129,7 +251,13 @@ class WizardStep3MarketWidget extends StatelessWidget {
     );
   }
 
-  Widget _radioCard(BuildContext context, String title, String value, String groupValue, ValueChanged<String> onChanged) {
+  Widget _radioCard(
+    BuildContext context,
+    String title,
+    String value,
+    String groupValue,
+    ValueChanged<String> onChanged,
+  ) {
     final isSelected = value == groupValue;
     return Expanded(
       child: GestureDetector(
@@ -139,12 +267,27 @@ class WizardStep3MarketWidget extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
             color: isSelected
-                ? (context.isDarkMode ? const Color(0xFF1E3A8A) : const Color(0xFFEFF6FF))
+                ? (context.isDarkMode
+                      ? const Color(0xFF1E3A8A)
+                      : const Color(0xFFEFF6FF))
                 : context.cardColor,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: isSelected ? AppColors.primary : context.appBorderColor),
+            border: Border.all(
+              color: isSelected ? AppColors.primary : context.appBorderColor,
+            ),
           ),
-          child: Center(child: Text(title, style: TextStyle(fontSize: 11, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal, color: isSelected ? AppColors.primary : context.textPrimaryColor))),
+          child: Center(
+            child: Text(
+              title,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                color: isSelected
+                    ? AppColors.primary
+                    : context.textPrimaryColor,
+              ),
+            ),
+          ),
         ),
       ),
     );
